@@ -2,8 +2,8 @@
   {
     "id": 1,
     "title": "Buddhist Words and Their Meanings",
-    "summary": "Explore key traditional Pali and Sanskrit terms used throughout Buddhist philosophy to deepen your understanding of the teachings.",
-    "content": "Understanding the foundational terminology of Buddhism opens a clearer window into the philosophy and meditative traditions.\n\nDharma: The Buddha's teachings.\n\nNirvāṇa: Extinguishment of attachment and grasping, resulting in peace.\n\nBodhi: Enlightenment.\n\nCitta: Mind.\n\nBodhicitta: The enlightened mind.\n\nSattva: Living beings.\n\nBodhisattva: A person on the path to enlightenment out of compassion for all beings.\n\nSentient Beings: Living creatures who view the world through their senses.\n\nEquanimity: Unshakeable emotional balance undisturbed by fluctuating life conditions.\n\nSangha: The community of monks, nuns, and practitioners walking the path together.\n\nSaṃsāra: The ongoing, repetitive cycle of birth, existence, and dying.\n\nPrajna: Transcendent wisdom and intuitive insight into reality and emptiness.\n\nMetta: Boundless loving-kindness and goodwill toward all living beings.\n\nKalyana-mitra: A spiritual friend, mentor, or guide along the path.\n\nUpaya: Skillful means or adaptive strategies used to guide practice.\n\nEpithet: A descriptive title or honorary phrase used to characterize a figure or quality, such as a title of the Buddha.\n\nTathagata: An epithet for the Buddha, meaning one who has realized ultimate truth.\n\nSugata: An epithet for the Buddha meaning \"Well-Gone\" or \"One Who Has Blissfully Gone,\" signifying complete awakening and liberation.\n\nMadhyamaka: The \"Middle Way\" school demonstrating the emptiness of all phenomena.\n\nPrecepts: Voluntary ethical training guidelines undertaken to cultivate non-harm, inner peace, and clarity of mind.\n\nAscetic: A practitioner who voluntarily renounces worldly comforts and sensual indulgences to cultivate self-discipline and spiritual focus.\n\nMonastic: A member of a dedicated religious community—such as a monk or nun—who lives a structured life of vows, study, and practice.\n\nAlms: Food, clothing, or offerings generously given by laypeople to support monks, nuns, and mendicants.\n\nMendicant: A wandering ascetic or monastic practitioner who relies on alms and lives a simple, non-possessive life.\n\nSutta / Sūtra: Discourse attributed to the Buddha.\n\nConcept / Conceptual: A memory or thought about something.\n\nPhenomena: What you observe with your senses, observable events.\n\nDependent Origination (Dependent Arising): Everything you observe results from causes and conditions.\n\nIgnorance: Viewing what you observe to be more than dependent arising by conceptualizing.",
+    "summary": "Explore key traditional Sanskrit terms used throughout Buddhist philosophy to deepen your understanding of the teachings.",
+    "content": "Understanding the foundational terminology of Buddhism opens a clearer window into the philosophy and meditative traditions.\n\nDharma: The Buddha's teachings.\n\nNirvāṇa: Extinguishment of attachment and grasping, resulting in peace.\n\nBodhi: Enlightenment.\n\nCitta: Mind.\n\nBodhicitta: The enlightened mind.\n\nSattva: Living beings.\n\nBodhisattva: A person on the path to enlightenment out of compassion for all beings.\n\nSentient Beings: Living creatures who view the world through their senses.\n\nEquanimity: Unshakeable emotional balance undisturbed by fluctuating life conditions.\n\nSaṅgha: The community of monks, nuns, and practitioners walking the path together.\n\nSaṃsāra: The ongoing, repetitive cycle of birth, existence, and dying.\n\nPrajñā: Transcendent wisdom and intuitive insight into reality and emptiness.\n\nMaitrī: Boundless loving-kindness and goodwill toward all living beings.\n\nKalyāṇa-mitra: A spiritual friend, mentor, or guide along the path.\n\nUpāya: Skillful means or adaptive strategies used to guide practice.\n\nEpithet: A descriptive title or honorary phrase used to characterize a figure or quality, such as a title of the Buddha.\n\nTathāgata: An epithet for the Buddha, meaning one who has realized ultimate truth.\n\nSugata: An epithet for the Buddha meaning \"Well-Gone\" or \"One Who Has Blissfully Gone,\" signifying complete awakening and liberation.\n\nMadhyamaka: The \"Middle Way\" school demonstrating the emptiness of all phenomena.\n\nPrecepts: Voluntary ethical training guidelines undertaken to cultivate non-harm, inner peace, and clarity of mind.\n\nAscetic: A practitioner who voluntarily renounces worldly comforts and sensual indulgences to cultivate self-discipline and spiritual focus.\n\nMonastic: A member of a dedicated religious community—such as a monk or nun—who lives a structured life of vows, study, and practice.\n\nAlms: Food, clothing, or offerings generously given by laypeople to support monks, nuns, and mendicants.\n\nMendicant: A wandering ascetic or monastic practitioner who relies on alms and lives a simple, non-possessive life.\n\nSūtra: Discourse attributed to the Buddha.\n\nConcept / Conceptual: A memory or thought about something.\n\nPhenomena: What you observe with your senses, observable events.\n\nDependent Origination (Dependent Arising): Everything you observe results from causes and conditions.\n\nIgnorance: Viewing what you observe to be more than dependent arising by conceptualizing.",
     "quiz": {
       "id": 1001,
       "title": "Quiz: Buddhist Words and Their Meanings",
@@ -25,9 +25,9 @@
           "text": "How is Ignorance defined in this lesson?",
           "options": [
             "Viewing what you observe to be more than dependent arising by conceptualizing.",
-            "The community of monks, nuns, and practitioners.",
-            "Transcendent wisdom and intuitive insight.",
-            "Discourse attributed to the Buddha."
+            "The community of monks, nuns, and practitioners (Saṅgha).",
+            "Transcendent wisdom and intuitive insight (Prajñā).",
+            "Discourse attributed to the Buddha (Sūtra)."
           ],
           "correctOptionIndex": 0,
           "explanation": "This lesson defines Ignorance as viewing what you observe to be more than dependent arising by conceptualizing."
@@ -36,10 +36,10 @@
           "id": 3,
           "text": "What does Concept / Conceptual refer to in this lesson?",
           "options": [
-            "Boundless loving-kindness toward living beings.",
-            "Extinguishment of attachment and grasping.",
+            "Boundless loving-kindness toward living beings (Maitrī).",
+            "Extinguishment of attachment and grasping (Nirvāṇa).",
             "A memory or thought about something.",
-            "The repetitive cycle of birth, existence, and dying."
+            "The repetitive cycle of birth, existence, and dying (Saṃsāra)."
           ],
           "correctOptionIndex": 2,
           "explanation": "This lesson defines Concept / Conceptual as a memory or thought about something."
@@ -48,9 +48,9 @@
           "id": 4,
           "text": "What are Precepts according to this lesson?",
           "options": [
-            "A spiritual friend or mentor along the path.",
-            "Skillful means or adaptive strategies for practice.",
-            "An epithet meaning \"Well-Gone\" or \"One Who Has Blissfully Gone.\"",
+            "A spiritual friend or mentor along the path (Kalyāṇa-mitra).",
+            "Skillful means or adaptive strategies for practice (Upāya).",
+            "An epithet meaning \"Well-Gone\" or \"One Who Has Blissfully Gone\" (Sugata).",
             "Voluntary ethical training guidelines undertaken to cultivate non-harm, inner peace, and clarity of mind."
           ],
           "correctOptionIndex": 3,
@@ -63,7 +63,7 @@
             "Everything you observe results from causes and conditions.",
             "Renouncing all worldly comforts for life.",
             "A descriptive title used for the Buddha.",
-            "The enlightened mind of awakening."
+            "The enlightened mind of awakening (Bodhicitta)."
           ],
           "correctOptionIndex": 0,
           "explanation": "This lesson states that Dependent Origination (Dependent Arising) means everything you observe results from causes and conditions."

@@ -1,7 +1,10 @@
-package dev.alex.bodhibytes.ui.navigation
+package dev.alex.bodhibytes.ui
 
 import android.app.Activity
+import android.content.Context
+import android.content.SharedPreferences
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -10,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Clear
@@ -31,10 +35,14 @@ import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -43,29 +51,250 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.alex.bodhibytes.R
+import dev.alex.bodhibytes.data.CurriculumStructure
+import dev.alex.bodhibytes.data.Lesson
 import dev.alex.bodhibytes.data.LessonRepository
-import dev.alex.bodhibytes.model.CurriculumStructure
-import dev.alex.bodhibytes.model.Lesson
-import dev.alex.bodhibytes.model.Quiz
-import dev.alex.bodhibytes.ui.screens.AboutScreen
-import dev.alex.bodhibytes.ui.screens.BookmarksScreen
-import dev.alex.bodhibytes.ui.screens.FeedbackScreen
-import dev.alex.bodhibytes.ui.screens.LessonDetailScreen
-import dev.alex.bodhibytes.ui.screens.LessonListScreen
-import dev.alex.bodhibytes.ui.screens.QuizScreen
-import dev.alex.bodhibytes.ui.screens.SettingsScreen
-import dev.alex.bodhibytes.ui.state.ReadingPosition
-import dev.alex.bodhibytes.ui.state.rememberBodhiBytesAppState
-import dev.alex.bodhibytes.ui.theme.CardShape
-import dev.alex.bodhibytes.ui.theme.UnconditionedDarkColorScheme
-import dev.alex.bodhibytes.ui.theme.UnconditionedLightColorScheme
+import dev.alex.bodhibytes.data.Quiz
 import kotlinx.coroutines.launch
+
+// region Theme & Typography
+
+val UnconditionedLightColorScheme = lightColorScheme(
+    primary = Color(0xFF47608B),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFE7EDF6),
+    onPrimaryContainer = Color(0xFF1A2942),
+    secondary = Color(0xFF566378),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFEBEEF3),
+    onSecondaryContainer = Color(0xFF1F2735),
+    background = Color(0xFFF3F5F8),
+    onBackground = Color(0xFF161A22),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF161A22),
+    surfaceVariant = Color(0xFFF8F9FB),
+    onSurfaceVariant = Color(0xFF5A6475),
+    outline = Color(0xFFC2CBD8),
+    outlineVariant = Color(0xFFD9DFE8)
+)
+
+val UnconditionedDarkColorScheme = darkColorScheme(
+    primary = Color(0xFF9CB4DE),
+    onPrimary = Color(0xFF14243D),
+    primaryContainer = Color(0xFF283A57),
+    onPrimaryContainer = Color(0xFFDCE6F7),
+    secondary = Color(0xFFBAC4D6),
+    onSecondary = Color(0xFF242E3D),
+    secondaryContainer = Color(0xFF2C3442),
+    onSecondaryContainer = Color(0xFFDCE2ED),
+    background = Color(0xFF101318),
+    onBackground = Color(0xFFE5E9F0),
+    surface = Color(0xFF171B22),
+    onSurface = Color(0xFFE5E9F0),
+    surfaceVariant = Color(0xFF1E242E),
+    onSurfaceVariant = Color(0xFF9CA6B8),
+    outline = Color(0xFF434D5E),
+    outlineVariant = Color(0xFF2D3542)
+)
+
+val CardShape = RoundedCornerShape(14.dp)
+
+@Composable
+fun cardBorder(): BorderStroke = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+
+enum class ReadingFontSize(
+    val key: String,
+    val label: String,
+    val bodyFontSize: TextUnit,
+    val titleFontSize: TextUnit
+) {
+    SMALL("small", "Small", 13.sp, 15.sp),
+    DEFAULT("default", "Default", 14.sp, 16.sp),
+    LARGE("large", "Large", 16.sp, 18.sp),
+    EXTRA_LARGE("extra_large", "Extra Large", 18.sp, 21.sp);
+
+    companion object {
+        fun fromKey(key: String?): ReadingFontSize {
+            return entries.find { it.key == key } ?: DEFAULT
+        }
+    }
+}
+
+enum class ReadingLineSpacing(
+    val key: String,
+    val label: String,
+    val lineHeight: TextUnit,
+    val paragraphSpacing: Dp
+) {
+    COMPACT("compact", "Compact", 18.sp, 8.dp),
+    COMFORTABLE("comfortable", "Comfortable", 21.sp, 12.dp),
+    SPACIOUS("spacious", "Spacious", 25.sp, 16.dp);
+
+    companion object {
+        fun fromKey(key: String?): ReadingLineSpacing {
+            return entries.find { it.key == key } ?: COMFORTABLE
+        }
+    }
+}
+
+// endregion
+
+// region App State & Preferences
+
+const val PREFS_NAME = "bodhibytes_prefs"
+const val KEY_COMPLETED_QUIZ_LESSON_IDS = "completed_quiz_lesson_ids"
+const val KEY_BOOKMARKED_IDS = "bookmarked_ids"
+const val KEY_DARK_MODE = "dark_mode"
+const val KEY_READING_FONT_SIZE = "reading_font_size"
+const val KEY_READING_LINE_SPACING = "reading_line_spacing"
+const val KEY_KEEP_SCREEN_AWAKE = "keep_screen_awake"
+
+@Stable
+class BodhiBytesAppState(
+    private val sharedPreferences: SharedPreferences,
+    initialLoadingCurriculum: Boolean = false
+) {
+    var lessonListScrollIndex by mutableIntStateOf(0)
+    var lessonListScrollOffset by mutableIntStateOf(0)
+    var lessonListExpandedKeys by mutableStateOf(emptySet<String>())
+    var scrollToLibraryToken by mutableIntStateOf(0)
+    var curriculumRetryToken by mutableIntStateOf(0)
+    var isLoadingCurriculum by mutableStateOf(initialLoadingCurriculum)
+
+    var bookmarksScrollIndex by mutableIntStateOf(0)
+    var bookmarksScrollOffset by mutableIntStateOf(0)
+
+    var isDarkMode by mutableStateOf(
+        sharedPreferences.getBoolean(KEY_DARK_MODE, false)
+    )
+        private set
+
+    var readingFontSize by mutableStateOf(
+        ReadingFontSize.fromKey(
+            sharedPreferences.getString(KEY_READING_FONT_SIZE, ReadingFontSize.DEFAULT.key)
+        )
+    )
+        private set
+
+    var readingLineSpacing by mutableStateOf(
+        ReadingLineSpacing.fromKey(
+            sharedPreferences.getString(
+                KEY_READING_LINE_SPACING,
+                ReadingLineSpacing.COMFORTABLE.key
+            )
+        )
+    )
+        private set
+
+    var keepScreenAwake by mutableStateOf(
+        sharedPreferences.getBoolean(KEY_KEEP_SCREEN_AWAKE, true)
+    )
+        private set
+
+    var bookmarkedLessonIds by mutableStateOf(
+        (sharedPreferences.getStringSet(KEY_BOOKMARKED_IDS, emptySet()) ?: emptySet())
+            .mapNotNull { it.toIntOrNull() }
+            .toSet()
+    )
+        private set
+
+    var completedQuizLessonIds by mutableStateOf(
+        (sharedPreferences.getStringSet(KEY_COMPLETED_QUIZ_LESSON_IDS, emptySet()) ?: emptySet())
+            .mapNotNull { it.toIntOrNull() }
+            .toSet()
+    )
+        private set
+
+    fun updateLessonListScroll(index: Int, offset: Int) {
+        if (lessonListScrollIndex != index || lessonListScrollOffset != offset) {
+            lessonListScrollIndex = index
+            lessonListScrollOffset = offset
+        }
+    }
+
+    fun updateBookmarksScroll(index: Int, offset: Int) {
+        if (bookmarksScrollIndex != index || bookmarksScrollOffset != offset) {
+            bookmarksScrollIndex = index
+            bookmarksScrollOffset = offset
+        }
+    }
+
+    fun updateDarkMode(enabled: Boolean) {
+        if (isDarkMode == enabled) return
+        isDarkMode = enabled
+        sharedPreferences.edit().putBoolean(KEY_DARK_MODE, enabled).apply()
+    }
+
+    fun updateReadingFontSize(size: ReadingFontSize) {
+        if (readingFontSize == size) return
+        readingFontSize = size
+        sharedPreferences.edit().putString(KEY_READING_FONT_SIZE, size.key).apply()
+    }
+
+    fun updateReadingLineSpacing(spacing: ReadingLineSpacing) {
+        if (readingLineSpacing == spacing) return
+        readingLineSpacing = spacing
+        sharedPreferences.edit().putString(KEY_READING_LINE_SPACING, spacing.key).apply()
+    }
+
+    fun updateKeepScreenAwake(enabled: Boolean) {
+        if (keepScreenAwake == enabled) return
+        keepScreenAwake = enabled
+        sharedPreferences.edit().putBoolean(KEY_KEEP_SCREEN_AWAKE, enabled).apply()
+    }
+
+    fun toggleBookmark(lessonId: Int) {
+        val updated = if (bookmarkedLessonIds.contains(lessonId)) {
+            bookmarkedLessonIds - lessonId
+        } else {
+            bookmarkedLessonIds + lessonId
+        }
+        bookmarkedLessonIds = updated
+        sharedPreferences.edit()
+            .putStringSet(KEY_BOOKMARKED_IDS, updated.map { it.toString() }.toSet())
+            .apply()
+    }
+
+    fun handleQuizCompleted(completedLessonId: Int) {
+        val updatedCompleted = completedQuizLessonIds + completedLessonId
+        completedQuizLessonIds = updatedCompleted
+        sharedPreferences.edit()
+            .putStringSet(
+                KEY_COMPLETED_QUIZ_LESSON_IDS,
+                updatedCompleted.map { it.toString() }.toSet()
+            )
+            .apply()
+    }
+}
+
+@Composable
+fun rememberBodhiBytesAppState(
+    context: Context,
+    initialLoadingCurriculum: Boolean = false
+): BodhiBytesAppState {
+    val prefs = remember(context) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    }
+    return remember(prefs) {
+        BodhiBytesAppState(
+            sharedPreferences = prefs,
+            initialLoadingCurriculum = initialLoadingCurriculum
+        )
+    }
+}
+
+// endregion
+
+// region Navigation & App Shell
 
 sealed interface AppScreen {
     object List : AppScreen
@@ -171,26 +400,6 @@ fun BodhiBytesApp() {
 
     val orderedLessons = remember(allLessons) {
         CurriculumStructure.orderedLessons(allLessons)
-    }
-
-    val continueReadingLesson = remember(
-        appState.lastOpenedLessonId,
-        appState.readingPositions,
-        appState.completedQuizLessonIds,
-        orderedLessons
-    ) {
-        val lastLesson = appState.lastOpenedLessonId
-            ?.takeIf { id -> !appState.completedQuizLessonIds.contains(id) }
-            ?.let { id -> orderedLessons.find { it.id == id } }
-
-        if (lastLesson != null && appState.readingPositions[lastLesson.id]?.hasProgress() == true) {
-            return@remember lastLesson
-        }
-
-        orderedLessons.firstOrNull { lesson ->
-            !appState.completedQuizLessonIds.contains(lesson.id) &&
-                appState.readingPositions[lesson.id]?.hasProgress() == true
-        }
     }
 
     MaterialTheme(
@@ -355,9 +564,7 @@ fun BodhiBytesApp() {
                         expandedKeys = appState.lessonListExpandedKeys,
                         searchQuery = searchQuery,
                         onSearchQueryChanged = { searchQuery = it },
-                        readingPositions = appState.readingPositions,
                         completedQuizLessonIds = appState.completedQuizLessonIds,
-                        continueReadingLesson = continueReadingLesson,
                         isDarkMode = appState.isDarkMode,
                         isLoadingCurriculum = appState.isLoadingCurriculum,
                         allLessons = allLessons,
@@ -369,31 +576,19 @@ fun BodhiBytesApp() {
                             appState.updateLessonListScroll(index, offset)
                         },
                         onLessonSelected = { lesson ->
-                            appState.onLessonOpened(lesson.id)
                             currentScreen = AppScreen.Detail(lesson)
-                        },
-                        onClearContinueReading = { lesson ->
-                            appState.clearContinueReadingLesson(lesson.id)
                         },
                         onMenuClick = { scope.launch { drawerState.open() } }
                     )
                 }
 
                 is AppScreen.Detail -> {
-                    LaunchedEffect(screen.lesson.id, appState.completedQuizLessonIds) {
-                        appState.onLessonOpened(screen.lesson.id)
-                    }
-                    val savedPosition = appState.readingPositions[screen.lesson.id] ?: ReadingPosition()
                     LessonDetailScreen(
                         lesson = screen.lesson,
                         isBookmarked = appState.bookmarkedLessonIds.contains(screen.lesson.id),
-                        savedReadingPosition = savedPosition,
                         readingFontSize = appState.readingFontSize,
                         readingLineSpacing = appState.readingLineSpacing,
                         keepScreenAwake = appState.keepScreenAwake,
-                        onReadingPositionChanged = { position ->
-                            appState.updateReadingPosition(screen.lesson.id, position)
-                        },
                         onBookmarkClick = { appState.toggleBookmark(screen.lesson.id) },
                         onBackClick = { currentScreen = AppScreen.List },
                         onQuizClick = {
@@ -424,7 +619,6 @@ fun BodhiBytesApp() {
                         onBackClick = { currentScreen = AppScreen.Detail(screen.lesson) },
                         onHomeClick = { currentScreen = AppScreen.List },
                         onNextLessonClick = { targetLesson: Lesson ->
-                            appState.onLessonOpened(targetLesson.id)
                             currentScreen = AppScreen.Detail(targetLesson)
                         },
                         onGoToLibraryClick = {
@@ -437,7 +631,6 @@ fun BodhiBytesApp() {
                 is AppScreen.Bookmarks -> {
                     BookmarksScreen(
                         bookmarkedIds = appState.bookmarkedLessonIds,
-                        readingPositions = appState.readingPositions,
                         completedQuizLessonIds = appState.completedQuizLessonIds,
                         allLessons = allLessons.ifEmpty { orderedLessons },
                         initialIndex = appState.bookmarksScrollIndex,
@@ -446,7 +639,6 @@ fun BodhiBytesApp() {
                             appState.updateBookmarksScroll(index, offset)
                         },
                         onLessonSelected = { lesson ->
-                            appState.onLessonOpened(lesson.id)
                             currentScreen = AppScreen.Detail(lesson)
                         },
                         onBackClick = { currentScreen = AppScreen.List }
@@ -478,3 +670,5 @@ fun BodhiBytesApp() {
         }
     }
 }
+
+// endregion
