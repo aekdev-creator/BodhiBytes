@@ -75,6 +75,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -593,13 +594,129 @@ fun FeedbackScreen(onBackClick: () -> Unit) {
     }
 }
 
+private data class AboutFeatureHighlight(
+    val title: String,
+    val description: String
+)
+
+private val RetroCreditsBg = Color(0xFF070709)
+private val RetroPanelBg = Color(0xFF101218)
+private val RetroBrickLight = Color(0xFFD8DCE6)
+private val RetroBrickMid = Color(0xFF8C93A4)
+private val RetroBrickDark = Color(0xFF474C59)
+private val RetroCyan = Color(0xFF4FC3F7)
+private val RetroGreen = Color(0xFF66BB6A)
+private val RetroAmber = Color(0xFFFFB74D)
+private val RetroCoral = Color(0xFFFF7043)
+
+@Composable
+private fun RetroBrickBorderFrame(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val brickThickness = 12.dp
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(RetroCreditsBg)
+    ) {
+        Canvas(modifier = Modifier.matchParentSize()) {
+            val bw = 18.dp.toPx()
+            val bh = brickThickness.toPx()
+            val mortar = 1.6.dp.toPx()
+
+            fun drawBrick(x: Float, y: Float, w: Float, h: Float) {
+                drawRect(color = RetroBrickDark, topLeft = Offset(x, y), size = androidx.compose.ui.geometry.Size(w, h))
+                drawRect(
+                    color = RetroBrickMid,
+                    topLeft = Offset(x + mortar, y + mortar),
+                    size = androidx.compose.ui.geometry.Size(
+                        (w - mortar * 2f).coerceAtLeast(0f),
+                        (h - mortar * 2f).coerceAtLeast(0f)
+                    )
+                )
+                drawLine(
+                    color = RetroBrickLight,
+                    start = Offset(x + mortar, y + mortar),
+                    end = Offset((x + w - mortar).coerceAtLeast(x + mortar), y + mortar),
+                    strokeWidth = mortar
+                )
+                drawLine(
+                    color = RetroBrickLight,
+                    start = Offset(x + mortar, y + mortar),
+                    end = Offset(x + mortar, (y + h - mortar).coerceAtLeast(y + mortar)),
+                    strokeWidth = mortar
+                )
+            }
+
+            // Top and bottom brick rows
+            var rowIdx = 0
+            for (y in listOf(0f, (size.height - bh).coerceAtLeast(0f))) {
+                val offsetX = if (rowIdx % 2 == 1) -(bw * 0.5f) else 0f
+                var x = offsetX
+                while (x < size.width) {
+                    drawBrick(x, y, bw, bh)
+                    x += bw
+                }
+                rowIdx++
+            }
+
+            // Left and right brick columns
+            var y = bh
+            var sideRow = 1
+            while (y < size.height - bh) {
+                val h = bh.coerceAtMost((size.height - bh - y).coerceAtLeast(0f))
+                val shift = if (sideRow % 2 == 1) 2.dp.toPx() else 0f
+                drawBrick(shift, y, bw * 0.68f, h)
+                drawBrick((size.width - bw * 0.68f - shift).coerceAtLeast(0f), y, bw * 0.68f, h)
+                y += bh
+                sideRow++
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 22.dp),
+            content = content
+        )
+    }
+}
+
+@Composable
+private fun RetroCreditsSectionHeader(
+    label: String,
+    accentColor: Color
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = label,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.4.sp,
+            color = accentColor
+        )
+        Text(
+            text = ".".repeat(28),
+            fontFamily = FontFamily.Monospace,
+            fontSize = 12.sp,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Clip,
+            color = accentColor.copy(alpha = 0.65f),
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
 @Composable
 fun AboutScreen(onBackClick: () -> Unit) {
     val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
-    val repoUrl = "https://github.com/aekdev-creator/BodhiBytes"
-    val issuesUrl = "$repoUrl/issues"
-    var linkError by remember { mutableStateOf<String?>(null) }
 
     val versionName = remember(context) {
         runCatching {
@@ -611,66 +728,157 @@ fun AboutScreen(onBackClick: () -> Unit) {
             info.versionName ?: "1.0"
         }.getOrDefault("1.0")
     }
-    fun openLink(url: String) { linkError = null; runCatching { uriHandler.openUri(url) }.onFailure { linkError = "Unable to open browser. Visit $url." } }
 
-    val highlights = listOf(
-        "Structured Modules" to "Step-by-step lessons covering core concepts, ethical foundations, and contemplative principles.",
-        "Glossary & Reflections" to "Look up key terms whenever you need a quick refresher and read at your own pace.",
-        "Tailored Reading Experience" to "Save bookmarks and customize text size, line spacing, dark mode, and screen wake behavior."
-    )
+    val moduleCount = CurriculumStructure.modules.size
+    val totalLessonCount = CurriculumStructure.mainCurriculumLessonIds.distinct().size
 
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { BackTopBar("About BodhiBytes", onBackClick) }) { innerPadding ->
-        LazyColumn(Modifier.fillMaxSize().padding(innerPadding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    val highlights = remember(moduleCount, totalLessonCount) {
+        listOf(
+            AboutFeatureHighlight(
+                title = "Structured Modules",
+                description = "Browse $moduleCount curriculum modules ($totalLessonCount lessons) covering The Path, The Three Marks of Existence, Compassion, and Wisdom."
+            )
+        )
+    }
+
+    val underTheHoodText = remember {
+        "Built with Kotlin and Jetpack Compose using Material 3 components and custom Canvas drawing, BodhiBytes decodes bundled JSON curriculum data and loads lessons locally via a repository and curriculum structure with in-memory caching, persistent reading progress and scroll positions, dark mode and typography customization, and an optional keep-screen-awake setting during reading."
+    }
+
+    Scaffold(
+        containerColor = RetroCreditsBg,
+        topBar = {
+            BackTopBar("About BodhiBytes", onBackClick)
+        }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(RetroCreditsBg)
+                .padding(innerPadding),
+            contentPadding = PaddingValues(12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
             item(key = "about_header_card") {
-                SurfaceCard {
-                    Column(Modifier.padding(18.dp), Arrangement.spacedBy(12.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Image(painterResource(R.mipmap.ic_launcher), "BodhiBytes Logo", Modifier.size(48.dp))
-                            Column {
-                                Text("BodhiBytes", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                Text("Version $versionName", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                RetroBrickBorderFrame {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(RetroPanelBg, RoundedCornerShape(6.dp))
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = RetroCreditsBg,
+                                border = BorderStroke(1.5.dp, RetroAmber)
+                            ) {
+                                Image(
+                                    painter = painterResource(R.mipmap.ic_launcher),
+                                    contentDescription = "BodhiBytes Logo",
+                                    modifier = Modifier
+                                        .size(54.dp)
+                                        .padding(4.dp)
+                                )
+                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = "BodhiBytes",
+                                    fontFamily = FontFamily.Monospace,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = RetroCyan
+                                )
+                                Text(
+                                    text = "Version $versionName",
+                                    fontFamily = FontFamily.Monospace,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = RetroGreen
+                                )
                             }
                         }
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                        Text("BodhiBytes offers clear, structured introductions to foundational Buddhist philosophy, ethics, and mindfulness.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-                        Text("Designed for quiet, distraction-free reading and reflection.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+                        HorizontalDivider(color = RetroBrickDark)
+
+                        Text(
+                            text = "BodhiBytes is an offline study companion offering clear, structured lessons on Buddhist philosophy, ethics, compassion, and wisdom.",
+                            fontFamily = FontFamily.Monospace,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = RetroBrickLight
+                        )
+                        Text(
+                            text = "Lessons load locally from bundled JSON curriculum data for calm, self-paced reading.",
+                            fontFamily = FontFamily.Monospace,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = RetroAmber
+                        )
                     }
                 }
             }
+
             item(key = "about_what_to_expect_card") {
-                SurfaceCard {
-                    Column(Modifier.padding(18.dp), Arrangement.spacedBy(12.dp)) {
-                        ScreenLabel("WHAT YOU'LL FIND")
-                        highlights.forEachIndexed { idx, (title, desc) ->
-                            if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                            Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(2.dp)) {
-                                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                                Text(desc, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                RetroBrickBorderFrame {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(RetroPanelBg, RoundedCornerShape(6.dp))
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        RetroCreditsSectionHeader(
+                            label = "WHAT'S IN THE APP",
+                            accentColor = RetroCoral
+                        )
+
+                        highlights.forEachIndexed { idx, item ->
+                            if (idx > 0) {
+                                HorizontalDivider(color = RetroBrickDark)
+                            }
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = item.title,
+                                    fontFamily = FontFamily.Monospace,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = RetroGreen
+                                )
+                                Text(
+                                    text = item.description,
+                                    fontFamily = FontFamily.Monospace,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = RetroBrickLight
+                                )
                             }
                         }
-                    }
-                }
-            }
-            item(key = "about_study_note_card") {
-                SurfaceCard {
-                    Column(Modifier.padding(18.dp), Arrangement.spacedBy(10.dp)) {
-                        ScreenLabel("STUDY & REFLECTION NOTE")
-                        Text("Buddhism spans diverse traditions, languages, and historical periods. BodhiBytes serves as an approachable study companion rather than a substitute for direct engagement with primary texts, teachers, or practice communities.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-            item(key = "about_project_links_card") {
-                SurfaceCard {
-                    Column(Modifier.padding(18.dp), Arrangement.spacedBy(12.dp)) {
-                        ScreenLabel("PROJECT & SUPPORT")
-                        Text("Explore the project repository or report typos, lesson suggestions, and issues on GitHub.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Button(onClick = { openLink(repoUrl) }, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
-                            ExternalLinkIcon(); Spacer(Modifier.width(8.dp)); Text("View on GitHub")
+
+                        HorizontalDivider(color = RetroBrickDark)
+
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "Under the Hood",
+                                fontFamily = FontFamily.Monospace,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = RetroCyan
+                            )
+                            Text(
+                                text = underTheHoodText,
+                                fontFamily = FontFamily.Monospace,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = RetroBrickLight
+                            )
                         }
-                        OutlinedButton(onClick = { openLink(issuesUrl) }, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
-                            Text("Report an Issue or Suggestion")
-                        }
-                        linkError?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                 }
             }

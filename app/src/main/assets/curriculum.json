@@ -943,7 +943,11 @@
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Building on our exploration of interdependence and how everything arises within a web of shared conditions, we now look at how Thich Nhat Hanh expressed this insight through the concept of interbeing. Thich Nhat Hanh was a Vietnamese Zen teacher, poet, and peace advocate who taught mindfulness in accessible, everyday terms. Seeing interdependence through his lens helps turn a broad idea into something we can notice in ordinary moments."
+        "text": "Building on our exploration of interdependence and how everything arises within a web of shared conditions, we now look at how Thich Nhat Hanh expressed this insight through the concept of interbeing."
+      },
+      {
+        "type": "paragraph",
+        "text": "Thich Nhat Hanh was a Vietnamese Zen teacher, poet, and peace advocate who taught mindfulness in accessible, everyday terms. Seeing interdependence through his lens helps turn a broad idea into something we can notice in ordinary moments."
       },
       {
         "type": "heading",
