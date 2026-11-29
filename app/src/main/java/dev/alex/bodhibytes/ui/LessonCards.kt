@@ -125,8 +125,8 @@ fun ContinueReadingCard(lesson: Lesson, onResumeClick: () -> Unit, onClearClick:
 
 @Composable
 fun LessonCard(lesson: Lesson, showSummary: Boolean = true, isExpandedLesson: Boolean = false, onClick: () -> Unit) {
-    val summaryText = remember(lesson.id, lesson.title, lesson.summary, lesson.content) {
-        lesson.summary.trim().ifEmpty { buildBriefSummary(lesson.content, lesson.title) }
+    val summaryText = remember(lesson.id, lesson.title, lesson.summary, lesson.content, lesson.blocks) {
+        lesson.summary.trim().ifEmpty { buildBriefSummary(lesson.searchableText(), lesson.title) }
     }
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick), shape = CardShape, border = cardBorder(), elevation = CardDefaults.cardElevation(0.dp),

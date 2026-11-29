@@ -4,38 +4,93 @@ import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 @Serializable
 data class Lesson(
-    val id: Int, val title: String, val summary: String, val content: String,
-    val category: String? = null, val order: Int? = null
-)
+    val id: Int,
+    val title: String,
+    val summary: String,
+    val content: String = "",
+    val blocks: List<StructuredBlock> = emptyList(),
+    val category: String? = null,
+    val order: Int? = null
+) {
+    fun searchableText(): String {
+        if (content.isNotBlank()) return content
+        return blocks.joinToString("\n\n") { block ->
+            when (block) {
+                is StructuredBlock.Paragraph -> block.text
+                is StructuredBlock.Heading -> block.text
+                is StructuredBlock.NumberedCard -> "${block.number}. ${block.title}: ${block.body}"
+                is StructuredBlock.KeyValueCard -> "${block.term}: ${block.definition}"
+                is StructuredBlock.Verse -> block.lines.joinToString("\n")
+                is StructuredBlock.Quote -> block.text
+                is StructuredBlock.SourceNote -> block.text
+            }
+        }
+    }
+}
+
+@Serializable
+sealed interface StructuredBlock {
+    @Serializable
+    @SerialName("heading")
+    data class Heading(val text: String) : StructuredBlock
+
+    @Serializable
+    @SerialName("numbered_card")
+    data class NumberedCard(
+        val number: String,
+        val title: String,
+        val body: String
+    ) : StructuredBlock
+
+    @Serializable
+    @SerialName("key_value_card")
+    data class KeyValueCard(
+        val term: String,
+        val definition: String
+    ) : StructuredBlock
+
+    @Serializable
+    @SerialName("verse")
+    data class Verse(val lines: List<String>) : StructuredBlock
+
+    @Serializable
+    @SerialName("quote")
+    data class Quote(val text: String) : StructuredBlock
+
+    @Serializable
+    @SerialName("source_note")
+    data class SourceNote(val text: String) : StructuredBlock
+
+    @Serializable
+    @SerialName("paragraph")
+    data class Paragraph(val text: String) : StructuredBlock
+}
 
 data class CurriculumModuleSpec(
-    val key: String, val title: String, val summary: String, val lessonIds: List<Int>,
-    val subModules: List<CurriculumModuleSpec> = emptyList()
+    val key: String, val title: String, val summary: String, val lessonIds: List<Int>
 )
 
 object CurriculumStructure {
     val modules: List<CurriculumModuleSpec> = listOf(
-        CurriculumModuleSpec("glossary", "Buddhist Words and Their Meanings", "", listOf(1)),
-        CurriculumModuleSpec("path", "The Path", "Foundational stages of the path, ethics, and core principles guiding practice.", listOf(2, 3, 4, 5, 6)),
+        CurriculumModuleSpec("path", "The Path", "Foundational stages of the path, ethics, and core principles guiding practice.", listOf(1, 2, 3, 4, 5, 6)),
         CurriculumModuleSpec("three_marks", "The Three Marks of Existence", "Exploring impermanence, unsatisfactoriness, and non-self across conditioned experience.", listOf(7, 8, 9, 10)),
-        CurriculumModuleSpec("compassion_karma", "Compassion, Karma & Practice", "Contemplating mortality, cause and effect, bodhicitta, the six perfections, and Tsongkhapa.", listOf(11, 12, 13, 14, 15)),
-        CurriculumModuleSpec("interdependence_wisdom", "Interdependence & Wisdom (Emptiness)", "Insight into interdependence, emptiness, Nāgārjuna, and Āryadeva.", listOf(16, 17, 18, 19, 20, 21))
+        CurriculumModuleSpec("compassion_karma", "Compassion, Karma & Practice", "Contemplating mortality, cause and effect, bodhicitta, the six perfections, Tsongkhapa, and Śāntideva.", listOf(11, 12, 13, 14, 15, 16)),
+        CurriculumModuleSpec("interdependence_wisdom", "Interdependence & Wisdom (Emptiness)", "Insight into interdependence, emptiness, Nāgārjuna, and Āryadeva.", listOf(17, 18, 19, 20, 21, 22))
     )
 
-    val mainCurriculumLessonIds: List<Int> = modules.filter { it.key != "glossary" }.flatMap { it.lessonIds }
+    val mainCurriculumLessonIds: List<Int> = modules.flatMap { it.lessonIds }
     val lastMainCurriculumLessonId: Int? = mainCurriculumLessonIds.lastOrNull()
 
     fun orderedLessons(allLessons: List<Lesson>): List<Lesson> {
         if (allLessons.isEmpty()) return emptyList()
         val byId = allLessons.associateBy { it.id }
-        val configuredIds = buildList {
-            modules.forEach { addAll(it.lessonIds); it.subModules.forEach { sub -> addAll(sub.lessonIds) } }
-        }.distinct()
+        val configuredIds = modules.flatMap { it.lessonIds }.distinct()
         val remaining = allLessons.filter { it.id !in configuredIds }.sortedWith(compareBy({ it.order ?: Int.MAX_VALUE }, { it.id }))
         return configuredIds.mapNotNull { byId[it] } + remaining
     }
@@ -46,36 +101,67 @@ sealed interface ContentBlock {
     data class NumberedCard(val number: String, val title: String, val body: String) : ContentBlock
     data class KeyValueCard(val term: String, val definition: String) : ContentBlock
     data class VerseBlock(val lines: List<String>) : ContentBlock
+    data class QuotedParagraph(val text: String) : ContentBlock
     data class SourceNote(val text: String) : ContentBlock
     data class BodyParagraph(val text: String) : ContentBlock
+}
+
+fun StructuredBlock.toContentBlock(): ContentBlock = when (this) {
+    is StructuredBlock.Heading -> ContentBlock.SectionHeading(text)
+    is StructuredBlock.NumberedCard -> ContentBlock.NumberedCard(number, title, body)
+    is StructuredBlock.KeyValueCard -> ContentBlock.KeyValueCard(term, definition)
+    is StructuredBlock.Verse -> ContentBlock.VerseBlock(lines)
+    is StructuredBlock.Quote -> ContentBlock.QuotedParagraph(text)
+    is StructuredBlock.SourceNote -> ContentBlock.SourceNote(text)
+    is StructuredBlock.Paragraph -> ContentBlock.BodyParagraph(text)
 }
 
 private val ParagraphSplitRegex = Regex("\\n\\s*\\n")
 private val WhitespaceCollapseRegex = Regex("\\s+")
 private val DefinitionPrefixRegex = Regex("^([\\p{L}\\p{N}\\s()/&\\-–—]{1,45}):\\s+(\\S.*)$")
-private val NumberedItemRegex = Regex("^(\\d+)\\.\\s+([\\p{L}\\p{N}\\s()/&\\-–—]{1,65}):\\s+(\\S.*)$", RegexOption.DOT_MATCHES_ALL)
-private val StandaloneHeadingRegex = Regex("^([\\p{L}\\p{N}\\s()/&\\-–—]{3,75}):$")
+private val NumberedColonItemRegex = Regex("^(\\d+)\\.\\s+([\\p{L}\\p{N}\\s()/&\\-–—]{1,65}):\\s+(\\S.*)$", RegexOption.DOT_MATCHES_ALL)
+private val NumberedNewlineItemRegex = Regex("^(\\d+)\\.\\s+([\\p{L}\\p{N}\\s()/&\\-–—]{1,65})\\R+(\\S.*)$", RegexOption.DOT_MATCHES_ALL)
+private val StandaloneHeadingRegex = Regex("^([\\p{L}\\p{N}\\s()/&\\-–—]{3,75}):?$")
 private val StanzaRegex = Regex("^(?:(?:\\d+\\.)?\\d+(?:–\\d+)?\\.?|[IVXLCDM]+(?:–[IVXLCDM]+)?)\\.\\s+\\S.*$", RegexOption.DOT_MATCHES_ALL)
+
+private fun isQuotedText(text: String): Boolean {
+    val trimmed = text.trimStart()
+    return trimmed.startsWith("\"") || trimmed.startsWith("“")
+}
 
 fun parseContentBlocks(content: String): List<ContentBlock> {
     if (content.isBlank()) return emptyList()
-    return content.split(ParagraphSplitRegex).mapNotNull { raw ->
-        val paragraph = raw.trim().takeIf { it.isNotEmpty() } ?: return@mapNotNull null
-        if (paragraph.startsWith("Source & Study Note:") || paragraph.startsWith("Source and Translation Note", ignoreCase = true)) {
-            return@mapNotNull ContentBlock.SourceNote(paragraph)
+    return content.split(ParagraphSplitRegex).flatMap { raw ->
+        val trimmedRaw = raw.trim()
+        if (trimmedRaw.isEmpty()) return@flatMap emptyList()
+        if (trimmedRaw.startsWith("Source & Study Note:") || trimmedRaw.startsWith("Source and Translation Note", ignoreCase = true)) {
+            return@flatMap listOf(ContentBlock.SourceNote(trimmedRaw))
         }
-        val lines = paragraph.lines().map { it.trim() }.filter { it.isNotEmpty() }
-        if (lines.isEmpty()) return@mapNotNull null
+        val lines = raw.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        if (lines.isEmpty()) return@flatMap emptyList()
         if (lines.size == 1 && lines[0].endsWith(':') && lines[0].length in 4..76 && lines[0].count { it == ' ' } <= 9) {
-            StandaloneHeadingRegex.matchEntire(lines[0])?.let { return@mapNotNull ContentBlock.SectionHeading(it.groupValues[1].trim()) }
-        }
-        if (lines[0][0].isDigit()) {
-            NumberedItemRegex.matchEntire(paragraph)?.let {
-                return@mapNotNull ContentBlock.NumberedCard(it.groupValues[1], it.groupValues[2].trim().replace(WhitespaceCollapseRegex, " "), it.groupValues[3].trim())
+            StandaloneHeadingRegex.matchEntire(lines[0])?.let {
+                return@flatMap listOf(ContentBlock.SectionHeading(it.groupValues[1].trim()))
             }
         }
-        if (lines.size >= 2 && StanzaRegex.matches(paragraph) || lines.size >= 3 && lines.all { it.length <= 75 }) {
-            return@mapNotNull ContentBlock.VerseBlock(lines)
+        if (lines.all { isQuotedText(it) }) {
+            return@flatMap lines.map { ContentBlock.QuotedParagraph(it) }
+        }
+        if (lines[0][0].isDigit()) {
+            val match = NumberedColonItemRegex.matchEntire(trimmedRaw)
+                ?: NumberedNewlineItemRegex.matchEntire(trimmedRaw)
+            match?.let {
+                return@flatMap listOf(
+                    ContentBlock.NumberedCard(
+                        it.groupValues[1],
+                        it.groupValues[2].trim().replace(WhitespaceCollapseRegex, " "),
+                        it.groupValues[3].trim()
+                    )
+                )
+            }
+        }
+        if (lines.size >= 2 && StanzaRegex.matches(trimmedRaw) || lines.size >= 3 && lines.all { it.length <= 75 }) {
+            return@flatMap listOf(ContentBlock.VerseBlock(lines))
         }
         val firstLine = lines[0]
         val colonIndex = firstLine.indexOf(':')
@@ -86,11 +172,18 @@ fun parseContentBlocks(content: String): List<ContentBlock> {
                     match.groupValues[2].trim().takeIf { it.isNotEmpty() }?.let(::add)
                     for (i in 1 until lines.size) add(lines[i])
                 }.joinToString("\n")
-                if (term.isNotEmpty() && body.isNotEmpty()) return@mapNotNull ContentBlock.KeyValueCard(term, body)
+                if (term.isNotEmpty() && body.isNotEmpty()) return@flatMap listOf(ContentBlock.KeyValueCard(term, body))
             }
         }
-        ContentBlock.BodyParagraph(paragraph)
+        listOf(ContentBlock.BodyParagraph(trimmedRaw))
     }
+}
+
+fun buildLessonContentBlocks(lesson: Lesson): List<ContentBlock> {
+    if (lesson.blocks.isNotEmpty()) {
+        return lesson.blocks.map { it.toContentBlock() }
+    }
+    return parseContentBlocks(lesson.content)
 }
 
 object LessonRepository {
@@ -98,7 +191,11 @@ object LessonRepository {
     private const val CURRICULUM_ASSET_PATH = "curriculum.json"
     @Volatile private var cachedLessons: List<Lesson>? = null
     @Volatile private var cachedBlocksByLessonId: Map<Int, List<ContentBlock>> = emptyMap()
-    private val jsonParser = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val jsonParser = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+        classDiscriminator = "type"
+    }
 
     suspend fun getCurriculum(context: Context, forceRefresh: Boolean = false): List<Lesson> {
         if (!forceRefresh) cachedLessons?.let { return it }
@@ -109,7 +206,7 @@ object LessonRepository {
                 jsonParser.decodeFromString<List<Lesson>>(rawJson)
             }.onFailure { Log.e(TAG, "Failed to load $CURRICULUM_ASSET_PATH", it) }.getOrDefault(emptyList())
             if (decoded.isNotEmpty()) {
-                cachedBlocksByLessonId = decoded.associate { it.id to parseContentBlocks(it.content) }
+                cachedBlocksByLessonId = decoded.associate { it.id to buildLessonContentBlocks(it) }
                 cachedLessons = decoded
             }
             decoded
@@ -121,7 +218,7 @@ object LessonRepository {
 
     suspend fun getContentBlocks(lesson: Lesson): List<ContentBlock> =
         cachedBlocksByLessonId[lesson.id] ?: withContext(Dispatchers.Default) {
-            cachedBlocksByLessonId[lesson.id] ?: parseContentBlocks(lesson.content).also {
+            cachedBlocksByLessonId[lesson.id] ?: buildLessonContentBlocks(lesson).also {
                 cachedBlocksByLessonId = cachedBlocksByLessonId + (lesson.id to it)
             }
         }

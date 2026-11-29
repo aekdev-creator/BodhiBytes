@@ -86,7 +86,7 @@ import dev.alex.bodhibytes.data.CurriculumModuleSpec
 import dev.alex.bodhibytes.data.CurriculumStructure
 import dev.alex.bodhibytes.data.Lesson
 import dev.alex.bodhibytes.data.LessonRepository
-import dev.alex.bodhibytes.data.parseContentBlocks
+import dev.alex.bodhibytes.data.buildLessonContentBlocks
 
 data class LessonModule(val title: String, val lessons: List<Lesson>, val summary: String = "")
 
@@ -185,7 +185,11 @@ fun LessonListScreen(
     val trimmedQuery = searchQuery.trim()
     val filteredLessons = remember(allLessons, trimmedQuery) {
         if (trimmedQuery.isEmpty()) emptyList()
-        else allLessons.filter { it.title.contains(trimmedQuery, true) || it.summary.contains(trimmedQuery, true) || it.content.contains(trimmedQuery, true) }
+        else allLessons.filter {
+            it.title.contains(trimmedQuery, true) ||
+                it.summary.contains(trimmedQuery, true) ||
+                it.searchableText().contains(trimmedQuery, true)
+        }
     }
     val welcomeLesson = remember { Lesson(0, "Welcome to BodhiBytes", "", "") }
     val homeItems = remember(allLessons) {
@@ -313,10 +317,13 @@ fun LessonDetailScreen(
         if (keepScreenAwake) window?.addFlags(flag) else window?.clearFlags(flag)
         onDispose { window?.clearFlags(flag) }
     }
-    var contentBlocks by remember(lesson.id, lesson.content) {
-        mutableStateOf(LessonRepository.getCachedContentBlocks(lesson.id) ?: if (lesson.content.isEmpty()) emptyList() else parseContentBlocks(lesson.content))
+    var contentBlocks by remember(lesson.id, lesson.content, lesson.blocks) {
+        mutableStateOf(
+            LessonRepository.getCachedContentBlocks(lesson.id)
+                ?: if (lesson.content.isEmpty() && lesson.blocks.isEmpty()) emptyList() else buildLessonContentBlocks(lesson)
+        )
     }
-    LaunchedEffect(lesson.id, lesson.content) {
+    LaunchedEffect(lesson.id, lesson.content, lesson.blocks) {
         if (LessonRepository.getCachedContentBlocks(lesson.id) == null) contentBlocks = LessonRepository.getContentBlocks(lesson)
     }
     val detailListState = rememberLazyListState(initialScrollIndex, initialScrollOffset)
@@ -360,7 +367,7 @@ fun LessonDetailScreen(
                 when (val block = contentBlocks[index]) {
                     is ContentBlock.SectionHeading -> Column(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 2.dp), Arrangement.spacedBy(6.dp)) {
                         Text(block.title, fontSize = readingFontSize.titleFontSize, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.primary.copy(0.25f))
+                        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
                     }
                     is ContentBlock.NumberedCard -> SurfaceCard {
                         Row(Modifier.fillMaxWidth().padding(14.dp), Arrangement.spacedBy(12.dp)) {
@@ -387,13 +394,21 @@ fun LessonDetailScreen(
                             }
                         }
                     }
+                    is ContentBlock.QuotedParagraph -> Text(
+                        block.text,
+                        fontSize = readingFontSize.bodyFontSize,
+                        lineHeight = readingLineSpacing.lineHeight,
+                        fontStyle = FontStyle.Italic,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.fillMaxWidth().padding(start = 20.dp)
+                    )
                     is ContentBlock.SourceNote -> Surface(Modifier.fillMaxWidth().padding(top = 4.dp), RoundedCornerShape(10.dp), MaterialTheme.colorScheme.surfaceVariant.copy(0.7f), border = cardBorder()) {
                         Text(block.text, style = MaterialTheme.typography.bodySmall, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(12.dp))
                     }
                     is ContentBlock.BodyParagraph -> Text(block.text, fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.fillMaxWidth())
                 }
             }
-            if (lesson.content.isNotBlank() || lesson.summary.isNotBlank()) {
+            if (lesson.searchableText().isNotBlank() || lesson.summary.isNotBlank()) {
                 item(key = "lesson_footer_navigation_button") {
                     Spacer(Modifier.height(8.dp))
                     if (nextLesson != null) {

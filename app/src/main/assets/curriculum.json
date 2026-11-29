@@ -1,128 +1,1254 @@
 [
   {
     "id": 1,
-    "title": "Buddhist Words and Their Meanings",
-    "summary": "Explore key traditional Sanskrit terms used throughout Buddhist philosophy to deepen your understanding of the teachings.",
-    "content": "Understanding the foundational terminology of Buddhism opens a clearer window into the philosophy and meditative traditions.\n\nDharma: The Buddha's teachings.\n\nNirvāṇa: Extinguishment of attachment and grasping, resulting in peace.\n\nBodhi: Enlightenment.\n\nCitta: Mind.\n\nBodhicitta: The enlightened mind.\n\nSattva: Living beings.\n\nBodhisattva: A person on the path to enlightenment out of compassion for all beings.\n\nSentient Beings: Living creatures who view the world through their senses.\n\nEquanimity: Unshakeable emotional balance undisturbed by fluctuating life conditions.\n\nSaṅgha: The community of monks, nuns, and practitioners walking the path together.\n\nSaṃsāra: The ongoing, repetitive cycle of birth, existence, and dying.\n\nPrajñā: Transcendent wisdom and intuitive insight into reality and emptiness.\n\nMaitrī: Boundless loving-kindness and goodwill toward all living beings.\n\nKalyāṇa-mitra: A spiritual friend, mentor, or guide along the path.\n\nUpāya: Skillful means or adaptive strategies used to guide practice.\n\nEpithet: A descriptive title or honorary phrase used to characterize a figure or quality, such as a title of the Buddha.\n\nTathāgata: An epithet for the Buddha, meaning one who has realized ultimate truth.\n\nSugata: An epithet for the Buddha meaning \"Well-Gone\" or \"One Who Has Blissfully Gone,\" signifying complete awakening and liberation.\n\nMadhyamaka: The \"Middle Way\" school demonstrating the emptiness of all phenomena.\n\nPrecepts: Voluntary ethical training guidelines undertaken to cultivate non-harm, inner peace, and clarity of mind.\n\nAscetic: A practitioner who voluntarily renounces worldly comforts and sensual indulgences to cultivate self-discipline and spiritual focus.\n\nMonastic: A member of a dedicated religious community—such as a monk or nun—who lives a structured life of vows, study, and practice.\n\nAlms: Food, clothing, or offerings generously given by laypeople to support monks, nuns, and mendicants.\n\nMendicant: A wandering ascetic or monastic practitioner who relies on alms and lives a simple, non-possessive life.\n\nSūtra: Discourse attributed to the Buddha.\n\nConcept / Conceptual: A memory or thought about something.\n\nPhenomena: What you observe with your senses, observable events.\n\nDependent Origination (Dependent Arising): Everything you observe results from causes and conditions.\n\nIgnorance: Viewing what you observe to be more than dependent arising by conceptualizing."
+    "title": "The Middle Way, Four Noble Truths, and Turning the Wheel",
+    "summary": "Exploring the Middle Way, the eight factors, the Four Noble Truths and their three turns, awakening, the Dharma eye, and turning the Wheel of Dharma.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "The Middle Way sits at the heart of Dharma teachings."
+      },
+      {
+        "type": "heading",
+        "text": "Two Extremes to Avoid"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Over-Indulgence",
+        "body": "Chasing sensual pleasures that are low, coarse, ignoble, and unprofitable."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Self-Denial",
+        "body": "Severe self-mortification and harsh asceticism that are painful, ignoble, and unprofitable."
+      },
+      {
+        "type": "heading",
+        "text": "The Middle Way and the Eightfold Path"
+      },
+      {
+        "type": "paragraph",
+        "text": "Stepping between both extremes opens the Middle Way—bringing calm, clear insight, awakening, and peace."
+      },
+      {
+        "type": "paragraph",
+        "text": "This path is the Noble Eightfold Path, consisting of eight factors: Right View, Right Intention, Right Speech, Right Action, Right Livelihood, Right Effort, Right Mindfulness, and Right Concentration."
+      },
+      {
+        "type": "heading",
+        "text": "The Four Noble Truths"
+      },
+      {
+        "type": "paragraph",
+        "text": "Paired with the Middle Way, the Four Noble Truths work like a doctor's diagnosis: spotting the condition, finding its root cause, checking if a cure is possible, and prescribing treatment."
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "The Truth of Suffering",
+        "body": "Life includes unavoidable hardships—birth, aging, illness, death, grief, despair, being stuck with what we dislike, and losing or missing what we want."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "The Origin of Suffering",
+        "body": "Craving (for sensual pleasure, continued existence, or non-existence), paired with grasping, aversion, and ignorance."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "The Cessation of Suffering",
+        "body": "True peace comes when craving is fully released and fades away."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "The Path to Cessation",
+        "body": "Applying the practical treatment—the Noble Eightfold Path."
+      },
+      {
+        "type": "heading",
+        "text": "Three Turns of Insight"
+      },
+      {
+        "type": "paragraph",
+        "text": "Each of the four truths unfolds across three turns: recognizing the truth, knowing what to do with it (understand, abandon, realize, or cultivate), and doing it."
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Complete Awakening and Unshakable Freedom",
+        "body": "Pure knowledge and vision across all twelve aspects (four truths × three turns) bring full awakening and unshakable liberation."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "The Arising of the Dharma Eye",
+        "body": "Direct insight that whatever arises is subject to cessation."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Setting the Wheel in Motion",
+        "body": "Directly seeing the truth sets the Wheel of Dharma turning toward liberation."
+      }
+    ]
   },
   {
     "id": 2,
-    "title": "The Middle Way",
-    "summary": "Discovering the balanced path between over-indulgence and self-denial as taught in the first discourse.",
-    "content": "The Middle Way is the core framework of Buddhist teachings. It was first introduced by the Buddha in his inaugural discourse delivered to five monks at the Deer Park.\n\nThe Buddha identified two physical and emotional extremes to avoid:\n\n1. Over-Indulgence: Pursuing sensual pleasures which are low, coarse, unworthy, and unprofitable.\n\n2. Self-Denial: Avoiding worldly pleasures and fasting which is painful, unworthy, and unprofitable.\n\nAvoiding both extremes, the Buddha realized the Middle Path—leading to calm, insight, enlightenment, and ultimate peace.\n\nThis Middle Path is the Noble Eightfold Path, consisting of eight practical factors for ethical and mental development."
+    "title": "The Five Aggregates and Non-Self",
+    "summary": "Examining the five aspects of experience and showing why none of them is a permanent self.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Five aspects of human experience—the five aggregates—are examined to see why they are not-self."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each aspect of experience is tested directly: if something were truly a permanent self, it would be under complete control and would not lead to distress or change. Because these aspects shift, are conditioned, and cannot be permanently controlled, clinging to them as \"me\" or \"mine\" leads to distress, while seeing them clearly as they are brings disenchantment and freedom."
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Form",
+        "body": "Physical form—including the body and sensory matter—is changeable and subject to conditions rather than a permanent, standalone self."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Feeling",
+        "body": "Pleasant, painful, and neutral sensations arise and pass in response to contact and conditions rather than remaining under permanent control."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Perception",
+        "body": "Recognizing, labeling, and interpreting what we encounter is a shifting mental process rather than a fixed self."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Mental Formations",
+        "body": "Intentions, impulses, moods, and habitual reactions arise and fade depending on conditions rather than acting as an unchanging owner."
+      },
+      {
+        "type": "numbered_card",
+        "number": "5",
+        "title": "Consciousness",
+        "body": "Moment-to-moment awareness of sights, sounds, smells, tastes, touches, and mental objects arises through conditions and is not a static, independent self."
+      }
+    ]
   },
   {
     "id": 3,
-    "title": "The Four Noble Truths",
-    "summary": "Building upon the Middle Way, this lesson explores the foundational diagnosis of human suffering, its root cause, its cessation, and the path to freedom.",
-    "content": "Having established the Middle Way as the practical method to live by, the Buddha detailed the four fundamental truths that form the backbone of his philosophy. They act like a physician's diagnosis: identifying the condition, finding its root cause, determining whether a cure is possible, and prescribing the treatment.\n\n1. The Truth of Suffering: Acknowledging that life involves inevitable challenges, including birth, aging, sickness, death, and emotional distress.\n\n2. The Origin of Suffering: Tracing the root cause back to craving, attachment, and passionate greed.\n\n3. The Cessation of Suffering: Understanding that true peace is found through the complete release and relinquishment of that craving.\n\n4. The Path to Cessation: Applying the practical treatment — the Noble Eightfold Path."
+    "title": "Sensory Experience, Disenchantment, and Release",
+    "summary": "Exploring how reactivity across the six sense bases creates distress, and how clear insight leads to disenchantment and release.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Sensory experience unfolds across the six internal sense bases (eye, ear, nose, tongue, body, and mind), their corresponding sense objects (sights, sounds, smells, tastes, touches, and mental objects), the consciousness that arises from them, the contact that brings them together, and the pleasant, painful, or neutral feelings conditioned by that contact."
+      },
+      {
+        "type": "heading",
+        "text": "How Distress Arises in Sensory Experience"
+      },
+      {
+        "type": "paragraph",
+        "text": "1. Attachment, Aversion, and Delusion\nClinging and reactivity take root through attachment, ill-will or aversion, and delusion or ignorance across sensory contact and feeling."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Everyday Forms of Distress",
+        "body": "Reactivity and clinging across conditioned experience are bound up with birth, aging, and death, along with sorrow, lamentation, pain, grief, and despair."
+      },
+      {
+        "type": "heading",
+        "text": "From Reactivity to Disenchantment and Release"
+      },
+      {
+        "type": "paragraph",
+        "text": "Seeing clearly how distress operates across the sense bases, their objects, consciousness, contact, and resulting feelings gives rise to disenchantment. Through disenchantment, passion fades away; with the fading of passion comes release, and with release arises the knowledge of liberation from suffering."
+      }
+    ]
   },
   {
     "id": 4,
-    "title": "The Noble Eightfold Path",
-    "summary": "Exploring the eight practical factors of the path that guide ethics, concentration, and wisdom.",
-    "content": "The Noble Eightfold Path is the practical guide designed to lead away from suffering and toward awakening. It is categorized into three essential areas: Ethics, concentration, and wisdom.\n\nThe eight factors are:\n\nRight Action: Refraining from harming living beings, taking what is not given, and misconduct.\n\nRight Speech: Abstaining from false, harsh, divisive, or idle speech.\n\nRight Livelihood: Earning a living in a way that does not cause harm to others.\n\nRight Effort: Cultivating wholesome states of mind and releasing unwholesome ones.\n\nRight Mindfulness: Maintaining clear awareness of body, feelings, and mind.\n\nRight Concentration: Developing deep mental focus, stability, and stillness.\n\nRight Understanding: Developing a clear view of reality and cause-and-effect.\n\nRight Thought: Cultivating intentions of renunciation, goodwill, and harmlessness."
+    "title": "The Three Higher Trainings",
+    "summary": "Engaging in the practical triad of higher ethics, higher concentration, and higher wisdom.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our exploration of the Dharma—from the Middle Way and the Four Noble Truths to the five aggregates, non-self, and sensory disenchantment—we now turn to practical training."
+      },
+      {
+        "type": "paragraph",
+        "text": "That path is structured into the Three Higher Trainings, which contain the eight factors."
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Higher Ethics (Morality)",
+        "body": "Establishing a clean, harmless foundation of speech, action, and livelihood to create safety and mental calm. It encompasses Right Speech, Right Action, and Right Livelihood."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Higher Concentration (Meditation)",
+        "body": "Developing deep mental stability, focus, and clarity through sustained mindfulness. It encompasses Right Effort, Right Mindfulness, and Right Concentration."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Higher Wisdom (Emptiness)",
+        "body": "Applying a sharp, investigative understanding to see through illusions and perceive reality as it is. It encompasses Right Understanding and Right Thought."
+      },
+      {
+        "type": "paragraph",
+        "text": "These three trainings reinforce one another: Ethics supports calm concentration, and calm concentration empowers clear, liberating wisdom."
+      }
+    ]
   },
   {
     "id": 5,
-    "title": "The Three Higher Trainings",
-    "summary": "Engaging in the practical triad of higher ethics, higher concentration, and higher wisdom.",
-    "content": "The path of practice is structured around the Three Higher Trainings, which systematically develop human potential across ethical, mental, and cognitive dimensions:\n\n1. Higher Ethics (Morality): Establishing a clean, harmless foundation of speech, action, and livelihood to create safety and mental calm.\n\n2. Higher Concentration (Meditation): Developing deep mental stability, focus, and clarity through sustained mindfulness.\n\n3. Higher Wisdom (Emptiness): Applying a sharp, investigative understanding to see through illusions and perceive reality as it is.\n\nThese three trainings reinforce one another: Ethics supports calm concentration, and calm concentration empowers clear, liberating wisdom."
+    "title": "The Five Moral Precepts",
+    "summary": "Explore the foundational ethical training of the Five Precepts and how mindful restraint cultivates inner peace, trust, and clarity.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "What Are the Five Moral Precepts"
+      },
+      {
+        "type": "paragraph",
+        "text": "In Buddhism, the Five Moral Precepts form the foundational ethical framework for lay practitioners and beginners on the path. Rather than acting as rigid commandments imposed from outside, the precepts are voluntary training rules undertaken to free the mind from harm, guilt, and agitation."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ethical conduct stabilizes attention and supports meditative clarity and insight. When our actions do not create fear or regret, the mind naturally settles more easily."
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Abstaining from Taking Life",
+        "body": "Practicing non-harm and reverence for all living beings. This training cultivates kindness, patience, and compassion, moving away from cruelty, anger, and violence toward both people and other creatures."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Abstaining from Taking What Is Not Given",
+        "body": "Practicing generosity, honesty, and respect for others' property and well-being. It means refraining from theft, fraud, manipulation, or taking advantage of others' vulnerabilities."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Abstaining from Sexual Misconduct",
+        "body": "Practicing care, integrity, and respect in relationships and intimacy. It means avoiding harm, exploitation, deception, or breaking trust in ways that cause emotional or relational suffering."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Abstaining from False Speech",
+        "body": "Practicing truthfulness, reliability, and wholesome communication. Beyond avoiding outright lies, this training encourages speech that is honest, helpful, timely, and free from harshness, gossip, or division."
+      },
+      {
+        "type": "numbered_card",
+        "number": "5",
+        "title": "Abstaining from Intoxicants That Cloud the Mind",
+        "body": "Practicing mindfulness and clear awareness by avoiding alcohol and intoxicants that dull perception or weaken self-restraint. Because heedlessness makes it much easier to break the other four precepts, this fifth precept serves as a safeguard for overall mindfulness."
+      },
+      {
+        "type": "heading",
+        "text": "Living the Precepts Skillfully"
+      },
+      {
+        "type": "paragraph",
+        "text": "The precepts are meant to be practiced with wisdom and self-compassion rather than perfectionism or judgment. If a precept is slipped on, reflecting honestly on what happened, learning from it, and renewing one's intention keeps the ethical path alive and constructive."
+      }
+    ]
   },
   {
     "id": 6,
-    "title": "The Five Moral Precepts",
-    "summary": "Explore the foundational ethical training of the Five Precepts and how mindful restraint cultivates inner peace, trust, and clarity.",
-    "content": "What Are the Five Moral Precepts:\n\nIn Buddhism, the Five Moral Precepts form the foundational ethical framework for lay practitioners and beginners on the path. Rather than acting as rigid commandments imposed from outside, the precepts are voluntary training rules undertaken to free the mind from harm, guilt, and agitation.\n\nEthical conduct stabilizes attention and supports meditative clarity and insight. When our actions do not create fear or regret, the mind naturally settles more easily.\n\n1. Abstaining from Taking Life: Practicing non-harm and reverence for all living beings. This training cultivates kindness, patience, and compassion, moving away from cruelty, anger, and violence toward both people and other creatures.\n\n2. Abstaining from Taking What Is Not Given: Practicing generosity, honesty, and respect for others' property and well-being. It means refraining from theft, fraud, manipulation, or taking advantage of others' vulnerabilities.\n\n3. Abstaining from Sexual Misconduct: Practicing care, integrity, and respect in relationships and intimacy. It means avoiding harm, exploitation, deception, or breaking trust in ways that cause emotional or relational suffering.\n\n4. Abstaining from False Speech: Practicing truthfulness, reliability, and wholesome communication. Beyond avoiding outright lies, this training encourages speech that is honest, helpful, timely, and free from harshness, gossip, or division.\n\n5. Abstaining from Intoxicants That Cloud the Mind: Practicing mindfulness and clear awareness by avoiding alcohol and intoxicants that dull perception or weaken self-restraint. Because heedlessness makes it much easier to break the other four precepts, this fifth precept serves as a safeguard for overall mindfulness.\n\nLiving the Precepts Skillfully:\n\nThe precepts are meant to be practiced with wisdom and self-compassion rather than perfectionism or judgment. If a precept is slipped on, reflecting honestly on what happened, learning from it, and renewing one's intention keeps the ethical path alive and constructive."
+    "title": "The Three Marks of Existence",
+    "summary": "Exploring the three fundamental characteristics shared by all things: impermanence, unsatisfactoriness, and non-self.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "The Three Marks of Existence form the foundational lens through which reality is viewed in these teachings. Everything in the physical and mental universe shares three universal characteristics:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Impermanence",
+        "body": "All conditioned things are transient, shifting, and in constant flux."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Unsatisfactoriness",
+        "body": "Clinging to these temporary things as if they are permanent or controllable creates inevitable friction and distress."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Non-Self",
+        "body": "There is no static, permanent, or isolated ego at the core of our experience."
+      },
+      {
+        "type": "paragraph",
+        "text": "Recognizing these three marks cuts through illusion, dismantles mental clinging, and clears the path toward deep inner peace."
+      }
+    ]
   },
   {
     "id": 7,
-    "title": "The Three Marks of Existence",
-    "summary": "Exploring the three fundamental characteristics shared by all things: impermanence, unsatisfactoriness, and non-self.",
-    "content": "The Three Marks of Existence form the foundational lens through which reality is viewed in these teachings. Everything in the physical and mental universe shares three universal characteristics:\n\n1. Impermanence: All conditioned things are transient, shifting, and in constant flux.\n\n2. Unsatisfactoriness: Clinging to these temporary things as if they are permanent or controllable creates inevitable friction and distress.\n\n3. Non-Self: There is no static, permanent, or isolated ego at the core of our experience.\n\nRecognizing these three marks cuts through illusion, dismantles mental clinging, and clears the path toward deep inner peace."
+    "title": "Impermanence",
+    "summary": "Understanding that all conditioned phenomena are transient, shifting, and in constant flux.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our understanding of experience, we examine impermanence as the first of the Three Marks of Existence. Rather than being a gloomy idea, seeing impermanence clearly is a foundational insight on the path to freedom from distress."
+      },
+      {
+        "type": "heading",
+        "text": "What Impermanence Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "In Buddhist teachings, impermanence is the universal characteristic of all conditioned or compounded phenomena—anything brought together by causes and conditions. Because conditions continually shift, everything arises, changes, and passes away. Physical matter, seasons, relationships, bodily sensations, thoughts, and moods are all part of this ongoing flow."
+      },
+      {
+        "type": "heading",
+        "text": "How Clinging Creates Distress"
+      },
+      {
+        "type": "paragraph",
+        "text": "Distress deepens when we expect temporary experiences to stay fixed or treat fleeting conditions as permanent refuges. We often cling to pleasant moments and try to hold them frozen in time, while resisting painful or uncomfortable states and wishing they would vanish immediately. Both forms of grasping push against the natural movement of change, creating friction, tension, and disappointment."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Impermanence"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Noticing Subtle Shifts",
+        "body": "Begin with low-stakes moments in everyday life, such as a passing sound, a shifting mood, or the rhythm of breathing, observing how experiences form and dissolve without forcing them to change."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Loosening Grasping and Aversion",
+        "body": "When pleasant experiences arise, enjoy them lightly without demanding they last forever; when difficult feelings arrive, recognize that they are passing events rather than permanent realities."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Cultivating Equanimity",
+        "body": "Seeing both joy and sorrow as part of life's changing tide supports steadiness of heart—staying open and responsive without being swept away by every shift."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Impermanence does not mean apathy, cold detachment, or giving up on caring. Knowing that a moment, conversation, or season is temporary can actually make us more attentive, present, and compassionate while it is here. Nor is it about forcing yourself to feel indifferent; it is a quiet, honest recognition of how things actually unfold."
+      }
+    ]
   },
   {
     "id": 8,
-    "title": "Impermanence",
-    "summary": "Understanding that all conditioned phenomena are transient, shifting, and in constant flux.",
-    "content": "Building on our understanding of experience, we examine impermanence as the underlying characteristic of all conditioned experience.\n\nBecause all conditioned phenomena arise due to causes, they are transient, shifting, and constantly in flux. Grasping onto temporary things as if they are permanent is what deepens distress.\n\nUnderstanding impermanence liberates the mind. When we realize that both pleasant and painful experiences are fleeting, we stop clinging, cultivate deep equanimity, and uncover lasting inner peace."
+    "title": "Unsatisfactoriness",
+    "summary": "Examining how grasping onto impermanence and trying to control changing conditions leads to friction and distress.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building directly upon the reality of impermanence, we examine unsatisfactoriness as the second of the Three Marks of Existence. Rather than being a cynical judgment on life, this insight reveals why chasing lasting security in shifting conditions leaves us restless and how we can find genuine ease."
+      },
+      {
+        "type": "heading",
+        "text": "What Unsatisfactoriness Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Unsatisfactoriness is the inherent limitation, restlessness, and subtle friction found across all conditioned experience. Because every physical and mental state is shaped by changing causes and conditions, nothing in the conditioned world remains fixed or offers permanent, unshakeable fulfillment. Even good things—health, comfort, achievements, relationships, and pleasant moods—carry a built-in vulnerability because they cannot stay the same forever."
+      },
+      {
+        "type": "heading",
+        "text": "How Expectations Fuel Friction"
+      },
+      {
+        "type": "paragraph",
+        "text": "Friction arises when we look to temporary states for lasting security or demand that changing experiences stay intact. We often chase novelty to fill a quiet sense of restlessness, hold onto what feels good, or resist what feels uncomfortable. When circumstances inevitably shift or fall short of our expectations, that gap between how we want things to be and how they actually are creates strain, dissatisfaction, and inner tension."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Unsatisfactoriness"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Recognizing Subtle Restlessness",
+        "body": "Notice the everyday moments when you feel mildly uneasy, incomplete, or eager for the next thing, even when nothing overtly bad is happening."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Questioning Permanent Guarantees",
+        "body": "Gently observe where you are relying on a mood, role, outcome, or possession to give you permanent peace of mind, and recognize its limits honestly."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Resting in Steadier Ground",
+        "body": "Instead of trying to force changing conditions into permanent stability, practice meeting whatever is present with clarity, patience, and emotional balance."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Recognizing unsatisfactoriness does not mean that life is miserable or that enjoyable moments have no value. Pleasant experiences can still be appreciated while they last, and difficulties can still be met with care. Seeing the limits of conditioned things simply frees us from expecting them to carry a weight they cannot bear, opening the way to a calmer, more resilient peace."
+      }
+    ]
   },
   {
     "id": 9,
-    "title": "Unsatisfactoriness",
-    "summary": "Examining how grasping onto impermanence and trying to control changing conditions leads to friction and distress.",
-    "content": "Building directly upon the reality of impermanence, unsatisfactoriness is the inherent limitation and friction found in all conditioned things.\n\nBecause every physical and mental experience is constantly shifting, nothing within the conditioned world can provide permanent, unshakeable satisfaction. When we expect temporary states to remain stable or treat them as sources of ultimate security, we create inner tension and distress.\n\nRecognizing unsatisfactoriness is not meant to be pessimistic, but rather profoundly liberating. It helps us release unrealistic expectations, stop striving for permanent control over changing conditions, and find a deeper peace independent of external circumstances."
+    "title": "Non-Self",
+    "summary": "Discovering that at the core of human experience there is no static, permanent, or isolated ego.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "As a core insight alongside impermanence and unsatisfactoriness, we examine non-self as the third of the Three Marks of Existence. Rather than taking away who you are, seeing through a rigid sense of self frees you from exhausting self-defense and opens space for genuine warmth and ease."
+      },
+      {
+        "type": "heading",
+        "text": "What Non-Self Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Non-self is the recognition that there is no fixed, permanent, or standalone ego at the center of our experience. What we call a self is made up of shifting physical sensations, feelings, perceptions, mental habits, and moments of awareness that arise and pass in dependence on conditions. Because all of these parts are constantly changing and interconnected, none of them is an unchanging master or permanent owner."
+      },
+      {
+        "type": "heading",
+        "text": "How Ego-Guarding Creates Strain"
+      },
+      {
+        "type": "paragraph",
+        "text": "Strain builds when we treat a passing mood, role, opinion, or physical trait as a permanent identity that must be protected or proven. We often take criticism as a personal attack, compare ourselves against others, or hold tightly to a story about who we are. Defending a rigid self image takes constant energy and turns ordinary changes into personal threats."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Non-Self"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Observing Experience as a Process",
+        "body": "Notice thoughts, emotions, and bodily sensations as changing events passing through awareness rather than permanent definitions of who you are."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Softening Personal Defensiveness",
+        "body": "When feeling judged, embarrassed, or challenged, pause and notice the urge to protect a fixed image before reacting automatically."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Expanding Empathy and Humility",
+        "body": "Recognizing that others are also shaped by shifting conditions and pressures helps loosen rigid boundaries and fosters kindness."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Non-self does not mean you do not exist, cannot function day to day, or lack personal responsibility. In everyday life, you still make choices, care for loved ones, and experience the results of your actions. Seeing through a rigid ego simply removes unnecessary weight, allowing everyday life to unfold with greater openness, humility, and freedom."
+      }
+    ]
   },
   {
     "id": 10,
-    "title": "Non-Self",
-    "summary": "Discovering that at the core of human experience there is no static, permanent, or isolated ego.",
-    "content": "As the culmination of insight into impermanence, emptiness, and unsatisfactoriness, the teaching of non-self reveals that there is no static, permanent, or isolated ego at the center of human existence.\n\nWe commonly view our thoughts, emotions, and physical bodies as an unchanging core identity. However, when we observe closely, we see that these elements are merely a fluid, interdependent process changing from moment to moment.\n\nRealizing non-self dissolves the heavy burden of guarding a fixed ego. Without a rigid self to defend, the mind opens up to boundless empathy, humility, and effortless freedom."
+    "title": "Impermanence and Death",
+    "summary": "Contemplating the transience of life and physical existence to overcome worldly attachment and prioritize meaningful practice.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Impermanence and death remind us that every conditioned physical and mental state is temporary. Rather than feeling defeated by how fleeting life is, facing this reality honestly helps us cut through superficial distractions and prioritize what truly matters."
+      },
+      {
+        "type": "heading",
+        "text": "What Contemplating Death Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "In practice, contemplating impermanence and death is the steady recognition that our time and changing conditions are limited and uncertain. Every body, relationship, mood, and chapter of life is subject to change and eventual ending. Seeing this clearly brings our attention back to the present moment instead of postponing care, kindness, and growth for an imagined future."
+      },
+      {
+        "type": "heading",
+        "text": "How Denying Mortality Fuels Distraction"
+      },
+      {
+        "type": "paragraph",
+        "text": "We often live as though we have endless time ahead, putting off meaningful conversations, holding onto old grudges, or chasing busyness to avoid discomfort. When we ignore the reality of endings, small irritations can feel urgent while deeper values get pushed aside. Denial breeds complacency and scattered energy."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Impermanence and Death"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Grounding in Present Priorities",
+        "body": "Ask yourself what deserves genuine care and attention today rather than getting lost in routine or petty friction."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Releasing Grudges and Clinging",
+        "body": "Notice where resentment, pride, or over-attachment is weighing you down, and practice letting go of what is not worth carrying forward."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Cultivating Warmth and Urgency",
+        "body": "Let the briefness of life inspire gentle urgency toward patience, generosity, and clear-eyed living."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Contemplating impermanence and death is not meant to make you morbid, anxious, or detached from everyday life. On the contrary, it helps soften fear of the unknown and deepens appreciation for the people and moments right in front of you. By meeting transience calmly, you gain clarity, warmth, and a steadier sense of purpose."
+      }
+    ]
   },
   {
     "id": 11,
-    "title": "Impermanence and Death",
-    "summary": "Contemplating the transience of life and physical existence to overcome worldly attachment and prioritize meaningful practice.",
-    "content": "Impermanence and death remind us that every conditioned physical and mental state is temporary. Acknowledging that life is fleeting helps cut through superficial distractions and idle pursuits.\n\nWhen we confront the reality of death honestly, we stop taking our time for granted. It inspires a strong sense of urgency to focus our lives on meaningful inner development, kindness, and wisdom.\n\nInstead of causing despair, meditating on impermanence brings a liberating clarity, helping us let go of petty grievances and invest our energy into what truly matters."
+    "title": "Karma (Cause and Effect)",
+    "summary": "Understanding how intentional actions yield corresponding ethical and psychological results in human experience.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our contemplation of impermanence and death, we now examine karma (cause and effect) as a practical guide for how we use the time we have. Seeing that life is fleeting makes everyday choices matter more, showing how our present intentions and actions shape our ongoing experience."
+      },
+      {
+        "type": "heading",
+        "text": "What Karma Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Karma refers to the principle of moral cause and effect—how intentional actions of body, speech, and mind leave imprints and yield corresponding results. Rather than being a fixed fate handed down from outside, karma centers on intention and volition: what we deliberately choose to think, say, and do. Over time, repeated habits and choices reinforce patterns in our mind and in how we relate to the world."
+      },
+      {
+        "type": "heading",
+        "text": "How Intentions Shape Experience"
+      },
+      {
+        "type": "paragraph",
+        "text": "Actions rooted in generosity, kindness, and clarity naturally foster steadiness, trust, and inner ease. By contrast, actions driven by greed, hostility, or confusion tend to create friction, defensiveness, and distress. Even when results take time to ripen, the direction we set in our intentions influences how we meet future circumstances."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Karma"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Pausing to Check Intention",
+        "body": "Before speaking or acting, take a brief moment to notice what is motivating you—whether it is care and clarity or reactivity and tension."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Choosing Constructive Responses",
+        "body": "When unhelpful impulses arise, look for a steadier, kinder way to respond rather than acting out of habit."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Reflecting Without Self-Condemnation",
+        "body": "At the end of the day, review your actions honestly so you can learn from missteps and strengthen helpful habits."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Karma does not mean that every difficult event is simply deserved or that we have no agency to change our path. Many factors influence what happens in life, and present circumstances are not locked in stone. Recognizing cause and effect empowers us to take thoughtful responsibility for our choices and cultivate healthier states of mind."
+      }
+    ]
   },
   {
     "id": 12,
-    "title": "Karma (Cause and Effect)",
-    "summary": "Understanding how intentional actions yield corresponding ethical and psychological results in human experience.",
-    "content": "Karma refers to the universal principle of moral cause and effect. Every intentional action of body, speech, and mind leaves a deep impression and bears fruit in corresponding experiences.\n\nWholesome intentions rooted in generosity, kindness, and clarity lead naturally to inner peace and positive outcomes. Conversely, unwholesome actions driven by greed, hostility, or delusion generate friction and distress.\n\nUnderstanding karma places personal responsibility squarely in our own hands. By observing our intentions and choosing constructive actions, we actively shape our future state of mind and well-being."
+    "title": "Developing Bodhicitta",
+    "summary": "Cultivating universal love, compassion, and the altruistic aspiration to attain full awakening for the benefit of all.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our understanding of karma and personal responsibility, we now explore developing bodhicitta as a way to direct our intentions toward the widest possible benefit. Seeing how our choices shape our own state of mind naturally opens the question of how we can use our energy to support others."
+      },
+      {
+        "type": "heading",
+        "text": "What Bodhicitta Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bodhicitta is the heartfelt aspiration to achieve full awakening specifically so that we can help all living beings overcome distress and find lasting peace. It combines a deep wish to free others from suffering with the determination to develop the wisdom and capacity needed to be truly helpful. Rather than treating awakening as a private prize, bodhicitta orientates practice around care and service."
+      },
+      {
+        "type": "heading",
+        "text": "How Self-Centeredness Narrows Perspective"
+      },
+      {
+        "type": "paragraph",
+        "text": "When our attention stays locked on narrow self-interest, everyday life can feel tight, guarded, and competitive. We easily become preoccupied with protecting our own comfort or status and overlook the shared struggles of those around us. Over time, a purely self-focused outlook keeps the heart small and reinforces feelings of separation."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Bodhicitta"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Remembering Shared Vulnerability",
+        "body": "Notice that everyone around you wants to avoid distress and feel safe, just as you do."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Widening Care in Daily Moments",
+        "body": "Bring a gentle wish for another person's well-being into ordinary tasks, conversations, or difficult interactions."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Grounding Effort in Altruism",
+        "body": "Before starting a task or practice, pause briefly and set the intention to let it serve the broader good."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Developing bodhicitta does not mean ignoring your own limits, burning yourself out, or pretending to feel boundless warmth on command. Sustainable care includes boundaries, honesty, and patience with where you are starting from. Even a small, sincere wish to be helpful begins shifting how we show up day to day."
+      }
+    ]
   },
   {
     "id": 13,
-    "title": "Developing Bodhicitta",
-    "summary": "Cultivating universal love, compassion, and the altruistic aspiration to attain full awakening for the benefit of all.",
-    "content": "Bodhicitta is the heartfelt aspiration to achieve complete awakening specifically for the purpose of helping all living beings overcome distress.\n\nThis mindset shifts focus away from isolated self-interest. It expands the heart through boundless loving-kindness and deep empathy, recognizing that our well-being is entirely bound up with the welfare of others.\n\nCultivating bodhicitta transforms ordinary daily actions into a powerful path of universal service, infusing every task with warmth, purpose, and profound altruism."
+    "title": "Engaging in the Bodhisattva Practices",
+    "summary": "Practicing the six perfections of generosity, ethics, patience, joyous effort, concentration, and wisdom.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "With an altruistic heart established, practice is expressed through the six perfections, which guide active engagement in the world:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Generosity",
+        "body": "Cultivating a spirit of giving and open-handed helpfulness."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Joyous Effort",
+        "body": "Sustaining enthusiasm and steady energy for wholesome endeavors."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Patience",
+        "body": "Developing resilience and emotional balance in the face of provocation or hardship."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Ethical Conduct",
+        "body": "Maintaining integrity and harmlessness in all interactions."
+      },
+      {
+        "type": "numbered_card",
+        "number": "5",
+        "title": "Meditative Concentration",
+        "body": "Cultivating inner stillness and focused clarity."
+      },
+      {
+        "type": "numbered_card",
+        "number": "6",
+        "title": "Wisdom",
+        "body": "Discerning ultimate reality and cutting through mental confusion."
+      },
+      {
+        "type": "paragraph",
+        "text": "Mastering these perfections integrates deep insight with compassionate action in daily life."
+      }
+    ]
   },
   {
     "id": 14,
-    "title": "Engaging in the Bodhisattva Practices",
-    "summary": "Practicing the six perfections of generosity, ethics, patience, joyous effort, concentration, and wisdom.",
-    "content": "With an altruistic heart established, practice is expressed through the six perfections, which guide active engagement in the world:\n\n1. Generosity: Cultivating a spirit of giving and open-handed helpfulness.\n\n2. Ethical Conduct: Maintaining integrity and harmlessness in all interactions.\n\n3. Patience: Developing resilience and emotional balance in the face of provocation or hardship.\n\n4. Joyous Effort: Sustaining enthusiasm and steady energy for wholesome endeavors.\n\n5. Meditative Concentration: Cultivating inner stillness and focused clarity.\n\n6. Wisdom: Discerning ultimate reality and cutting through mental confusion.\n\nMastering these perfections integrates deep insight with compassionate action in daily life."
+    "title": "Tsongkhapa and The Six Perfections",
+    "summary": "Explore the life and teachings of Je Tsongkhapa, founder of the Gelug school, and how he synthesized rigorous study with the practice of the six perfections.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our exploration of the six perfections in Bodhisattva practice, we now examine how Tsongkhapa's teachings bring ethical conduct, compassionate method, and philosophical insight into a unified path."
+      },
+      {
+        "type": "paragraph",
+        "text": "Tsongkhapa was a Tibetan Buddhist teacher and scholar whose writings emphasized combining careful study, disciplined conduct, and meditation. Seeing each perfection as part of a larger whole helps us understand how disciplined study and everyday practice reinforce one another."
+      },
+      {
+        "type": "heading",
+        "text": "The Stages of the Path"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tsongkhapa is widely known for organizing the Buddhist path into clear, progressive stages suited to where a practitioner is starting from. Rather than overwhelming beginners or treating advanced insights as disconnected from daily life, this staged approach shows how foundational ethics, care for others, and deeper insight build naturally step by step."
+      },
+      {
+        "type": "heading",
+        "text": "Uniting Method and Wisdom"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Compassionate Method",
+        "body": "Active care, generosity, patience, and wholesome effort guide how we engage with others and shape our daily conduct."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Clear Philosophical Insight",
+        "body": "Careful investigation and meditation help loosen rigid assumptions and see how things arise in dependence on conditions."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Integrated Practice",
+        "body": "Method and insight support each other—steady ethical care keeps the mind grounded, while clearer insight frees compassion from narrow attachment."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing the Six Perfections Together"
+      },
+      {
+        "type": "paragraph",
+        "text": "In Tsongkhapa's approach, the six perfections are not meant to be practiced as isolated checklists or occasional good deeds. When generosity, joyous effort, patience, ethical conduct, concentration, and wisdom work together, each one strengthens and refines the others in everyday situations."
+      },
+      {
+        "type": "quote",
+        "text": "\"When you have generosity that is disinterested in and unattached to resources, you take up ethical discipline.\""
+      },
+      {
+        "type": "quote",
+        "text": "\"When you have an ethical discipline which restrains you from wrongdoing, you become patient with those who harm you.\""
+      },
+      {
+        "type": "quote",
+        "text": "\"Once you joyously persevere day and night, you will produce the meditative concentration that facilitates the application of your attention to virtuous objects of meditation.\""
+      },
+      {
+        "type": "quote",
+        "text": "\"When your mind is in meditative balance, you will know reality exactly.\""
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tsongkhapa's emphasis on structured study and gradual stages does not mean turning practice into dry theory or putting everyday kindness on hold until later. Instead, it points toward steadier grounding and a more balanced, integrated way of living."
+      }
+    ]
   },
   {
     "id": 15,
-    "title": "Tsongkhapa and The Six Perfections",
-    "summary": "Explore the life and teachings of Je Tsongkhapa, founder of the Gelug school, and how he synthesized rigorous study with the practice of the six perfections.",
-    "content": "The Life of Je Tsongkhapa:\n\nBorn in 1357 in Amdo, Tibet, Je Tsongkhapa Losang Drakpa was a towering figure of Buddhist scholarship and reform.\n\nFrom a young age, he showed extraordinary aptitude for learning and meditation.\n\nHe traveled extensively across Tibet, studying under masters of all major traditions.\n\nTsongkhapa observed that while monastic discipline was sometimes lax and philosophical understanding fragmented, a deep synthesis was needed.\n\nHe founded the Gelug (\"Virtuous\") tradition, emphasizing a balanced approach that united rigorous scholarly study (especially of the Madhyamaka philosophy of emptiness) with deep meditative realization and pure ethical conduct.\n\nThe Lamrim Tradition:\n\nTsongkhapa's greatest literary legacy is the \"Lamrim Chenmo\" (Great Treatise on the Stages of the Path to Enlightenment).\n\nThis monumental work structures the entire Buddhist path into stages suitable for practitioners of varying capacities, showing how foundational ethics, the development of Bodhicitta, and profound insight fit seamlessly together.\n\nSynthesizing Wisdom and Method:\n\nCentral to Tsongkhapa's teaching is the indivisibility of method (compassion, bodhicitta, and the six perfections) and wisdom (the realization of emptiness).\n\nHe argued that meditation without philosophical analysis lacks the sharp tool to cut ego, while philosophy without compassionate method remains cold and disconnected from the welfare of others.\n\nThe Six Perfections in Daily Practice:\n\nTsongkhapa detailed how the six perfections—generosity, ethics, patience, joyous effort, concentration, and wisdom—must be practiced not just as isolated virtues, but as a unified lifestyle of awakening, where each perfection supports and purifies the others."
+    "title": "Śāntideva and The Way of the Bodhisattva",
+    "summary": "Explore the teachings of Śāntideva on cultivating compassion, patience, mindfulness, and wisdom in everyday life.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our exploration of Tsongkhapa and the six perfections and how uniting ethical method with clear insight shapes the path, we now examine how Śāntideva brought compassion, patience, and wisdom to life in everyday experience."
+      },
+      {
+        "type": "paragraph",
+        "text": "Śāntideva was an influential Buddhist philosopher and poet in classical India whose writings remain widely cherished for their warmth, honesty, and practical clarity."
+      },
+      {
+        "type": "heading",
+        "text": "Core Insights"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Exchanging Self and Others",
+        "body": "Suffering largely takes root when we center everything around a narrow \"I\" and treat others as outsiders. Shifting from self-preoccupation to genuine care for others' well-being transforms how we meet challenges and opens the heart to sustainable compassion."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Patience as Inner Fortitude",
+        "body": "Anger destroys peace of mind in an instant and leaves lasting harm, while patience builds steady resilience when things go wrong or someone acts unskillfully. Rather than letting irritation dictate our next move, patient endurance gives us space to respond with clarity instead of reactivity."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Guarding Awareness and Introspection",
+        "body": "Lasting change happens in ordinary moments by noticing where attention drifts and checking what habits or intentions are driving our reactions. Gentle vigilance and honest self-observation help us catch unwholesome impulses early and return to what is constructive."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Wisdom and Emptiness in Action",
+        "body": "Compassion becomes truly liberating when paired with insight into how experiences and selves are conditioned rather than fixed or standalone. Seeing through rigid self-grasping softens defensiveness and keeps our care grounded, clear, and adaptable."
+      },
+      {
+        "type": "heading",
+        "text": "Reflected in His Verses"
+      },
+      {
+        "type": "quote",
+        "text": "\"I make over this body to all living beings to do with as they please. Let them continually beat it, insult it, and splatter it with filth. Let them play with my body; let them be derisive and amuse themselves. I have given this body to them. What point has this concern of mine?\""
+      },
+      {
+        "type": "quote",
+        "text": "\"Let them do as they wish with me, so long as it does not harm them.\""
+      },
+      {
+        "type": "quote",
+        "text": "\"Whatever joy there is in this world all comes from desiring others to be happy, and whatever suffering there is in this world all comes from desiring oneself to be happy.\""
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Śāntideva's Teachings"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Pausing Before Anger",
+        "body": "When irritation or hurt flares up, take a brief moment to notice the heat in the reaction before speaking or acting."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Widening Care Beyond Self-Focus",
+        "body": "Remind yourself that others also seek ease and wish to avoid distress, helping soften rigid us-versus-them lines."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Guarding Everyday Attention",
+        "body": "Keep a gentle check on your thoughts and habits in ordinary routines so care and clarity stay grounded."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Śāntideva's focus on patience and caring for others does not mean becoming passive, ignoring real boundaries, or suppressing honest feelings. Instead, it points toward steadier inner strength and a more open, compassionate way of living."
+      }
+    ]
   },
   {
     "id": 16,
     "title": "Interdependence",
     "summary": "Exploring how all things are profoundly connected and arise in relation to one another.",
-    "content": "Interdependence reveals that nothing exists in total isolation. Everything in the universe—from human beings to nature—arises in connection with a vast web of conditions.\n\nWhen we look deeply, we see that our well-being is tied to the well-being of others and our environment. Every action, word, and thought ripples outward and impacts the whole.\n\nRealizing interdependence dissolves feelings of absolute separation. It inspires a natural sense of care, shared responsibility, and harmony with the world around us."
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our exploration of Śāntideva and The Way of the Bodhisattva—where practicing patience, loosening self-centeredness, and caring for others reshapes how we respond to everyday life—we now examine interdependence as a central lens for understanding how life unfolds. Recognizing how deeply our well-being and reactions are tied to others naturally leads to looking at how everything in our lives is connected to broader conditions."
+      },
+      {
+        "type": "heading",
+        "text": "What Interdependence Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Interdependence is the recognition that nothing exists in total isolation. Every person, event, and situation arises in connection with a wide web of causes, relationships, and environments."
+      },
+      {
+        "type": "heading",
+        "text": "How Isolation Distorts Perspective"
+      },
+      {
+        "type": "paragraph",
+        "text": "When we think of ourselves as standing completely apart from others and our surroundings, everyday challenges can feel sharper and more personal. Forgetting how much we rely on shared conditions makes it easier to overlook how our choices affect other people and the world around us."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Interdependence"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Noticing Everyday Connections",
+        "body": "Pause during routine moments—such as sharing a meal, working on a project, or solving a problem—and recognize the many people and conditions that make that moment possible."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Considering Ripple Effects",
+        "body": "Before speaking or acting, take a moment to consider how your choice may affect the people and environment around you."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Responding With Care and Humility",
+        "body": "Seeing shared connections helps soften rigid self-focus and encourages steadier, more considerate responses in daily life."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Recognizing interdependence does not mean you lose your personal agency or have to carry responsibility for everything that happens. It simply offers a clearer, more grounded view of how we participate in a shared world."
+      }
+    ]
   },
   {
     "id": 17,
     "title": "Thich Nhat Hanh and Interbeing",
     "summary": "Exploring the teachings of Zen master Thich Nhat Hanh on 'Interbeing,' discovering how every element of the universe is profoundly interconnected.",
-    "content": "The Teacher of Interbeing: Thich Nhat Hanh was a globally renowned Vietnamese Thien (Zen) master, poet, scholar, and peace activist who popularized the practice of mindfulness in the West. He coined the term \"Interbeing\" to describe the profound truth that nothing exists separately, but is instead composed entirely of everything else in the universe.\n\nThe Practice of Looking Deeply: Interbeing is not merely an abstract philosophical concept, but a direct invitation to look deeply into the nature of daily phenomena. When we examine a simple object like a sheet of paper, Thich Nhat Hanh taught that we can see clouds, rain, sunshine, the forest, and the logger—all cooperating intimately to bring that paper into existence.\n\nLiving with Mindfulness and Compassion: Recognizing our interbeing transforms how we relate to the world and to one another. Because our actions, thoughts, and words ripple through the web of life, living mindfully becomes an act of deep reverence, urging us to cultivate compassion, reduce suffering, and foster global peace."
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our exploration of interdependence and how everything arises within a web of shared conditions, we now look at how Thich Nhat Hanh expressed this insight through the concept of interbeing. Thich Nhat Hanh was a Vietnamese Zen teacher, poet, and peace advocate who taught mindfulness in accessible, everyday terms. Seeing interdependence through his lens helps turn a broad idea into something we can notice in ordinary moments."
+      },
+      {
+        "type": "heading",
+        "text": "What Interbeing Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Interbeing points to the way nothing exists entirely on its own, because every part of life is shaped by and connected with everything else. Rather than treating an object, person, or moment as a standalone island, it invites us to look at the many elements working together within it."
+      },
+      {
+        "type": "heading",
+        "text": "Looking Deeply at Daily Life"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Noticing Hidden Conditions",
+        "body": "Take an everyday item—such as a sheet of paper or a cup of tea—and consider the weather, earth, labor, and time that went into making it."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Slowing Down Attention",
+        "body": "Giving full presence to simple daily activities helps us see how ordinary moments are held by wider circumstances."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Practicing Mindful Care",
+        "body": "When we notice how deeply our actions and words connect with others, it becomes easier to respond with kindness and steadiness."
+      },
+      {
+        "type": "heading",
+        "text": "Living With Interbeing"
+      },
+      {
+        "type": "paragraph",
+        "text": "Practicing interbeing does not require complicated rituals or withdrawing from daily responsibilities. Even small moments of awareness and care in ordinary routines can shift how we relate to other people and our surroundings."
+      }
+    ]
   },
   {
     "id": 18,
     "title": "Dependent Origination",
     "summary": "Understanding how events and experiences arise conditioned by preceding causes.",
-    "content": "Dependent origination is the core teaching that nothing happens by random chance or as an isolated event. Every physical and mental state arises conditioned by preceding causes.\n\nIn human experience, this shows how habits, reactions, and emotional patterns form a continuous chain. For example, sensory contact leads to feeling, which can trigger craving if we are not mindful.\n\nSeeing how this chain operates gives us the power to interrupt unwholesome cycles. By introducing awareness at the moment of contact, we break old reactionary habits and create new, peaceful possibilities."
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our exploration of interbeing and how everything in life is connected through shared conditions, we now look closely at dependent origination as the way those connections unfold over time. Seeing that events do not happen in isolation naturally leads to noticing how one moment shapes the next in our own experience."
+      },
+      {
+        "type": "heading",
+        "text": "What Dependent Origination Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Dependent origination is the recognition that every physical and mental experience arises in dependence on preceding causes and conditions rather than out of nowhere or by pure chance. Instead of treating an emotion, thought, or situation as an isolated event, it invites us to look at what contributed to it and what it leads into."
+      },
+      {
+        "type": "heading",
+        "text": "How Habitual Chains Form"
+      },
+      {
+        "type": "paragraph",
+        "text": "In everyday life, reactions often move in familiar sequences—such as noticing a sound or comment, feeling an immediate pull or push, and reacting automatically out of habit. When we do not notice these links as they happen, brief moments of discomfort or desire can quickly snowball into bigger reactions."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Dependent Origination"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Spotting the Trigger",
+        "body": "When an emotional reaction starts building, pause briefly and ask what sensory cue, thought, or situation came right before it."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Noticing the Feeling Tone",
+        "body": "Pay attention to whether the initial experience feels pleasant, unpleasant, or neutral before you judge or act on it."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Choosing a Different Next Step",
+        "body": "Recognizing that a habit is just a conditioned sequence gives you room to pause and choose a steadier response."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Understanding dependent origination does not mean every outcome is strictly predetermined or that you cannot change how you respond. Because experiences depend on changing conditions, introducing mindfulness at a key link in the chain can shift how things unfold."
+      }
+    ]
   },
   {
     "id": 19,
     "title": "Emptiness",
     "summary": "Realizing that all phenomena are empty of a separate, permanent, or independent self-nature.",
-    "content": "Building directly on dependent origination, emptiness is the profound insight that nothing exists independently, permanently, or by its own separate power.\n\nIn this philosophy, emptiness does not mean nothingness or that the world is an illusion. Instead, it means that things are completely empty of an isolated self-nature because they are made entirely of non-self elements and shifting conditions.\n\nUnderstanding emptiness frees the mind from rigid labels and absolute boundaries. When we see that people, events, and objects are fluid and interconnected, we stop grasping, dissolve rigid mental barriers, and experience ultimate liberation."
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our exploration of dependent origination and how every experience arises through preceding causes and conditions, we now examine emptiness as what that conditional nature means for how things exist. Seeing that habits, moods, and situations unfold in dependence on shifting factors naturally leads to asking whether anything stands completely apart on its own."
+      },
+      {
+        "type": "heading",
+        "text": "What Emptiness Means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Emptiness is the insight that nothing exists independently, permanently, or with a fixed, standalone essence of its own. Because every person, object, and experience is shaped by changing conditions and relationships, nothing holds a rigid identity completely separate from everything else."
+      },
+      {
+        "type": "heading",
+        "text": "How Rigid Labels Create Friction"
+      },
+      {
+        "type": "paragraph",
+        "text": "Friction grows when we treat a temporary situation, label, or self-image as fixed and unchangeable. Clinging to rigid categories can make everyday shifts feel threatening or trap us in narrow assumptions about ourselves and others."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Emptiness"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Questioning Fixed Labels",
+        "body": "Notice when you put a permanent label on yourself, another person, or a situation, and remind yourself that conditions are always changing."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Holding Opinions Lightly",
+        "body": "When a strong judgment or story forms in your mind, pause and ask if you are treating a shifting impression as an absolute truth."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Welcoming Room to Change",
+        "body": "Seeing that things are open and conditioned makes it easier to adapt, let go of old tension, and stay flexible."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Emptiness does not mean nothingness, coldness, or that everyday life is fake. Things still matter and function in daily life—emptiness simply means they are open, interconnected, and free of rigid, permanent walls."
+      }
+    ]
   },
   {
     "id": 20,
     "title": "Nāgārjuna and The Fundamental Wisdom of the Middle Way",
     "summary": "Exploring the foundational text of Madhyamaka philosophy by Nāgārjuna, which demonstrates the emptiness of all phenomena through logical analysis.",
-    "content": "The Master of the Middle Way: Nāgārjuna, living in 2nd-century India, is regarded as one of the most influential philosophers in Buddhist history. He resuscitated and systematically articulated the profound teachings on emptiness (śūnyatā) found in the Perfection of Wisdom sūtras. Through razor-sharp logical analysis, Nāgārjuna demonstrated that nothing possesses an intrinsic, independent essence (svabhāva).\n\nThe Fundamental Wisdom (Mūlamadhyamakakārikā): Nāgārjuna's masterwork, the Mūlamadhyamakakārikā, examines every major category of experience—including causation, motion, time, the elements, and the self—to show how grasping at absolute existence collapses under scrutiny. By examining how things arise dependently, he showed that dependent origination and emptiness are completely synonymous.\n\nRefuting Extremes of Existence and Nihilism: Nāgārjuna famously argued that emptiness does not mean nothingness (nihilism), nor does it mean things exist inherently (eternalism). Instead, because things exist dependently, they are empty of inherent existence while remaining functionally operational in conventional reality. This delicate realization avoids all conceptual extremes.\n\nThe Purpose of Deconstruction: The logical deconstructions presented by Nāgārjuna are not meant to foster skepticism or academic debate. Rather, they serve a therapeutic purpose: dismantling our deeply ingrained habit of reifying concepts, clinging to views, and building mental barriers, thereby freeing the mind to experience ultimate peace."
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our exploration of emptiness and how things lack a fixed, standalone essence of their own, we now examine how Nāgārjuna expressed this insight in his foundational Middle Way teachings. Nāgārjuna was an influential Buddhist philosopher in classical India whose work examined core ideas about reality and experience to loosen rigid views. Some of his most widely quoted passages capture why emptiness, dependent arising, and letting go of fixed views belong together."
+      },
+      {
+        "type": "heading",
+        "text": "Key Insights and Quoted Passages"
+      },
+      {
+        "type": "quote",
+        "text": "\"Whatever is dependently co-arisen, that is explained to be emptiness. That, being a dependent designation, is itself the Middle Way.\""
+      },
+      {
+        "type": "quote",
+        "text": "\"Emptiness is the relinquishing of all views. For whomever emptiness is a view, that one has achieved nothing.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Together, these lines show that emptiness is not a separate doctrine or another rigid opinion to cling to—it is how conditional existence works."
+      },
+      {
+        "type": "heading",
+        "text": "Avoiding Extremes in Daily Life"
+      },
+      {
+        "type": "paragraph",
+        "text": "Nāgārjuna also pointed out that things do not arise out of nowhere or as unchangeable absolutes:"
+      },
+      {
+        "type": "quote",
+        "text": "\"Neither from itself nor from another, nor from both, nor without a cause, does anything whatever, anywhere arise.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Seeing how ordinary things arise through conditions helps us avoid swinging between rigid certainty and empty dismissal."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With These Insights"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Seeing Conditions Rather Than Fixed Cores",
+        "body": "When a situation feels stuck or permanent, remind yourself that it arises through shifting conditions."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Letting Go of Rigid Opinions",
+        "body": "Notice when you treat a viewpoint as an absolute truth, and practice holding ideas lightly."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Staying Between Extremes",
+        "body": "When frustration or doubt arises, look for a steadier middle ground rather than jumping to all-or-nothing conclusions."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Nāgārjuna's passages are not meant to make everyday life feel unreal or turn practice into endless debate. Instead, they point toward practical clarity—softening rigid mental grasping so we can meet experience with greater openness and ease."
+      }
+    ]
   },
   {
     "id": 21,
     "title": "Āryadeva and The Four Hundred",
     "summary": "Exploring the 3rd-century Madhyamaka treatise Catuḥśataka by Āryadeva, bridging everyday ethical contemplation with the realization of emptiness.",
-    "content": "The Lineage of Wisdom: Āryadeva (3rd century CE) was the chief spiritual disciple and heart-son of Nāgārjuna, founder of the Madhyamaka (Middle Way) school. Originally from Sri Lanka, Āryadeva traveled to the great monastic university of Nālandā in India, where he became renowned for his incisive dialectical skill—defending the Middle Way against both non-Buddhist essentialist schools and Buddhist literalists who clung to fixed views of existence.\n\nStructure of the Text: The Four Hundred (Catuḥśataka) comprises 16 chapters of 25 verses each (400 verses total). Rather than treating philosophy in isolation, Āryadeva divides the path into two complementary halves:\n\n1. Chapters 1–8 (Conventional Reality & Merit): Focus on abandoning the four fundamental distortions (viparyāsa)—mistaking the impermanent for permanent, suffering for pleasure, the impure for pure, and non-self for an independent self. These chapters use the human body, mortality, and social life as practical meditation objects to loosen worldly attachment.\n\n2. Chapters 9–16 (Ultimate Reality & Emptiness): Systematically dismantle reified metaphysical concepts—such as permanent atoms, absolute time, space, and an intrinsic self (svabhāva)—guiding the practitioner from ethical purification directly into the liberating insight of emptiness.\n\nOvercoming the Four Fundamental Distortions:\n\nImpermanence vs. Permanence: Āryadeva confronts our deep denial of mortality, reminding us that life moves relentlessly toward death like cattle led to slaughter—urging immediate, sincere practice rather than complacency.\n\nUnsatisfactoriness & Impurity vs. Pleasure & Purity: He counters obsessive bodily attachment by examining the body's vulnerability, aging, and composite nature, freeing the mind from vanity and sensual fixation.\n\nNon-Self vs. Ego: He deconstructs pride, social status, and self-cherishing, showing that no fixed, independent owner stands behind our thoughts or possessions.\n\nThe Gradual Progression of Practice:\n\nIn a celebrated verse (Catuḥśataka 8.15), Āryadeva summarizes the entire arc of the Bodhisattva path in three progressive stages:\n“First prevent the demeritorious;.\nNext prevent the self;.\nLater prevent views of all kinds.\nWhoever knows this is wise.”\n\nBy first restraining harmful actions through ethical discipline, next dissolving the illusion of an inherent ego, and finally releasing attachment to even subtle philosophical concepts, the mind rests completely free in ultimate truth.\n\nSource and Translation Note Based on Āryadeva's Catuḥśatakaśāstrakārikā (Four Hundred Verse Treatise on the Conduct of Bodhisattva Yogis), preserved in Sanskrit fragments and complete Tibetan translation by Pa-tshab Nyi-ma-grags."
+    "content": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building on our exploration of Nāgārjuna's Middle Way teachings and how loosening rigid views helps avoid extremes, we now examine how Āryadeva carried this perspective into everyday attitudes and ethical living."
+      },
+      {
+        "type": "paragraph",
+        "text": "Āryadeva was a prominent Buddhist philosopher in classical India and a close disciple of Nāgārjuna who developed the Middle Way tradition further. Some of his most widely quoted lines show how insight into conditioned life and letting go of rigid habits connect in daily experience."
+      },
+      {
+        "type": "heading",
+        "text": "Key Insights and Quoted Passages"
+      },
+      {
+        "type": "quote",
+        "text": "\"First prevent the demeritorious; next prevent the self; later prevent views of all kinds. Whoever knows this is wise.\""
+      },
+      {
+        "type": "quote",
+        "text": "\"Whoever sees the nature of one thing sees the nature of everything because the emptiness of one thing is the emptiness of everything.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Together, these lines remind us that steady ethical restraint prepares the mind to release ego and rigid views, and seeing emptiness clearly opens insight across all of experience."
+      },
+      {
+        "type": "heading",
+        "text": "How Fixed Habits Shape Experience"
+      },
+      {
+        "type": "paragraph",
+        "text": "Āryadeva also showed how grasping at things as fixed or self-existent fuels habitual reactivity:"
+      },
+      {
+        "type": "quote",
+        "text": "\"Consciousness is the seed of existence; sense objects are the sphere of its activity. Were selflessness perceived in all sense objects, the seed of existence would cease.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "When we hold tightly to pride, social standing, comfort, or fixed opinions, ordinary shifts easily trigger tension and defensiveness."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing With Āryadeva's Teachings"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Checking Everyday Attachments",
+        "body": "Notice where you are holding tightly to status, comfort, or a rigid self-image, and ask how much strain that grip creates."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Softening Rigid Opinions",
+        "body": "When a strong viewpoint takes hold, pause and ask whether you are treating a shifting impression as an absolute rule."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Pairing Care With Clarity",
+        "body": "Combine everyday kindness and restraint with a grounded view of how things unfold through changing conditions."
+      },
+      {
+        "type": "heading",
+        "text": "Common Misunderstandings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Āryadeva's focus on letting go of fixed views and attachments does not mean withdrawing from responsibility or becoming cold toward others. Instead, it points toward steadier wisdom and genuine freedom in how we meet everyday life."
+      }
+    ]
   }
 ]
