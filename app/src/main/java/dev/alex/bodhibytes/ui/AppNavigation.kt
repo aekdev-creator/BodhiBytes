@@ -137,44 +137,25 @@ class BodhiBytesAppState(
     var scrollToLibraryToken by mutableIntStateOf(0)
     var curriculumRetryToken by mutableIntStateOf(0)
     var isLoadingCurriculum by mutableStateOf(initialLoadingCurriculum)
-
     var bookmarksScrollIndex by mutableIntStateOf(0)
     var bookmarksScrollOffset by mutableIntStateOf(0)
 
-    var lastReadLessonId by mutableStateOf(
-        sharedPreferences.getInt(KEY_LAST_READ_LESSON_ID, -1).takeIf { it != -1 }
-    )
+    var lastReadLessonId by mutableStateOf(sharedPreferences.getInt(KEY_LAST_READ_LESSON_ID, -1).takeIf { it != -1 })
         private set
-
-    var lastReadScrollIndex by mutableIntStateOf(
-        sharedPreferences.getInt(KEY_LAST_READ_SCROLL_INDEX, 0)
-    )
+    var lastReadScrollIndex by mutableIntStateOf(sharedPreferences.getInt(KEY_LAST_READ_SCROLL_INDEX, 0))
         private set
-
-    var lastReadScrollOffset by mutableIntStateOf(
-        sharedPreferences.getInt(KEY_LAST_READ_SCROLL_OFFSET, 0)
-    )
+    var lastReadScrollOffset by mutableIntStateOf(sharedPreferences.getInt(KEY_LAST_READ_SCROLL_OFFSET, 0))
         private set
-
     var isDarkMode by mutableStateOf(sharedPreferences.getBoolean(KEY_DARK_MODE, false))
         private set
-
-    var readingFontSize by mutableStateOf(
-        ReadingFontSize.fromKey(sharedPreferences.getString(KEY_READING_FONT_SIZE, ReadingFontSize.DEFAULT.key))
-    )
+    var readingFontSize by mutableStateOf(ReadingFontSize.fromKey(sharedPreferences.getString(KEY_READING_FONT_SIZE, ReadingFontSize.DEFAULT.key)))
         private set
-
-    var readingLineSpacing by mutableStateOf(
-        ReadingLineSpacing.fromKey(sharedPreferences.getString(KEY_READING_LINE_SPACING, ReadingLineSpacing.COMFORTABLE.key))
-    )
+    var readingLineSpacing by mutableStateOf(ReadingLineSpacing.fromKey(sharedPreferences.getString(KEY_READING_LINE_SPACING, ReadingLineSpacing.COMFORTABLE.key)))
         private set
-
     var keepScreenAwake by mutableStateOf(sharedPreferences.getBoolean(KEY_KEEP_SCREEN_AWAKE, true))
         private set
-
     var bookmarkedLessonIds by mutableStateOf(readIntSet(KEY_BOOKMARKED_IDS))
         private set
-
     var completedQuizLessonIds by mutableStateOf(readIntSet(KEY_COMPLETED_QUIZ_LESSON_IDS))
         private set
 
@@ -185,76 +166,56 @@ class BodhiBytesAppState(
         sharedPreferences.edit().putStringSet(key, values.map { it.toString() }.toSet()).apply()
     }
 
+    private fun saveScroll(lessonId: Int?, index: Int, offset: Int) {
+        lastReadLessonId = lessonId
+        lastReadScrollIndex = index
+        lastReadScrollOffset = offset
+        sharedPreferences.edit().apply {
+            if (lessonId == null) remove(KEY_LAST_READ_LESSON_ID) else putInt(KEY_LAST_READ_LESSON_ID, lessonId)
+            putInt(KEY_LAST_READ_SCROLL_INDEX, index)
+            putInt(KEY_LAST_READ_SCROLL_OFFSET, offset)
+            apply()
+        }
+    }
+
     fun updateLessonListScroll(index: Int, offset: Int) {
         if (lessonListScrollIndex != index || lessonListScrollOffset != offset) {
-            lessonListScrollIndex = index
-            lessonListScrollOffset = offset
+            lessonListScrollIndex = index; lessonListScrollOffset = offset
         }
     }
 
     fun updateBookmarksScroll(index: Int, offset: Int) {
         if (bookmarksScrollIndex != index || bookmarksScrollOffset != offset) {
-            bookmarksScrollIndex = index
-            bookmarksScrollOffset = offset
+            bookmarksScrollIndex = index; bookmarksScrollOffset = offset
         }
     }
 
     fun recordLessonOpened(lessonId: Int) {
-        if (lastReadLessonId == lessonId) return
-        lastReadLessonId = lessonId
-        lastReadScrollIndex = 0
-        lastReadScrollOffset = 0
-        sharedPreferences.edit()
-            .putInt(KEY_LAST_READ_LESSON_ID, lessonId)
-            .putInt(KEY_LAST_READ_SCROLL_INDEX, 0)
-            .putInt(KEY_LAST_READ_SCROLL_OFFSET, 0)
-            .apply()
+        if (lastReadLessonId != lessonId) saveScroll(lessonId, 0, 0)
     }
 
     fun updateLastReadScroll(lessonId: Int, index: Int, offset: Int) {
-        if (lastReadLessonId != lessonId) return
-        if (lastReadScrollIndex == index && lastReadScrollOffset == offset) return
-        lastReadScrollIndex = index
-        lastReadScrollOffset = offset
-        sharedPreferences.edit()
-            .putInt(KEY_LAST_READ_SCROLL_INDEX, index)
-            .putInt(KEY_LAST_READ_SCROLL_OFFSET, offset)
-            .apply()
+        if (lastReadLessonId == lessonId && (lastReadScrollIndex != index || lastReadScrollOffset != offset)) {
+            saveScroll(lessonId, index, offset)
+        }
     }
 
-    fun clearReadingProgress() {
-        lastReadLessonId = null
-        lastReadScrollIndex = 0
-        lastReadScrollOffset = 0
-        sharedPreferences.edit()
-            .remove(KEY_LAST_READ_LESSON_ID)
-            .putInt(KEY_LAST_READ_SCROLL_INDEX, 0)
-            .putInt(KEY_LAST_READ_SCROLL_OFFSET, 0)
-            .apply()
-    }
+    fun clearReadingProgress() = saveScroll(null, 0, 0)
 
     fun updateDarkMode(enabled: Boolean) {
-        if (isDarkMode == enabled) return
-        isDarkMode = enabled
-        sharedPreferences.edit().putBoolean(KEY_DARK_MODE, enabled).apply()
+        if (isDarkMode != enabled) { isDarkMode = enabled; sharedPreferences.edit().putBoolean(KEY_DARK_MODE, enabled).apply() }
     }
 
     fun updateReadingFontSize(size: ReadingFontSize) {
-        if (readingFontSize == size) return
-        readingFontSize = size
-        sharedPreferences.edit().putString(KEY_READING_FONT_SIZE, size.key).apply()
+        if (readingFontSize != size) { readingFontSize = size; sharedPreferences.edit().putString(KEY_READING_FONT_SIZE, size.key).apply() }
     }
 
     fun updateReadingLineSpacing(spacing: ReadingLineSpacing) {
-        if (readingLineSpacing == spacing) return
-        readingLineSpacing = spacing
-        sharedPreferences.edit().putString(KEY_READING_LINE_SPACING, spacing.key).apply()
+        if (readingLineSpacing != spacing) { readingLineSpacing = spacing; sharedPreferences.edit().putString(KEY_READING_LINE_SPACING, spacing.key).apply() }
     }
 
     fun updateKeepScreenAwake(enabled: Boolean) {
-        if (keepScreenAwake == enabled) return
-        keepScreenAwake = enabled
-        sharedPreferences.edit().putBoolean(KEY_KEEP_SCREEN_AWAKE, enabled).apply()
+        if (keepScreenAwake != enabled) { keepScreenAwake = enabled; sharedPreferences.edit().putBoolean(KEY_KEEP_SCREEN_AWAKE, enabled).apply() }
     }
 
     fun toggleBookmark(lessonId: Int) {
@@ -287,26 +248,16 @@ sealed interface AppScreen {
 private fun appScreenSaver(lessonsProvider: () -> List<Lesson>): Saver<AppScreen, List<String>> = Saver(
     save = { screen ->
         when (screen) {
-            AppScreen.List -> listOf("list")
             is AppScreen.Detail -> listOf("detail", screen.lesson.id.toString())
             is AppScreen.QuizScreenState -> listOf("quiz", screen.lesson.id.toString())
-            AppScreen.Bookmarks -> listOf("bookmarks")
-            AppScreen.Settings -> listOf("settings")
-            AppScreen.Feedback -> listOf("feedback")
-            AppScreen.About -> listOf("about")
+            else -> listOf(screen.javaClass.simpleName.substringBefore("$").lowercase())
         }
     },
     restore = { saved ->
-        val lessons = lessonsProvider()
-        val id = saved.getOrNull(1)?.toIntOrNull()
-        val lesson = lessons.find { it.id == id }
+        val lesson = saved.getOrNull(1)?.toIntOrNull()?.let { id -> lessonsProvider().find { it.id == id } }
         when (saved.firstOrNull()) {
-            "detail" -> lesson?.let { AppScreen.Detail(it) } ?: AppScreen.List
-            "quiz" -> when {
-                lesson?.quiz != null -> AppScreen.QuizScreenState(lesson.quiz, lesson)
-                lesson != null -> AppScreen.Detail(lesson)
-                else -> AppScreen.List
-            }
+            "detail" -> lesson?.let(AppScreen::Detail) ?: AppScreen.List
+            "quiz" -> lesson?.quiz?.let { AppScreen.QuizScreenState(it, lesson) } ?: lesson?.let(AppScreen::Detail) ?: AppScreen.List
             "bookmarks" -> AppScreen.Bookmarks
             "settings" -> AppScreen.Settings
             "feedback" -> AppScreen.Feedback
@@ -316,12 +267,7 @@ private fun appScreenSaver(lessonsProvider: () -> List<Lesson>): Saver<AppScreen
     }
 )
 
-private data class DrawerNavEntry(
-    val label: String,
-    val icon: ImageVector,
-    val isSelected: (AppScreen) -> Boolean,
-    val onSelect: () -> Unit
-)
+private data class DrawerNavEntry(val label: String, val icon: ImageVector, val isSelected: (AppScreen) -> Boolean, val onSelect: () -> Unit)
 
 @Composable
 fun BodhiBytesApp() {
@@ -351,13 +297,12 @@ fun BodhiBytesApp() {
     }
 
     val orderedLessons = remember(allLessons) { CurriculumStructure.orderedLessons(allLessons) }
-    val lastReadLesson = remember(allLessons, appState.lastReadLessonId) {
-        appState.lastReadLessonId?.let { id -> allLessons.find { it.id == id } }
-    }
+    val lastReadLesson = remember(allLessons, appState.lastReadLessonId) { appState.lastReadLessonId?.let { id -> allLessons.find { it.id == id } } }
 
-    fun navigateAndClose(screen: AppScreen) {
-        scope.launch { drawerState.close() }
-        currentScreen = screen
+    fun navigateAndClose(screen: AppScreen) { scope.launch { drawerState.close() }; currentScreen = screen }
+    fun openLesson(lesson: Lesson, recordOpened: Boolean = false) {
+        if (recordOpened) appState.recordLessonOpened(lesson.id)
+        currentScreen = AppScreen.Detail(lesson)
     }
 
     val mainNavItems = listOf(
@@ -373,16 +318,11 @@ fun BodhiBytesApp() {
             drawerContent = {
                 ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.surface) {
                     Spacer(Modifier.height(16.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                         Image(painterResource(R.mipmap.ic_launcher), "App Icon", Modifier.size(36.dp))
                         Text("BodhiBytes", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
-
                     mainNavItems.forEach { entry ->
                         NavigationDrawerItem(
                             icon = { Icon(entry.icon, entry.label) },
@@ -392,7 +332,6 @@ fun BodhiBytesApp() {
                             modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
                         )
                     }
-
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { query ->
@@ -418,20 +357,14 @@ fun BodhiBytesApp() {
                             unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
                         )
                     )
-
                     HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
-
                     NavigationDrawerItem(
-                        icon = { Icon(Icons.Default.Info, "About") },
-                        label = { Text("About") },
-                        selected = currentScreen is AppScreen.About,
-                        onClick = { navigateAndClose(AppScreen.About) },
+                        icon = { Icon(Icons.Default.Info, "About") }, label = { Text("About") },
+                        selected = currentScreen is AppScreen.About, onClick = { navigateAndClose(AppScreen.About) },
                         modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
                     )
                     NavigationDrawerItem(
-                        icon = { Icon(Icons.AutoMirrored.Filled.ExitToApp, "Exit") },
-                        label = { Text("Exit") },
-                        selected = false,
+                        icon = { Icon(Icons.AutoMirrored.Filled.ExitToApp, "Exit") }, label = { Text("Exit") }, selected = false,
                         onClick = { scope.launch { drawerState.close(); activity?.finishAffinity() } },
                         modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
                     )
@@ -440,99 +373,64 @@ fun BodhiBytesApp() {
         ) {
             when (val screen = currentScreen) {
                 AppScreen.List -> LessonListScreen(
-                    initialIndex = appState.lessonListScrollIndex,
-                    initialOffset = appState.lessonListScrollOffset,
-                    expandedKeys = appState.lessonListExpandedKeys,
-                    searchQuery = searchQuery,
-                    onSearchQueryChanged = { searchQuery = it },
-                    completedQuizLessonIds = appState.completedQuizLessonIds,
-                    lastReadLesson = lastReadLesson,
-                    isDarkMode = appState.isDarkMode,
-                    isLoadingCurriculum = appState.isLoadingCurriculum,
-                    allLessons = allLessons,
-                    scrollToLibraryToken = appState.scrollToLibraryToken,
+                    initialIndex = appState.lessonListScrollIndex, initialOffset = appState.lessonListScrollOffset,
+                    expandedKeys = appState.lessonListExpandedKeys, searchQuery = searchQuery,
+                    onSearchQueryChanged = { searchQuery = it }, completedQuizLessonIds = appState.completedQuizLessonIds,
+                    lastReadLesson = lastReadLesson, isDarkMode = appState.isDarkMode, isLoadingCurriculum = appState.isLoadingCurriculum,
+                    allLessons = allLessons, scrollToLibraryToken = appState.scrollToLibraryToken,
                     onScrollToLibraryHandled = { appState.scrollToLibraryToken = 0 },
                     onRetryCurriculum = { appState.curriculumRetryToken += 1 },
                     onExpandedKeysChanged = { appState.lessonListExpandedKeys = it },
                     onScrollChanged = appState::updateLessonListScroll,
-                    onLessonSelected = { lesson ->
-                        appState.recordLessonOpened(lesson.id)
-                        currentScreen = AppScreen.Detail(lesson)
-                    },
-                    onContinueReadingClick = { lesson ->
-                        currentScreen = AppScreen.Detail(lesson)
-                    },
+                    onLessonSelected = { openLesson(it, recordOpened = true) },
+                    onContinueReadingClick = { openLesson(it) },
                     onClearReadingProgress = appState::clearReadingProgress,
                     onMenuClick = { scope.launch { drawerState.open() } }
                 )
-
                 is AppScreen.Detail -> {
                     val isResuming = screen.lesson.id == appState.lastReadLessonId
                     LessonDetailScreen(
-                        lesson = screen.lesson,
-                        isBookmarked = screen.lesson.id in appState.bookmarkedLessonIds,
+                        lesson = screen.lesson, isBookmarked = screen.lesson.id in appState.bookmarkedLessonIds,
                         initialScrollIndex = if (isResuming) appState.lastReadScrollIndex else 0,
                         initialScrollOffset = if (isResuming) appState.lastReadScrollOffset else 0,
-                        readingFontSize = appState.readingFontSize,
-                        readingLineSpacing = appState.readingLineSpacing,
+                        readingFontSize = appState.readingFontSize, readingLineSpacing = appState.readingLineSpacing,
                         keepScreenAwake = appState.keepScreenAwake,
-                        onScrollChanged = { index, offset ->
-                            appState.updateLastReadScroll(screen.lesson.id, index, offset)
-                        },
+                        onScrollChanged = { idx, off -> appState.updateLastReadScroll(screen.lesson.id, idx, off) },
                         onBookmarkClick = { appState.toggleBookmark(screen.lesson.id) },
                         onBackClick = { currentScreen = AppScreen.List },
                         onQuizClick = { screen.lesson.quiz?.let { currentScreen = AppScreen.QuizScreenState(it, screen.lesson) } }
                     )
                 }
-
                 is AppScreen.QuizScreenState -> {
                     val isLastMain = screen.lesson.id == CurriculumStructure.lastMainCurriculumLessonId
                     val idx = orderedLessons.indexOfFirst { it.id == screen.lesson.id }
                     val nextLesson = if (!isLastMain && idx in 0 until orderedLessons.lastIndex) orderedLessons[idx + 1] else null
                     QuizScreen(
-                        quiz = screen.quiz,
-                        lesson = screen.lesson,
-                        nextLesson = nextLesson,
-                        showGoToLibrary = isLastMain,
-                        readingFontSize = appState.readingFontSize,
-                        readingLineSpacing = appState.readingLineSpacing,
+                        quiz = screen.quiz, lesson = screen.lesson, nextLesson = nextLesson, showGoToLibrary = isLastMain,
+                        readingFontSize = appState.readingFontSize, readingLineSpacing = appState.readingLineSpacing,
                         onQuizCompleted = appState::handleQuizCompleted,
                         onBackClick = { currentScreen = AppScreen.Detail(screen.lesson) },
                         onHomeClick = { currentScreen = AppScreen.List },
-                        onNextLessonClick = { lesson ->
-                            appState.recordLessonOpened(lesson.id)
-                            currentScreen = AppScreen.Detail(lesson)
-                        },
+                        onNextLessonClick = { openLesson(it, recordOpened = true) },
                         onGoToLibraryClick = { appState.scrollToLibraryToken += 1; currentScreen = AppScreen.List }
                     )
                 }
-
                 AppScreen.Bookmarks -> BookmarksScreen(
-                    bookmarkedIds = appState.bookmarkedLessonIds,
-                    completedQuizLessonIds = appState.completedQuizLessonIds,
+                    bookmarkedIds = appState.bookmarkedLessonIds, completedQuizLessonIds = appState.completedQuizLessonIds,
                     allLessons = allLessons.ifEmpty { orderedLessons },
-                    initialIndex = appState.bookmarksScrollIndex,
-                    initialOffset = appState.bookmarksScrollOffset,
+                    initialIndex = appState.bookmarksScrollIndex, initialOffset = appState.bookmarksScrollOffset,
                     onScrollChanged = appState::updateBookmarksScroll,
-                    onLessonSelected = { lesson ->
-                        appState.recordLessonOpened(lesson.id)
-                        currentScreen = AppScreen.Detail(lesson)
-                    },
+                    onLessonSelected = { openLesson(it, recordOpened = true) },
                     onBackClick = { currentScreen = AppScreen.List }
                 )
-
                 AppScreen.Settings -> SettingsScreen(
-                    isDarkMode = appState.isDarkMode,
-                    readingFontSize = appState.readingFontSize,
-                    readingLineSpacing = appState.readingLineSpacing,
-                    keepScreenAwake = appState.keepScreenAwake,
-                    onDarkModeChanged = appState::updateDarkMode,
-                    onReadingFontSizeChanged = appState::updateReadingFontSize,
+                    isDarkMode = appState.isDarkMode, readingFontSize = appState.readingFontSize,
+                    readingLineSpacing = appState.readingLineSpacing, keepScreenAwake = appState.keepScreenAwake,
+                    onDarkModeChanged = appState::updateDarkMode, onReadingFontSizeChanged = appState::updateReadingFontSize,
                     onReadingLineSpacingChanged = appState::updateReadingLineSpacing,
                     onKeepScreenAwakeChanged = appState::updateKeepScreenAwake,
                     onBackClick = { currentScreen = AppScreen.List }
                 )
-
                 AppScreen.Feedback -> FeedbackScreen { currentScreen = AppScreen.List }
                 AppScreen.About -> AboutScreen { currentScreen = AppScreen.List }
             }
