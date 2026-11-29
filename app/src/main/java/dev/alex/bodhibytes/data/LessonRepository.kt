@@ -78,8 +78,8 @@ data class CurriculumModuleSpec(
 
 object CurriculumStructure {
     val modules: List<CurriculumModuleSpec> = listOf(
-        CurriculumModuleSpec("path", "The Path", "Foundational stages of the path, ethics, and core principles guiding practice.", listOf(1, 2, 3, 4, 5, 6)),
-        CurriculumModuleSpec("three_marks", "The Three Marks of Existence", "Exploring impermanence, unsatisfactoriness, and non-self across conditioned experience.", listOf(7, 8, 9, 10)),
+        CurriculumModuleSpec("path", "The Path", "Foundational stages of the path, ethics, and core principles guiding practice.", listOf(1, 2, 3, 4, 5)),
+        CurriculumModuleSpec("three_marks", "The Three Marks of Existence", "Exploring impermanence, unsatisfactoriness, and non-self across conditioned experience.", listOf(6, 7, 8, 9, 10)),
         CurriculumModuleSpec("compassion_karma", "Compassion, Karma & Practice", "Contemplating mortality, cause and effect, bodhicitta, the six perfections, Tsongkhapa, and Śāntideva.", listOf(11, 12, 13, 14, 15, 16)),
         CurriculumModuleSpec("interdependence_wisdom", "Interdependence & Wisdom (Emptiness)", "Insight into interdependence, emptiness, Nāgārjuna, and Āryadeva.", listOf(17, 18, 19, 20, 21, 22))
     )

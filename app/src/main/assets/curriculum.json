@@ -7,7 +7,7 @@
     "blocks": [
       {
         "type": "paragraph",
-        "text": "The Middle Way sits at the heart of Dharma teachings."
+        "text": "At the core of Dharma teachings is a pretty simple idea: the Middle Way."
       },
       {
         "type": "heading",
@@ -17,13 +17,13 @@
         "type": "numbered_card",
         "number": "1",
         "title": "Over-Indulgence",
-        "body": "Chasing sensual pleasures that are low, coarse, ignoble, and unprofitable."
+        "body": "Constantly chasing physical pleasures or thrills that feel cheap, messy, or empty—and don't actually move you forward."
       },
       {
         "type": "numbered_card",
         "number": "2",
         "title": "Self-Denial",
-        "body": "Severe self-mortification and harsh asceticism that are painful, ignoble, and unprofitable."
+        "body": "Punishing yourself or living an overly harsh, extreme lifestyle that hurts for no good reason and doesn't get you anywhere either."
       },
       {
         "type": "heading",
@@ -31,11 +31,11 @@
       },
       {
         "type": "paragraph",
-        "text": "Stepping between both extremes opens the Middle Way—bringing calm, clear insight, awakening, and peace."
+        "text": "When you step out of both extremes and find a healthy balance in the middle, you open up space for calm, real clarity, awakening, and peace."
       },
       {
         "type": "paragraph",
-        "text": "This path is the Noble Eightfold Path, consisting of eight factors: Right View, Right Intention, Right Speech, Right Action, Right Livelihood, Right Effort, Right Mindfulness, and Right Concentration."
+        "text": "That balanced route is called the Noble Eightfold Path, which breaks down into eight practical areas:\n\n• Right View\n• Right Intention\n• Right Speech\n• Right Action\n• Right Livelihood\n• Right Effort\n• Right Mindfulness\n• Right Concentration"
       },
       {
         "type": "heading",
@@ -43,31 +43,31 @@
       },
       {
         "type": "paragraph",
-        "text": "Paired with the Middle Way, the Four Noble Truths work like a doctor's diagnosis: spotting the condition, finding its root cause, checking if a cure is possible, and prescribing treatment."
+        "text": "Think of the Four Noble Truths alongside the Middle Way like a doctor's visit: spotting what's going on, figuring out why it's happening, checking if it's fixable, and laying out a treatment plan."
       },
       {
         "type": "numbered_card",
         "number": "1",
         "title": "The Truth of Suffering",
-        "body": "Life includes unavoidable hardships—birth, aging, illness, death, grief, despair, being stuck with what we dislike, and losing or missing what we want."
+        "body": "Life comes with unavoidable rough patches—being born, aging, getting sick, dying, grieving, feeling stuck with things you don't like, and losing or missing out on things you want."
       },
       {
         "type": "numbered_card",
         "number": "2",
         "title": "The Origin of Suffering",
-        "body": "Craving (for sensual pleasure, continued existence, or non-existence), paired with grasping, aversion, and ignorance."
+        "body": "A lot of that pain comes from craving—wanting sensory pleasure, wanting things to keep going, or wanting things to end—mixed with clinging, pushing things away, and not seeing clearly."
       },
       {
         "type": "numbered_card",
         "number": "3",
         "title": "The Cessation of Suffering",
-        "body": "True peace comes when craving is fully released and fades away."
+        "body": "Real peace happens when you stop gripping onto those cravings and let them lose their pull."
       },
       {
         "type": "numbered_card",
         "number": "4",
         "title": "The Path to Cessation",
-        "body": "Applying the practical treatment—the Noble Eightfold Path."
+        "body": "This is the hands-on part—actually practicing the Noble Eightfold Path day to day."
       },
       {
         "type": "heading",
@@ -75,25 +75,25 @@
       },
       {
         "type": "paragraph",
-        "text": "Each of the four truths unfolds across three turns: recognizing the truth, knowing what to do with it (understand, abandon, realize, or cultivate), and doing it."
+        "text": "Each of the four truths works through three stages: first recognizing what it is, then figuring out what to do with it (understand it, let it go, experience it directly, or build it up), and then actually living it out."
       },
       {
         "type": "numbered_card",
         "number": "1",
         "title": "Complete Awakening and Unshakable Freedom",
-        "body": "Pure knowledge and vision across all twelve aspects (four truths × three turns) bring full awakening and unshakable liberation."
+        "body": "Seeing all twelve pieces clearly (four truths × three turns) leads to full awakening and a freedom that doesn't get knocked around easily."
       },
       {
         "type": "numbered_card",
         "number": "2",
         "title": "The Arising of the Dharma Eye",
-        "body": "Direct insight that whatever arises is subject to cessation."
+        "body": "A direct, unmistakable realization that whatever shows up will eventually pass away."
       },
       {
         "type": "numbered_card",
         "number": "3",
         "title": "Setting the Wheel in Motion",
-        "body": "Directly seeing the truth sets the Wheel of Dharma turning toward liberation."
+        "body": "Seeing that truth firsthand gets the Wheel of Dharma rolling toward real freedom."
       }
     ]
   },
@@ -151,21 +151,23 @@
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Sensory experience unfolds across the six internal sense bases (eye, ear, nose, tongue, body, and mind), their corresponding sense objects (sights, sounds, smells, tastes, touches, and mental objects), the consciousness that arises from them, the contact that brings them together, and the pleasant, painful, or neutral feelings conditioned by that contact."
+        "text": "Our senses take in the world through six internal channels—eye, ear, nose, tongue, body, and mind—paired with what we perceive (sights, sounds, smells, tastes, touches, and thoughts). When a sense meets an object, contact happens, awareness sparks, and a pleasant, unpleasant, or neutral feeling pops up."
       },
       {
         "type": "heading",
         "text": "How Distress Arises in Sensory Experience"
       },
       {
-        "type": "paragraph",
-        "text": "1. Attachment, Aversion, and Delusion\nClinging and reactivity take root through attachment, ill-will or aversion, and delusion or ignorance across sensory contact and feeling."
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Attachment, Aversion, and Delusion",
+        "body": "Clinging and knee-jerk reactions set in when we get attached to what feels good, push away what feels bad, or miss what's really going on as contact and feelings happen."
       },
       {
         "type": "numbered_card",
         "number": "2",
         "title": "Everyday Forms of Distress",
-        "body": "Reactivity and clinging across conditioned experience are bound up with birth, aging, and death, along with sorrow, lamentation, pain, grief, and despair."
+        "body": "That constant grasping and pushing back ties into the bigger realities of life—birth, aging, and death—along with everyday sorrow, complaining, physical pain, grief, and feeling hopeless."
       },
       {
         "type": "heading",
@@ -173,7 +175,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Seeing clearly how distress operates across the sense bases, their objects, consciousness, contact, and resulting feelings gives rise to disenchantment. Through disenchantment, passion fades away; with the fading of passion comes release, and with release arises the knowledge of liberation from suffering."
+        "text": "When you really see how this cycle plays out across your senses, feelings, and reactions, the spell starts to break. Seeing through the hype takes the edge off your cravings; as that pull fades, you let go—and that letting go brings real freedom from suffering."
       }
     ]
   },
