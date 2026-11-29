@@ -91,85 +91,75 @@ import dev.alex.bodhibytes.data.LessonRepository
 import dev.alex.bodhibytes.data.Quiz
 import dev.alex.bodhibytes.data.parseContentBlocks
 
-// region Home / Curriculum Screen
-
-data class LessonModule(
-    val title: String,
-    val lessons: List<Lesson>,
-    val summary: String = ""
-)
+data class LessonModule(val title: String, val lessons: List<Lesson>, val summary: String = "")
 
 sealed interface HomeItem {
     data class RegularModule(val module: LessonModule) : HomeItem
-    data class NestedModule(
-        val module: LessonModule,
-        val subModules: List<LessonModule>
-    ) : HomeItem
-    data class StandaloneLesson(
-        val lesson: Lesson,
-        val isReady: Boolean = true
-    ) : HomeItem
+    data class NestedModule(val module: LessonModule, val subModules: List<LessonModule>) : HomeItem
+    data class StandaloneLesson(val lesson: Lesson, val isReady: Boolean = true) : HomeItem
 }
 
-private fun buildModuleSummary(
-    title: String,
-    lessons: List<Lesson>,
-    explicitSummary: String = ""
-): String {
-    if (explicitSummary.isNotBlank()) return explicitSummary
-    if (lessons.isEmpty()) return "No lessons in $title yet."
+private fun buildModuleSummary(title: String, lessons: List<Lesson>, explicitSummary: String = ""): String =
+    explicitSummary.ifBlank {
+        if (lessons.isEmpty()) "No lessons in $title yet."
+        else "${lessons.size} ${if (lessons.size == 1) "reading" else "readings"} in $title."
+    }
 
-    val countLabel = if (lessons.size == 1) "1 reading" else "${lessons.size} readings"
-    return "$countLabel in $title."
-}
-
-private fun specToLessonModule(
-    spec: CurriculumModuleSpec,
-    lessonsById: Map<Int, Lesson>
-): LessonModule = LessonModule(
-    title = spec.title,
-    lessons = spec.lessonIds.mapNotNull { lessonsById[it] },
-    summary = spec.summary
-)
+private fun specToLessonModule(spec: CurriculumModuleSpec, lessonsById: Map<Int, Lesson>): LessonModule =
+    LessonModule(spec.title, spec.lessonIds.mapNotNull { lessonsById[it] }, spec.summary)
 
 @Composable
-private fun ExpandChevronIcon(
-    expanded: Boolean,
-    contentDescription: String,
-    tint: Color,
-    modifier: Modifier = Modifier
-) {
-    val rotation by animateFloatAsState(
-        targetValue = if (expanded) 180f else 0f,
-        label = "expand_chevron_rotation"
-    )
+private fun ExpandChevronIcon(expanded: Boolean, contentDescription: String, tint: Color, modifier: Modifier = Modifier) {
+    val rotation by animateFloatAsState(if (expanded) 180f else 0f, label = "expand_chevron_rotation")
     Canvas(
-        modifier = modifier
-            .size(24.dp)
-            .graphicsLayer { rotationZ = rotation }
+        modifier = modifier.size(24.dp).graphicsLayer { rotationZ = rotation }
             .semantics { this.contentDescription = contentDescription }
     ) {
-        val strokeWidth = 2.dp.toPx()
-        val horizontalInset = size.width * 0.28f
+        val stroke = 2.dp.toPx()
+        val inset = size.width * 0.28f
         val topY = size.height * 0.38f
-        val bottomY = size.height * 0.62f
+        val botY = size.height * 0.62f
         val midX = size.width * 0.5f
-        val rightX = size.width - horizontalInset
+        drawLine(tint, Offset(inset, topY), Offset(midX, botY), stroke, StrokeCap.Round)
+        drawLine(tint, Offset(midX, botY), Offset(size.width - inset, topY), stroke, StrokeCap.Round)
+    }
+}
 
-        drawLine(
-            color = tint,
-            start = Offset(horizontalInset, topY),
-            end = Offset(midX, bottomY),
-            strokeWidth = strokeWidth,
-            cap = StrokeCap.Round
-        )
-        drawLine(
-            color = tint,
-            start = Offset(midX, bottomY),
-            end = Offset(rightX, topY),
-            strokeWidth = strokeWidth,
-            cap = StrokeCap.Round
-        )
+@Composable
+private fun ExpandableModuleCard(
+    tag: String,
+    title: String,
+    summary: String,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth().clickable(onClick = onToggle),
+        shape = CardShape,
+        border = cardBorder(),
+        elevation = CardDefaults.cardElevation(0.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(18.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(tag, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.height(6.dp))
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                Spacer(Modifier.height(4.dp))
+                Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 5, overflow = TextOverflow.Ellipsis)
+            }
+            Spacer(Modifier.width(8.dp))
+            ExpandChevronIcon(
+                expanded = expanded,
+                contentDescription = if (expanded) "Collapse Module" else "Expand Module",
+                tint = MaterialTheme.colorScheme.primary
+            )
+        }
     }
 }
 
@@ -181,6 +171,7 @@ fun LessonListScreen(
     searchQuery: String = "",
     onSearchQueryChanged: (String) -> Unit = {},
     completedQuizLessonIds: Set<Int> = emptySet(),
+    lastReadLesson: Lesson? = null,
     isDarkMode: Boolean = false,
     isLoadingCurriculum: Boolean = false,
     allLessons: List<Lesson> = remember { LessonRepository.getCachedCurriculum() },
@@ -190,102 +181,53 @@ fun LessonListScreen(
     onExpandedKeysChanged: (Set<String>) -> Unit,
     onScrollChanged: (Int, Int) -> Unit,
     onLessonSelected: (Lesson) -> Unit,
+    onContinueReadingClick: (Lesson) -> Unit = {},
+    onClearReadingProgress: () -> Unit = {},
     onMenuClick: () -> Unit
 ) {
     val trimmedQuery = searchQuery.trim()
-
     val filteredLessons = remember(allLessons, trimmedQuery) {
-        if (trimmedQuery.isEmpty()) {
-            emptyList()
-        } else {
-            allLessons.filter { lesson ->
-                lesson.title.contains(trimmedQuery, ignoreCase = true) ||
-                    lesson.summary.contains(trimmedQuery, ignoreCase = true) ||
-                    lesson.content.contains(trimmedQuery, ignoreCase = true)
-            }
+        if (trimmedQuery.isEmpty()) emptyList()
+        else allLessons.filter {
+            it.title.contains(trimmedQuery, true) || it.summary.contains(trimmedQuery, true) || it.content.contains(trimmedQuery, true)
         }
     }
 
-    val welcomeLesson = remember {
-        Lesson(
-            id = 0,
-            title = "Welcome to BodhiBytes",
-            summary = "",
-            content = "",
-            quiz = null
-        )
-    }
-
+    val welcomeLesson = remember { Lesson(0, "Welcome to BodhiBytes", "", "") }
     val homeItems = remember(allLessons) {
-        val lessonsById = allLessons.associateBy { it.id }
-        buildList {
-            CurriculumStructure.modules.forEach { spec ->
-                when {
-                    spec.key == "glossary" -> {
-                        spec.lessonIds.forEach { lessonId ->
-                            val loadedLesson = lessonsById[lessonId]
-                            val displayLesson = loadedLesson ?: Lesson(
-                                id = lessonId,
-                                title = spec.title,
-                                summary = spec.summary,
-                                content = "",
-                                quiz = null
-                            )
-                            add(
-                                HomeItem.StandaloneLesson(
-                                    lesson = displayLesson,
-                                    isReady = loadedLesson != null
-                                )
-                            )
-                        }
-                    }
-                    spec.isLibraryCollection -> {
-                        add(
-                            HomeItem.NestedModule(
-                                module = specToLessonModule(spec, lessonsById),
-                                subModules = spec.subModules.map { subSpec ->
-                                    specToLessonModule(subSpec, lessonsById)
-                                }
-                            )
-                        )
-                    }
-                    else -> {
-                        add(HomeItem.RegularModule(specToLessonModule(spec, lessonsById)))
-                    }
+        val byId = allLessons.associateBy { it.id }
+        CurriculumStructure.modules.map { spec ->
+            when {
+                spec.key == "glossary" -> {
+                    val id = spec.lessonIds.firstOrNull() ?: 1
+                    val loaded = byId[id]
+                    HomeItem.StandaloneLesson(loaded ?: Lesson(id, spec.title, spec.summary, ""), loaded != null)
                 }
+                spec.isLibraryCollection -> HomeItem.NestedModule(
+                    specToLessonModule(spec, byId),
+                    spec.subModules.map { specToLessonModule(it, byId) }
+                )
+                else -> HomeItem.RegularModule(specToLessonModule(spec, byId))
             }
         }
     }
 
-    val libraryHomeIndex = remember(homeItems) {
-        homeItems.indexOfFirst {
-            it is HomeItem.NestedModule && it.module.title == "Library"
-        }
-    }
-    val libraryParentKey = remember(libraryHomeIndex) {
-        if (libraryHomeIndex >= 0) "nested_$libraryHomeIndex" else null
-    }
-
-    val listState = rememberLazyListState(
-        initialFirstVisibleItemIndex = initialIndex,
-        initialFirstVisibleItemScrollOffset = initialOffset
-    )
-
+    val libraryHomeIndex = homeItems.indexOfFirst { it is HomeItem.NestedModule && it.module.title == "Library" }
+    val libraryParentKey = if (libraryHomeIndex >= 0) "nested_$libraryHomeIndex" else null
+    val listState = rememberLazyListState(initialIndex, initialOffset)
     var isJumpingToLibrary by remember { mutableStateOf(false) }
+
+    fun toggleKey(key: String) {
+        onExpandedKeysChanged(if (key in expandedKeys) expandedKeys - key else expandedKeys + key)
+    }
 
     LaunchedEffect(scrollToLibraryToken, libraryParentKey) {
         if (scrollToLibraryToken > 0) {
             isJumpingToLibrary = true
             onSearchQueryChanged("")
-            val updatedKeys = if (libraryParentKey != null) {
-                expandedKeys + libraryParentKey
-            } else {
-                expandedKeys
-            }
-            onExpandedKeysChanged(updatedKeys)
+            if (libraryParentKey != null) onExpandedKeysChanged(expandedKeys + libraryParentKey)
             withFrameNanos { }
-            val lastIndex = (listState.layoutInfo.totalItemsCount - 1).coerceAtLeast(0)
-            listState.scrollToItem(index = lastIndex, scrollOffset = Int.MAX_VALUE)
+            listState.scrollToItem((listState.layoutInfo.totalItemsCount - 1).coerceAtLeast(0), Int.MAX_VALUE)
             onScrollChanged(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
             isJumpingToLibrary = false
             onScrollToLibraryHandled()
@@ -295,9 +237,7 @@ fun LessonListScreen(
     LaunchedEffect(listState, isJumpingToLibrary, trimmedQuery) {
         if (isJumpingToLibrary || trimmedQuery.isNotEmpty()) return@LaunchedEffect
         snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
-            .collect { (index, offset) ->
-                onScrollChanged(index, offset)
-            }
+            .collect { (i, o) -> onScrollChanged(i, o) }
     }
 
     Scaffold(
@@ -305,89 +245,53 @@ fun LessonListScreen(
         topBar = {
             BodhiBytesTopBar(
                 title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.mipmap.ic_launcher),
-                            contentDescription = "App Icon",
-                            modifier = Modifier.size(28.dp)
-                        )
-                        Text(
-                            text = "BodhiBytes",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Image(painterResource(R.mipmap.ic_launcher), "App Icon", Modifier.size(28.dp))
+                        Text("BodhiBytes", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onMenuClick) {
-                        Icon(Icons.Default.Menu, contentDescription = "Open Navigation Drawer")
-                    }
+                    IconButton(onClick = onMenuClick) { Icon(Icons.Default.Menu, "Open Navigation Drawer") }
                 }
             )
         }
     ) { innerPadding ->
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             if (trimmedQuery.isNotEmpty()) {
                 item(key = "search_results_header") {
-                    val resultCount = filteredLessons.size
-                    val resultLabel = if (resultCount == 1) "1 MATCH" else "$resultCount MATCHES"
+                    val count = filteredLessons.size
                     Text(
-                        text = resultLabel,
+                        if (count == 1) "1 MATCH" else "$count MATCHES",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 1.sp,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
-
                 if (filteredLessons.isEmpty()) {
                     item(key = "search_empty_state") {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             shape = CardShape,
                             border = cardBorder(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surface
-                            )
+                            elevation = CardDefaults.cardElevation(0.dp),
+                            colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
                         ) {
-                            Text(
-                                text = "No lessons or texts matched \"$trimmedQuery\".",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(18.dp)
-                            )
+                            Text("No lessons or texts matched \"$trimmedQuery\".", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(18.dp))
                         }
                     }
                 } else {
                     items(filteredLessons, key = { "search_lesson_${it.id}" }) { lesson ->
-                        LessonCard(
-                            lesson = lesson,
-                            isQuizCompleted = completedQuizLessonIds.contains(lesson.id),
-                            showSummary = true,
-                            isExpandedLesson = false,
-                            onClick = { onLessonSelected(lesson) }
-                        )
+                        LessonCard(lesson, lesson.id in completedQuizLessonIds, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) }
                     }
                 }
             } else {
-                item(key = "welcome_lesson_card") {
-                    WelcomeCard(
-                        lesson = welcomeLesson,
-                        isDarkMode = isDarkMode
-                    )
-                }
+                item(key = "welcome_lesson_card") { WelcomeCard(welcomeLesson, isDarkMode) }
 
                 if (allLessons.isEmpty() && !isLoadingCurriculum) {
                     item(key = "curriculum_empty_retry_card") {
@@ -395,35 +299,13 @@ fun LessonListScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = CardShape,
                             border = cardBorder(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surface
-                            )
+                            elevation = CardDefaults.cardElevation(0.dp),
+                            colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(18.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Text(
-                                    text = "CURRICULUM UNAVAILABLE",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    letterSpacing = 1.sp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = "Lessons couldn't be loaded right now. Try loading the curriculum again.",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Button(
-                                    onClick = onRetryCurriculum,
-                                    shape = CircleShape
-                                ) {
-                                    Text("Retry")
-                                }
+                            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("CURRICULUM UNAVAILABLE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                                Text("Lessons couldn't be loaded right now. Try loading the curriculum again.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Button(onClick = onRetryCurriculum, shape = CircleShape) { Text("Retry") }
                             }
                         }
                     }
@@ -432,272 +314,60 @@ fun LessonListScreen(
                 homeItems.forEachIndexed { index, item ->
                     when (item) {
                         is HomeItem.RegularModule -> {
-                            val module = item.module
                             val key = "regular_$index"
-                            val isExpanded = expandedKeys.contains(key)
-                            val moduleSummary = buildModuleSummary(module.title, module.lessons, module.summary)
-
+                            val expanded = key in expandedKeys
                             item(key = key) {
-                                Card(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable {
-                                            onExpandedKeysChanged(
-                                                if (isExpanded) {
-                                                    expandedKeys - key
-                                                } else {
-                                                    expandedKeys + key
-                                                }
-                                            )
-                                        },
-                                    shape = CardShape,
-                                    border = cardBorder(),
-                                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                                    colors = CardDefaults.cardColors(
-                                        containerColor = MaterialTheme.colorScheme.surface
-                                    )
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(18.dp),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Column(
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .padding(end = 8.dp)
-                                        ) {
-                                            Text(
-                                                text = "MODULE · ${module.lessons.size} LESSONS",
-                                                style = MaterialTheme.typography.labelSmall,
-                                                fontWeight = FontWeight.SemiBold,
-                                                letterSpacing = 1.sp,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                            Spacer(modifier = Modifier.height(6.dp))
-                                            Text(
-                                                text = module.title,
-                                                style = MaterialTheme.typography.titleMedium,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Spacer(modifier = Modifier.height(4.dp))
-                                            Text(
-                                                text = moduleSummary,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                maxLines = 5,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        ExpandChevronIcon(
-                                            expanded = isExpanded,
-                                            contentDescription = if (isExpanded) "Collapse Module" else "Expand Module",
-                                            tint = MaterialTheme.colorScheme.primary
-                                        )
-                                    }
-                                }
+                                ExpandableModuleCard(
+                                    tag = "MODULE · ${item.module.lessons.size} LESSONS",
+                                    title = item.module.title,
+                                    summary = buildModuleSummary(item.module.title, item.module.lessons, item.module.summary),
+                                    expanded = expanded,
+                                    onToggle = { toggleKey(key) }
+                                )
                             }
-
-                            if (isExpanded) {
-                                items(module.lessons, key = { "lesson_${it.id}" }) { lesson ->
-                                    Box(modifier = Modifier.padding(start = 12.dp)) {
-                                        LessonCard(
-                                            lesson = lesson,
-                                            isQuizCompleted = completedQuizLessonIds.contains(lesson.id),
-                                            showSummary = true,
-                                            isExpandedLesson = true,
-                                            onClick = { onLessonSelected(lesson) }
-                                        )
+                            if (expanded) {
+                                items(item.module.lessons, key = { "lesson_${it.id}" }) { lesson ->
+                                    Box(Modifier.padding(start = 12.dp)) {
+                                        LessonCard(lesson, lesson.id in completedQuizLessonIds, showSummary = true, isExpandedLesson = true) { onLessonSelected(lesson) }
                                     }
                                 }
                             }
                         }
 
                         is HomeItem.NestedModule -> {
-                            val module = item.module
                             val parentKey = "nested_$index"
-                            val isParentExpanded = expandedKeys.contains(parentKey)
-                            val parentSummary = if (module.summary.isNotBlank()) {
-                                module.summary
-                            } else if (item.subModules.isEmpty()) {
-                                "No items in ${module.title} yet."
-                            } else {
-                                val subCount = item.subModules.size
-                                val subLabel = if (subCount == 1) "1 work" else "$subCount works"
-                                "$subLabel in ${module.title}."
+                            val parentExpanded = parentKey in expandedKeys
+                            val parentSummary = item.module.summary.ifBlank {
+                                if (item.subModules.isEmpty()) "No items in ${item.module.title} yet."
+                                else "${item.subModules.size} ${if (item.subModules.size == 1) "work" else "works"} in ${item.module.title}."
                             }
-
                             item(key = parentKey) {
-                                Card(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable {
-                                            onExpandedKeysChanged(
-                                                if (isParentExpanded) {
-                                                    expandedKeys - parentKey
-                                                } else {
-                                                    expandedKeys + parentKey
-                                                }
-                                            )
-                                        },
-                                    shape = CardShape,
-                                    border = cardBorder(),
-                                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                                    colors = CardDefaults.cardColors(
-                                        containerColor = MaterialTheme.colorScheme.surface
-                                    )
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(18.dp),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Column(
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .padding(end = 8.dp)
-                                        ) {
-                                            Text(
-                                                text = "COLLECTION",
-                                                style = MaterialTheme.typography.labelSmall,
-                                                fontWeight = FontWeight.SemiBold,
-                                                letterSpacing = 1.sp,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                            Spacer(modifier = Modifier.height(6.dp))
-                                            Text(
-                                                text = module.title,
-                                                style = MaterialTheme.typography.titleMedium,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Spacer(modifier = Modifier.height(4.dp))
-                                            Text(
-                                                text = parentSummary,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                maxLines = 5,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        ExpandChevronIcon(
-                                            expanded = isParentExpanded,
-                                            contentDescription = if (isParentExpanded) "Collapse Module" else "Expand Module",
-                                            tint = MaterialTheme.colorScheme.primary
-                                        )
-                                    }
-                                }
+                                ExpandableModuleCard("COLLECTION", item.module.title, parentSummary, parentExpanded, { toggleKey(parentKey) })
                             }
-
-                            if (isParentExpanded) {
-                                items(module.lessons, key = { "nested_${index}_lesson_${it.id}" }) { lesson ->
-                                    Box(modifier = Modifier.padding(start = 12.dp)) {
-                                        LessonCard(
-                                            lesson = lesson,
-                                            isQuizCompleted = completedQuizLessonIds.contains(lesson.id),
-                                            showSummary = true,
-                                            isExpandedLesson = true,
-                                            onClick = { onLessonSelected(lesson) }
-                                        )
+                            if (parentExpanded) {
+                                items(item.module.lessons, key = { "nested_${index}_lesson_${it.id}" }) { lesson ->
+                                    Box(Modifier.padding(start = 12.dp)) {
+                                        LessonCard(lesson, lesson.id in completedQuizLessonIds, showSummary = true, isExpandedLesson = true) { onLessonSelected(lesson) }
                                     }
                                 }
-
-                                item.subModules.forEachIndexed { subIndex, subModule ->
+                                item.subModules.forEachIndexed { subIndex, sub ->
                                     val subKey = "nested_${index}_sub_$subIndex"
-                                    val isSubExpanded = expandedKeys.contains(subKey)
-                                    val subSummary = buildModuleSummary(
-                                        subModule.title,
-                                        subModule.lessons,
-                                        subModule.summary
-                                    )
-                                    val sectionWord = if (subModule.lessons.size == 1) "SECTION" else "SECTIONS"
-
+                                    val subExpanded = subKey in expandedKeys
+                                    val sectionWord = if (sub.lessons.size == 1) "SECTION" else "SECTIONS"
                                     item(key = subKey) {
-                                        Card(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(start = 12.dp)
-                                                .clickable {
-                                                    onExpandedKeysChanged(
-                                                        if (isSubExpanded) {
-                                                            expandedKeys - subKey
-                                                        } else {
-                                                            expandedKeys + subKey
-                                                        }
-                                                    )
-                                                },
-                                            shape = CardShape,
-                                            border = cardBorder(),
-                                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                                            colors = CardDefaults.cardColors(
-                                                containerColor = MaterialTheme.colorScheme.surface
-                                            )
-                                        ) {
-                                            Row(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .padding(18.dp),
-                                                horizontalArrangement = Arrangement.SpaceBetween,
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                Column(
-                                                    modifier = Modifier
-                                                        .weight(1f)
-                                                        .padding(end = 8.dp)
-                                                ) {
-                                                    Text(
-                                                        text = "TEXT · ${subModule.lessons.size} $sectionWord",
-                                                        style = MaterialTheme.typography.labelSmall,
-                                                        fontWeight = FontWeight.SemiBold,
-                                                        letterSpacing = 1.sp,
-                                                        color = MaterialTheme.colorScheme.primary
-                                                    )
-                                                    Spacer(modifier = Modifier.height(6.dp))
-                                                    Text(
-                                                        text = subModule.title,
-                                                        style = MaterialTheme.typography.titleMedium,
-                                                        fontWeight = FontWeight.Bold,
-                                                        color = MaterialTheme.colorScheme.onSurface
-                                                    )
-                                                    Spacer(modifier = Modifier.height(4.dp))
-                                                    Text(
-                                                        text = subSummary,
-                                                        style = MaterialTheme.typography.bodyMedium,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                        maxLines = 5,
-                                                        overflow = TextOverflow.Ellipsis
-                                                    )
-                                                }
-                                                Spacer(modifier = Modifier.width(8.dp))
-                                                ExpandChevronIcon(
-                                                    expanded = isSubExpanded,
-                                                    contentDescription = if (isSubExpanded) "Collapse Module" else "Expand Module",
-                                                    tint = MaterialTheme.colorScheme.primary
-                                                )
-                                            }
-                                        }
+                                        ExpandableModuleCard(
+                                            tag = "TEXT · ${sub.lessons.size} $sectionWord",
+                                            title = sub.title,
+                                            summary = buildModuleSummary(sub.title, sub.lessons, sub.summary),
+                                            expanded = subExpanded,
+                                            onToggle = { toggleKey(subKey) },
+                                            modifier = Modifier.padding(start = 12.dp)
+                                        )
                                     }
-
-                                    if (isSubExpanded) {
-                                        items(
-                                            subModule.lessons,
-                                            key = { "nested_${index}_sub_${subIndex}_lesson_${it.id}" }
-                                        ) { lesson ->
-                                            Box(modifier = Modifier.padding(start = 24.dp)) {
-                                                LessonCard(
-                                                    lesson = lesson,
-                                                    isQuizCompleted = completedQuizLessonIds.contains(lesson.id),
-                                                    showSummary = true,
-                                                    isExpandedLesson = true,
-                                                    onClick = { onLessonSelected(lesson) }
-                                                )
+                                    if (subExpanded) {
+                                        items(sub.lessons, key = { "nested_${index}_sub_${subIndex}_lesson_${it.id}" }) { lesson ->
+                                            Box(Modifier.padding(start = 24.dp)) {
+                                                LessonCard(lesson, lesson.id in completedQuizLessonIds, showSummary = true, isExpandedLesson = true) { onLessonSelected(lesson) }
                                             }
                                         }
                                     }
@@ -706,57 +376,32 @@ fun LessonListScreen(
                         }
 
                         is HomeItem.StandaloneLesson -> {
-                            val lesson = item.lesson
-                            val glossaryContainerColor = if (isDarkMode) {
-                                Color(0xFF221F1A)
-                            } else {
-                                Color(0xFFF7F3EA)
-                            }
-                            val glossaryLabelColor = if (isDarkMode) {
-                                Color(0xFFD6A66B)
-                            } else {
-                                Color(0xFF8C5A2B)
-                            }
-                            val glossaryBorderColor = if (isDarkMode) {
-                                Color(0xFF473E31)
-                            } else {
-                                Color(0xFFE3D8C3)
+                            val container = if (isDarkMode) Color(0xFF221F1A) else Color(0xFFF7F3EA)
+                            val labelColor = if (isDarkMode) Color(0xFFD6A66B) else Color(0xFF8C5A2B)
+                            val borderColor = if (isDarkMode) Color(0xFF473E31) else Color(0xFFE3D8C3)
+                            item(key = "standalone_lesson_${item.lesson.id}") {
+                                Card(
+                                    modifier = Modifier.fillMaxWidth().clickable(enabled = item.isReady) { onLessonSelected(item.lesson) },
+                                    shape = CardShape,
+                                    border = BorderStroke(1.dp, borderColor),
+                                    elevation = CardDefaults.cardElevation(0.dp),
+                                    colors = CardDefaults.cardColors(containerColor = container)
+                                ) {
+                                    Column(Modifier.fillMaxWidth().padding(18.dp)) {
+                                        Text("GLOSSARY", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = labelColor)
+                                        Spacer(Modifier.height(6.dp))
+                                        Text(item.lesson.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                                    }
+                                }
                             }
 
-                            item(key = "standalone_lesson_${lesson.id}") {
-                                Card(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable(enabled = item.isReady) {
-                                            onLessonSelected(lesson)
-                                        },
-                                    shape = CardShape,
-                                    border = BorderStroke(1.dp, glossaryBorderColor),
-                                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                                    colors = CardDefaults.cardColors(
-                                        containerColor = glossaryContainerColor
+                            if (lastReadLesson != null) {
+                                item(key = "continue_reading_card") {
+                                    ContinueReadingCard(
+                                        lesson = lastReadLesson,
+                                        onResumeClick = { onContinueReadingClick(lastReadLesson) },
+                                        onClearClick = onClearReadingProgress
                                     )
-                                ) {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(18.dp)
-                                    ) {
-                                        Text(
-                                            text = "GLOSSARY",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.SemiBold,
-                                            letterSpacing = 1.sp,
-                                            color = glossaryLabelColor
-                                        )
-                                        Spacer(modifier = Modifier.height(6.dp))
-                                        Text(
-                                            text = lesson.title,
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                    }
                                 }
                             }
                         }
@@ -767,33 +412,26 @@ fun LessonListScreen(
     }
 }
 
-// endregion
-
-// region Lesson Detail Screen
-
 @Composable
 fun LessonDetailScreen(
     lesson: Lesson,
     isBookmarked: Boolean,
+    initialScrollIndex: Int = 0,
+    initialScrollOffset: Int = 0,
     readingFontSize: ReadingFontSize = ReadingFontSize.DEFAULT,
     readingLineSpacing: ReadingLineSpacing = ReadingLineSpacing.COMFORTABLE,
     keepScreenAwake: Boolean = true,
+    onScrollChanged: (Int, Int) -> Unit = { _, _ -> },
     onBookmarkClick: () -> Unit,
     onBackClick: () -> Unit,
     onQuizClick: () -> Unit
 ) {
     val context = LocalContext.current
-
     DisposableEffect(keepScreenAwake) {
         val window = (context as? Activity)?.window
-        if (keepScreenAwake) {
-            window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        } else {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-        onDispose {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
+        val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+        if (keepScreenAwake) window?.addFlags(flag) else window?.clearFlags(flag)
+        onDispose { window?.clearFlags(flag) }
     }
 
     var contentBlocks by remember(lesson.id, lesson.content) {
@@ -802,38 +440,32 @@ fun LessonDetailScreen(
                 ?: if (lesson.content.isEmpty()) emptyList() else parseContentBlocks(lesson.content)
         )
     }
-
     LaunchedEffect(lesson.id, lesson.content) {
         if (LessonRepository.getCachedContentBlocks(lesson.id) == null) {
             contentBlocks = LessonRepository.getContentBlocks(lesson)
         }
     }
 
-    val listState = rememberLazyListState()
+    val detailListState = rememberLazyListState(
+        initialFirstVisibleItemIndex = initialScrollIndex,
+        initialFirstVisibleItemScrollOffset = initialScrollOffset
+    )
+    LaunchedEffect(detailListState, lesson.id) {
+        snapshotFlow { detailListState.firstVisibleItemIndex to detailListState.firstVisibleItemScrollOffset }
+            .collect { (index, offset) -> onScrollChanged(index, offset) }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             BodhiBytesTopBar(
-                title = {
-                    Text(
-                        text = lesson.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
+                title = { Text(lesson.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                navigationIcon = { IconButton(onClick = onBackClick) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
                 actions = {
                     IconButton(onClick = onBookmarkClick) {
                         Icon(
-                            imageVector = if (isBookmarked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                            contentDescription = if (isBookmarked) "Remove Bookmark" else "Add Bookmark",
+                            if (isBookmarked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                            if (isBookmarked) "Remove Bookmark" else "Add Bookmark",
                             tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -842,10 +474,8 @@ fun LessonDetailScreen(
         }
     ) { innerPadding ->
         LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+            state = detailListState,
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(readingLineSpacing.paragraphSpacing)
         ) {
@@ -854,31 +484,13 @@ fun LessonDetailScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = CardShape,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                        )
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(0.25f)),
+                        elevation = CardDefaults.cardElevation(0.dp),
+                        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer.copy(0.45f))
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = "LESSON OVERVIEW",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 1.sp,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Text(
-                                text = lesson.summary.trim(),
-                                fontSize = readingFontSize.bodyFontSize,
-                                lineHeight = readingLineSpacing.lineHeight,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
+                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("LESSON OVERVIEW", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                            Text(lesson.summary.trim(), fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurface)
                         }
                     }
                 }
@@ -886,210 +498,74 @@ fun LessonDetailScreen(
 
             items(contentBlocks.size) { index ->
                 when (val block = contentBlocks[index]) {
-                    is ContentBlock.SectionHeading -> {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 8.dp, bottom = 2.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = block.title,
-                                fontSize = readingFontSize.titleFontSize,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            HorizontalDivider(
-                                thickness = 1.dp,
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
-                            )
+                    is ContentBlock.SectionHeading -> Column(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(block.title, fontSize = readingFontSize.titleFontSize, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.primary.copy(0.25f))
+                    }
+                    is ContentBlock.NumberedCard -> Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = CardShape,
+                        border = cardBorder(),
+                        elevation = CardDefaults.cardElevation(0.dp),
+                        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
+                    ) {
+                        Row(Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(26.dp)) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text(block.number, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                }
+                            }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(block.title, fontSize = readingFontSize.bodyFontSize, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                                Text(block.body, fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                         }
                     }
-
-                    is ContentBlock.NumberedCard -> {
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = CardShape,
-                            border = cardBorder(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surface
-                            )
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(14.dp),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                verticalAlignment = Alignment.Top
-                            ) {
-                                Surface(
-                                    shape = CircleShape,
-                                    color = MaterialTheme.colorScheme.primaryContainer,
-                                    modifier = Modifier.size(26.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Text(
-                                            text = block.number,
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                                        )
-                                    }
-                                }
-                                Column(
-                                    modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Text(
-                                        text = block.title,
-                                        fontSize = readingFontSize.bodyFontSize,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Text(
-                                        text = block.body,
-                                        fontSize = readingFontSize.bodyFontSize,
-                                        lineHeight = readingLineSpacing.lineHeight,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
+                    is ContentBlock.KeyValueCard -> Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = CardShape,
+                        border = cardBorder(),
+                        elevation = CardDefaults.cardElevation(0.dp),
+                        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
+                    ) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(block.term, fontSize = readingFontSize.bodyFontSize, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                            Text(block.definition, fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurface)
+                        }
+                    }
+                    is ContentBlock.VerseBlock -> Surface(Modifier.fillMaxWidth(), RoundedCornerShape(12.dp), MaterialTheme.colorScheme.surfaceVariant, border = cardBorder()) {
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                            Box(Modifier.width(4.dp).fillMaxHeight().clip(RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp)).background(MaterialTheme.colorScheme.primary))
+                            Column(Modifier.weight(1f).padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                block.lines.forEach { line ->
+                                    Text(line, fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, fontStyle = FontStyle.Italic, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
                                 }
                             }
                         }
                     }
-
-                    is ContentBlock.KeyValueCard -> {
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = CardShape,
-                            border = cardBorder(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surface
-                            )
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(14.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Text(
-                                    text = block.term,
-                                    fontSize = readingFontSize.bodyFontSize,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = block.definition,
-                                    fontSize = readingFontSize.bodyFontSize,
-                                    lineHeight = readingLineSpacing.lineHeight,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
+                    is ContentBlock.SourceNote -> Surface(Modifier.fillMaxWidth().padding(top = 4.dp), RoundedCornerShape(10.dp), MaterialTheme.colorScheme.surfaceVariant.copy(0.7f), border = cardBorder()) {
+                        Text(block.text, style = MaterialTheme.typography.bodySmall, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(12.dp))
                     }
-
-                    is ContentBlock.VerseBlock -> {
-                        Surface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant,
-                            border = cardBorder()
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(IntrinsicSize.Min)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .width(4.dp)
-                                        .fillMaxHeight()
-                                        .clip(RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp))
-                                        .background(MaterialTheme.colorScheme.primary)
-                                )
-                                Column(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    block.lines.forEach { line ->
-                                        Text(
-                                            text = line,
-                                            fontSize = readingFontSize.bodyFontSize,
-                                            lineHeight = readingLineSpacing.lineHeight,
-                                            fontStyle = FontStyle.Italic,
-                                            fontWeight = FontWeight.Medium,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    is ContentBlock.SourceNote -> {
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 4.dp),
-                            shape = RoundedCornerShape(10.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-                            border = cardBorder()
-                        ) {
-                            Text(
-                                text = block.text,
-                                style = MaterialTheme.typography.bodySmall,
-                                lineHeight = 18.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(12.dp)
-                            )
-                        }
-                    }
-
-                    is ContentBlock.BodyParagraph -> {
-                        Text(
-                            text = block.text,
-                            fontSize = readingFontSize.bodyFontSize,
-                            lineHeight = readingLineSpacing.lineHeight,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
+                    is ContentBlock.BodyParagraph -> Text(block.text, fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.fillMaxWidth())
                 }
             }
 
             if (lesson.quiz != null) {
                 item(key = "lesson_quiz_button") {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(Modifier.height(8.dp))
                     Button(
                         onClick = onQuizClick,
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(50.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary
-                        )
+                        modifier = Modifier.fillMaxWidth().height(50.dp),
+                        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)
                     ) {
-                        Text(
-                            text = "Take Lesson Quiz",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
+                        Text("Take Lesson Quiz", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
         }
     }
 }
-
-// endregion
-
-// region Quiz Screen
 
 @Composable
 fun QuizScreen(
@@ -1112,47 +588,23 @@ fun QuizScreen(
 
     val totalQuestions = quiz.questions.size
     val currentQuestion = quiz.questions.getOrNull(currentQuestionIndex)
-
-    val rawProgress = when {
-        totalQuestions == 0 || isQuizFinished -> 1f
-        else -> {
-            val answeredOffset = if (selectedOptionIndex != null) 1 else 0
-            (currentQuestionIndex + answeredOffset).toFloat() / totalQuestions.toFloat()
-        }
-    }
-    val animatedProgress by animateFloatAsState(
-        targetValue = rawProgress,
-        label = "quiz_progress"
-    )
+    val rawProgress = if (totalQuestions == 0 || isQuizFinished) 1f
+    else (currentQuestionIndex + if (selectedOptionIndex != null) 1 else 0).toFloat() / totalQuestions
+    val animatedProgress by animateFloatAsState(rawProgress, label = "quiz_progress")
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             BodhiBytesTopBar(
-                title = {
-                    Text(
-                        text = quiz.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
+                title = { Text(quiz.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                navigationIcon = { IconButton(onClick = onBackClick) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
                 progress = animatedProgress
             )
         }
     ) { innerPadding ->
         if (isQuizFinished || currentQuestion == null) {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .padding(20.dp),
+                modifier = Modifier.fillMaxSize().padding(innerPadding).padding(20.dp),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -1160,97 +612,32 @@ fun QuizScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = CardShape,
                     border = cardBorder(),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    )
+                    elevation = CardDefaults.cardElevation(0.dp),
+                    colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
                 ) {
                     Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(22.dp),
+                        modifier = Modifier.fillMaxWidth().padding(22.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text(
-                            text = "QUIZ COMPLETE",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = "You scored $score out of $totalQuestions",
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "Lesson: ${lesson.title}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Button(
-                            onClick = {
-                                score = 0
-                                currentQuestionIndex = 0
-                                selectedOptionIndex = null
-                                isQuizFinished = false
-                            },
-                            shape = CircleShape,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(46.dp)
-                        ) {
+                        Text("QUIZ COMPLETE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                        Text("You scored $score out of $totalQuestions", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                        Text("Lesson: ${lesson.title}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.height(6.dp))
+                        Button(onClick = { score = 0; currentQuestionIndex = 0; selectedOptionIndex = null; isQuizFinished = false }, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) {
                             Text("Retake Quiz")
                         }
                         if (showGoToLibrary) {
-                            Button(
-                                onClick = onGoToLibraryClick,
-                                shape = CircleShape,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(46.dp)
-                            ) {
-                                Text(
-                                    text = "Go to Library",
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                            Button(onClick = onGoToLibraryClick, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) {
+                                Text("Go to Library", maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         } else if (nextLesson != null) {
-                            Button(
-                                onClick = { onNextLessonClick(nextLesson) },
-                                shape = CircleShape,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(46.dp)
-                            ) {
-                                Text(
-                                    text = "Next Lesson: ${nextLesson.title}",
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                            Button(onClick = { onNextLessonClick(nextLesson) }, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) {
+                                Text("Next Lesson: ${nextLesson.title}", maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
-                        OutlinedButton(
-                            onClick = onBackClick,
-                            shape = CircleShape,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(46.dp)
-                        ) {
-                            Text("Back to Lesson")
-                        }
-                        OutlinedButton(
-                            onClick = onHomeClick,
-                            shape = CircleShape,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(46.dp)
-                        ) {
-                            Text("Return to Home")
-                        }
+                        OutlinedButton(onClick = onBackClick, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) { Text("Back to Lesson") }
+                        OutlinedButton(onClick = onHomeClick, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) { Text("Return to Home") }
                     }
                 }
             }
@@ -1258,60 +645,35 @@ fun QuizScreen(
             val hasAnswered = selectedOptionIndex != null
             val isCorrect = selectedOptionIndex == currentQuestion.correctOptionIndex
 
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
+            LazyColumn(Modifier.fillMaxSize().padding(innerPadding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 item {
-                    Text(
-                        text = "QUESTION ${currentQuestionIndex + 1} OF $totalQuestions",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 1.sp,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = currentQuestion.text,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontSize = readingFontSize.titleFontSize,
-                            lineHeight = readingLineSpacing.lineHeight
-                        ),
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
+                    Text("QUESTION ${currentQuestionIndex + 1} OF $totalQuestions", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.height(6.dp))
+                    Text(currentQuestion.text, style = MaterialTheme.typography.titleMedium.copy(fontSize = readingFontSize.titleFontSize, lineHeight = readingLineSpacing.lineHeight), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 }
 
                 items(currentQuestion.options.size) { optionIndex ->
-                    val optionText = currentQuestion.options[optionIndex]
                     val isSelected = selectedOptionIndex == optionIndex
                     val isCorrectOption = optionIndex == currentQuestion.correctOptionIndex
-
-                    val containerColor = when {
+                    val container = when {
                         !hasAnswered -> MaterialTheme.colorScheme.surface
                         isCorrectOption -> MaterialTheme.colorScheme.primaryContainer
                         isSelected -> MaterialTheme.colorScheme.errorContainer
                         else -> MaterialTheme.colorScheme.surface
                     }
-
-                    val textColor = when {
+                    val fg = when {
                         !hasAnswered -> MaterialTheme.colorScheme.onSurface
                         isCorrectOption -> MaterialTheme.colorScheme.onPrimaryContainer
                         isSelected -> MaterialTheme.colorScheme.onErrorContainer
                         else -> MaterialTheme.colorScheme.onSurface
                     }
-
-                    val borderStroke = when {
+                    val border = when {
                         !hasAnswered -> cardBorder()
                         isCorrectOption -> BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
                         isSelected -> BorderStroke(1.5.dp, MaterialTheme.colorScheme.error)
                         else -> cardBorder()
                     }
-
-                    val statusTag = when {
+                    val tag = when {
                         !hasAnswered -> null
                         isSelected && isCorrectOption -> "Your choice · Correct"
                         isSelected -> "Your choice"
@@ -1320,50 +682,29 @@ fun QuizScreen(
                     }
 
                     Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(enabled = !hasAnswered) {
-                                selectedOptionIndex = optionIndex
-                                if (optionIndex == currentQuestion.correctOptionIndex) {
-                                    score += 1
-                                }
-                            },
+                        modifier = Modifier.fillMaxWidth().clickable(enabled = !hasAnswered) {
+                            selectedOptionIndex = optionIndex
+                            if (isCorrectOption) score += 1
+                        },
                         shape = CardShape,
-                        border = borderStroke,
-                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                        colors = CardDefaults.cardColors(containerColor = containerColor)
+                        border = border,
+                        elevation = CardDefaults.cardElevation(0.dp),
+                        colors = CardDefaults.cardColors(container)
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
+                        Row(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
                             Text(
-                                text = optionText,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    fontSize = readingFontSize.bodyFontSize,
-                                    lineHeight = readingLineSpacing.lineHeight
-                                ),
-                                fontWeight = if (isSelected || (hasAnswered && isCorrectOption)) {
-                                    FontWeight.SemiBold
-                                } else {
-                                    FontWeight.Normal
-                                },
-                                color = textColor,
+                                currentQuestion.options[optionIndex],
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight),
+                                fontWeight = if (isSelected || (hasAnswered && isCorrectOption)) FontWeight.SemiBold else FontWeight.Normal,
+                                color = fg,
                                 modifier = Modifier.weight(1f)
                             )
-                            if (statusTag != null) {
+                            if (tag != null) {
                                 Text(
-                                    text = statusTag,
+                                    tag,
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = when {
-                                        isCorrectOption -> MaterialTheme.colorScheme.primary
-                                        isSelected -> MaterialTheme.colorScheme.error
-                                        else -> MaterialTheme.colorScheme.onSurfaceVariant
-                                    }
+                                    color = if (isCorrectOption) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                                 )
                             }
                         }
@@ -1376,39 +717,20 @@ fun QuizScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = CardShape,
                             border = cardBorder(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant
-                            )
+                            elevation = CardDefaults.cardElevation(0.dp),
+                            colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceVariant)
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
+                            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(
-                                    text = if (isCorrect) "Correct" else "Not quite",
+                                    if (isCorrect) "Correct" else "Not quite",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (isCorrect) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.error
-                                    }
+                                    color = if (isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                                 )
-                                Text(
-                                    text = currentQuestion.explanation,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontSize = readingFontSize.bodyFontSize,
-                                        lineHeight = readingLineSpacing.lineHeight
-                                    ),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                Text(currentQuestion.explanation, style = MaterialTheme.typography.bodyMedium.copy(fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
-
                     item {
                         Button(
                             onClick = {
@@ -1421,14 +743,9 @@ fun QuizScreen(
                                 }
                             },
                             shape = CircleShape,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(48.dp)
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
                         ) {
-                            Text(
-                                text = if (currentQuestionIndex + 1 < totalQuestions) "Next Question" else "Finish Quiz",
-                                fontWeight = FontWeight.SemiBold
-                            )
+                            Text(if (currentQuestionIndex + 1 < totalQuestions) "Next Question" else "Finish Quiz", fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -1437,88 +754,26 @@ fun QuizScreen(
     }
 }
 
-// endregion
-
-// region Secondary Screens (Bookmarks, Settings, Feedback, About)
-
 @Composable
-private fun ExternalLinkIcon(
-    modifier: Modifier = Modifier,
-    tint: Color = LocalContentColor.current
-) {
-    Canvas(modifier = modifier.size(18.dp)) {
-        val strokeWidth = 1.8.dp.toPx()
+private fun ExternalLinkIcon(modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
+    Canvas(modifier.size(18.dp)) {
+        val stroke = 1.8.dp.toPx()
         val inset = size.width * 0.14f
         val boxTop = size.height * 0.28f
         val boxRight = size.width * 0.72f
         val boxBottom = size.height - inset
-
-        val boxPath = Path().apply {
-            moveTo(size.width * 0.48f, boxTop)
-            lineTo(inset, boxTop)
-            lineTo(inset, boxBottom)
-            lineTo(boxRight, boxBottom)
-            lineTo(boxRight, size.height * 0.52f)
-        }
-        drawPath(
-            path = boxPath,
-            color = tint,
-            style = Stroke(
-                width = strokeWidth,
-                cap = StrokeCap.Round,
-                join = StrokeJoin.Round
-            )
-        )
-
+        val join = Stroke(stroke, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        drawPath(Path().apply {
+            moveTo(size.width * 0.48f, boxTop); lineTo(inset, boxTop); lineTo(inset, boxBottom)
+            lineTo(boxRight, boxBottom); lineTo(boxRight, size.height * 0.52f)
+        }, tint, style = join)
         val arrowTop = inset
         val arrowRight = size.width - inset
-        val arrowHeadLen = size.width * 0.26f
-
-        drawLine(
-            color = tint,
-            start = Offset(size.width * 0.48f, size.height * 0.52f),
-            end = Offset(arrowRight, arrowTop),
-            strokeWidth = strokeWidth,
-            cap = StrokeCap.Round
-        )
-
-        val arrowHead = Path().apply {
-            moveTo(arrowRight - arrowHeadLen, arrowTop)
-            lineTo(arrowRight, arrowTop)
-            lineTo(arrowRight, arrowTop + arrowHeadLen)
-        }
-        drawPath(
-            path = arrowHead,
-            color = tint,
-            style = Stroke(
-                width = strokeWidth,
-                cap = StrokeCap.Round,
-                join = StrokeJoin.Round
-            )
-        )
-    }
-}
-
-@Composable
-private fun AboutHighlightRow(
-    title: String,
-    description: String
-) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Text(
-            text = description,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        val head = size.width * 0.26f
+        drawLine(tint, Offset(size.width * 0.48f, size.height * 0.52f), Offset(arrowRight, arrowTop), stroke, StrokeCap.Round)
+        drawPath(Path().apply {
+            moveTo(arrowRight - head, arrowTop); lineTo(arrowRight, arrowTop); lineTo(arrowRight, arrowTop + head)
+        }, tint, style = join)
     }
 }
 
@@ -1533,70 +788,35 @@ fun BookmarksScreen(
     onLessonSelected: (Lesson) -> Unit,
     onBackClick: () -> Unit
 ) {
-    val bookmarkedLessons = remember(bookmarkedIds, allLessons) {
-        allLessons.filter { bookmarkedIds.contains(it.id) }
-    }
-
-    val listState = rememberLazyListState(
-        initialFirstVisibleItemIndex = initialIndex,
-        initialFirstVisibleItemScrollOffset = initialOffset
-    )
-
+    val bookmarkedLessons = remember(bookmarkedIds, allLessons) { allLessons.filter { it.id in bookmarkedIds } }
+    val listState = rememberLazyListState(initialIndex, initialOffset)
     LaunchedEffect(listState) {
         snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
-            .collect { (index, offset) ->
-                onScrollChanged(index, offset)
-            }
+            .collect { (i, o) -> onScrollChanged(i, o) }
     }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             BodhiBytesTopBar(
-                title = {
-                    Text(
-                        text = "Bookmarks",
-                        fontWeight = FontWeight.SemiBold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                }
+                title = { Text("Bookmarks", fontWeight = FontWeight.SemiBold) },
+                navigationIcon = { IconButton(onClick = onBackClick) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } }
             )
         }
     ) { innerPadding ->
         if (bookmarkedLessons.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "No bookmarked lessons yet.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
+                Text("No bookmarked lessons yet.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         } else {
             LazyColumn(
                 state = listState,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
+                modifier = Modifier.fillMaxSize().padding(innerPadding),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(bookmarkedLessons, key = { it.id }) { lesson ->
-                    LessonCard(
-                        lesson = lesson,
-                        isQuizCompleted = completedQuizLessonIds.contains(lesson.id),
-                        showSummary = true,
-                        isExpandedLesson = false,
-                        onClick = { onLessonSelected(lesson) }
-                    )
+                    LessonCard(lesson, lesson.id in completedQuizLessonIds, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) }
                 }
             }
         }
@@ -1620,196 +840,65 @@ fun SettingsScreen(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             BodhiBytesTopBar(
-                title = {
-                    Text(
-                        text = "Settings",
-                        fontWeight = FontWeight.SemiBold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                }
+                title = { Text("Settings", fontWeight = FontWeight.SemiBold) },
+                navigationIcon = { IconButton(onClick = onBackClick) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } }
             )
         }
     ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
+        LazyColumn(Modifier.fillMaxSize().padding(innerPadding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = CardShape,
                     border = cardBorder(),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    )
+                    elevation = CardDefaults.cardElevation(0.dp),
+                    colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
-                    ) {
-                        Text(
-                            text = "APPEARANCE",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "Dark Mode",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                                Text(
-                                    text = "Switch between light and dark app themes",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        Text("APPEARANCE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Dark Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                Text("Switch between light and dark app themes", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            Switch(
-                                checked = isDarkMode,
-                                onCheckedChange = onDarkModeChanged
-                            )
+                            Switch(isDarkMode, onDarkModeChanged)
                         }
-
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "Keep Screen Awake",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                                Text(
-                                    text = "Prevent screen timeout while reading lessons",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Keep Screen Awake", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                Text("Prevent screen timeout while reading lessons", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            Switch(
-                                checked = keepScreenAwake,
-                                onCheckedChange = onKeepScreenAwakeChanged
-                            )
+                            Switch(keepScreenAwake, onKeepScreenAwakeChanged)
                         }
                     }
                 }
             }
-
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = CardShape,
                     border = cardBorder(),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    )
+                    elevation = CardDefaults.cardElevation(0.dp),
+                    colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Text(
-                            text = "READING TYPOGRAPHY",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-
-                        Text(
-                            text = "Text Size",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
-
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            ReadingFontSize.entries.forEach { size ->
-                                FilterChip(
-                                    selected = readingFontSize == size,
-                                    onClick = { onReadingFontSizeChanged(size) },
-                                    label = { Text(size.label) }
-                                )
-                            }
+                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("READING TYPOGRAPHY", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                        Text("Text Size", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            ReadingFontSize.entries.forEach { FilterChip(readingFontSize == it, { onReadingFontSizeChanged(it) }, { Text(it.label) }) }
                         }
-
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                        Text(
-                            text = "Line Spacing",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
-
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            ReadingLineSpacing.entries.forEach { spacing ->
-                                FilterChip(
-                                    selected = readingLineSpacing == spacing,
-                                    onClick = { onReadingLineSpacingChanged(spacing) },
-                                    label = { Text(spacing.label) }
-                                )
-                            }
+                        Text("Line Spacing", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            ReadingLineSpacing.entries.forEach { FilterChip(readingLineSpacing == it, { onReadingLineSpacingChanged(it) }, { Text(it.label) }) }
                         }
-
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                        Surface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(14.dp),
-                                verticalArrangement = Arrangement.spacedBy(readingLineSpacing.paragraphSpacing)
-                            ) {
-                                Text(
-                                    text = "PREVIEW",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    letterSpacing = 1.sp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = "Mindfulness is the gentle awareness of the present moment, observed with clarity, patience, and compassion.",
-                                    fontSize = readingFontSize.bodyFontSize,
-                                    lineHeight = readingLineSpacing.lineHeight,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = "Adjusting text size and spacing helps keep longer contemplative texts comfortable to read.",
-                                    fontSize = readingFontSize.bodyFontSize,
-                                    lineHeight = readingLineSpacing.lineHeight,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                        Surface(Modifier.fillMaxWidth(), RoundedCornerShape(10.dp), MaterialTheme.colorScheme.surfaceVariant) {
+                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(readingLineSpacing.paragraphSpacing)) {
+                                Text("PREVIEW", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                                Text("Mindfulness is the gentle awareness of the present moment, observed with clarity, patience, and compassion.", fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurface)
+                                Text("Adjusting text size and spacing helps keep longer contemplative texts comfortable to read.", fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -1822,87 +911,43 @@ fun SettingsScreen(
 @Composable
 fun FeedbackScreen(onBackClick: () -> Unit) {
     val uriHandler = LocalUriHandler.current
-    val githubSupportUrl = "https://github.com/aekdev-creator/BodhiBytes/issues"
+    val url = "https://github.com/aekdev-creator/BodhiBytes/issues"
     var linkError by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             BodhiBytesTopBar(
-                title = {
-                    Text(
-                        text = "Feedback & Support",
-                        fontWeight = FontWeight.SemiBold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                }
+                title = { Text("Feedback & Support", fontWeight = FontWeight.SemiBold) },
+                navigationIcon = { IconButton(onClick = onBackClick) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } }
             )
         }
     ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
+        Column(Modifier.fillMaxSize().padding(innerPadding).padding(16.dp)) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = CardShape,
                 border = cardBorder(),
-                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+                elevation = CardDefaults.cardElevation(0.dp),
+                colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
             ) {
-                Column(
-                    modifier = Modifier.padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text(
-                        text = "CONTACT & SUPPORT",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 1.sp,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = "Get in Touch",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = "Have suggestions for new lessons, spotted a typo, or need assistance with the app? Visit our GitHub support page to open an issue anytime.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("CONTACT & SUPPORT", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                    Text("Get in Touch", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text("Have suggestions for new lessons, spotted a typo, or need assistance with the app? Visit our GitHub support page to open an issue anytime.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Button(
                         onClick = {
                             linkError = null
-                            try {
-                                uriHandler.openUri(githubSupportUrl)
-                            } catch (_: Exception) {
-                                linkError = "Unable to open browser. Visit $githubSupportUrl."
-                            }
+                            runCatching { uriHandler.openUri(url) }.onFailure { linkError = "Unable to open browser. Visit $url." }
                         },
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         ExternalLinkIcon()
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = "Open GitHub Support")
+                        Spacer(Modifier.width(8.dp))
+                        Text("Open GitHub Support")
                     }
-                    linkError?.let { message ->
-                        Text(
-                            text = message,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                    linkError?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
         }
@@ -1913,245 +958,122 @@ fun FeedbackScreen(onBackClick: () -> Unit) {
 fun AboutScreen(onBackClick: () -> Unit) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
-    val githubRepoUrl = "https://github.com/aekdev-creator/BodhiBytes"
-    val githubIssuesUrl = "https://github.com/aekdev-creator/BodhiBytes/issues"
+    val repoUrl = "https://github.com/aekdev-creator/BodhiBytes"
+    val issuesUrl = "$repoUrl/issues"
     var linkError by remember { mutableStateOf<String?>(null) }
 
     val versionName = remember(context) {
-        try {
-            val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                context.packageManager.getPackageInfo(
-                    context.packageName,
-                    PackageManager.PackageInfoFlags.of(0)
-                )
+        runCatching {
+            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.packageManager.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
             } else {
                 @Suppress("DEPRECATION")
                 context.packageManager.getPackageInfo(context.packageName, 0)
             }
-            packageInfo.versionName ?: "1.0"
-        } catch (_: Exception) {
-            "1.0"
-        }
+            info.versionName ?: "1.0"
+        }.getOrDefault("1.0")
     }
 
-    fun openExternalLink(url: String) {
+    fun openLink(url: String) {
         linkError = null
-        try {
-            uriHandler.openUri(url)
-        } catch (_: Exception) {
-            linkError = "Unable to open browser. Visit $url."
-        }
+        runCatching { uriHandler.openUri(url) }.onFailure { linkError = "Unable to open browser. Visit $url." }
     }
+
+    val highlights = listOf(
+        "Structured Modules & Texts" to "Step-by-step lessons covering core concepts, ethical foundations, and curated contemplative readings.",
+        "Lesson Quizzes & Glossary" to "Check your understanding with short quizzes and look up key terms whenever you need a quick refresher.",
+        "Tailored Reading Experience" to "Save bookmarks and customize text size, line spacing, dark mode, and screen wake behavior."
+    )
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             BodhiBytesTopBar(
-                title = {
-                    Text(
-                        text = "About BodhiBytes",
-                        fontWeight = FontWeight.SemiBold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                }
+                title = { Text("About BodhiBytes", fontWeight = FontWeight.SemiBold) },
+                navigationIcon = { IconButton(onClick = onBackClick) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } }
             )
         }
     ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
+        LazyColumn(Modifier.fillMaxSize().padding(innerPadding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item(key = "about_header_card") {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = CardShape,
                     border = cardBorder(),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    )
+                    elevation = CardDefaults.cardElevation(0.dp),
+                    colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Image(
-                                painter = painterResource(id = R.mipmap.ic_launcher),
-                                contentDescription = "BodhiBytes Logo",
-                                modifier = Modifier.size(48.dp)
-                            )
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Image(painterResource(R.mipmap.ic_launcher), "BodhiBytes Logo", Modifier.size(48.dp))
                             Column {
-                                Text(
-                                    text = "BodhiBytes",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Text(
-                                    text = "Version $versionName",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                Text("BodhiBytes", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                Text("Version $versionName", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
-
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                        Text(
-                            text = "BodhiBytes offers clear, structured introductions to foundational Buddhist philosophy, ethics, mindfulness, and classical contemplative texts.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = "Designed for quiet, distraction-free reading and reflection.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Text("BodhiBytes offers clear, structured introductions to foundational Buddhist philosophy, ethics, mindfulness, and classical contemplative texts.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Text("Designed for quiet, distraction-free reading and reflection.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
-
             item(key = "about_what_to_expect_card") {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = CardShape,
                     border = cardBorder(),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    )
+                    elevation = CardDefaults.cardElevation(0.dp),
+                    colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Text(
-                            text = "WHAT YOU'LL FIND",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-
-                        AboutHighlightRow(
-                            title = "Structured Modules & Texts",
-                            description = "Step-by-step lessons covering core concepts, ethical foundations, and curated contemplative readings."
-                        )
-
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                        AboutHighlightRow(
-                            title = "Lesson Quizzes & Glossary",
-                            description = "Check your understanding with short quizzes and look up key terms whenever you need a quick refresher."
-                        )
-
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                        AboutHighlightRow(
-                            title = "Tailored Reading Experience",
-                            description = "Save bookmarks and customize text size, line spacing, dark mode, and screen wake behavior."
-                        )
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("WHAT YOU'LL FIND", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                        highlights.forEachIndexed { idx, (title, desc) ->
+                            if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                                Text(desc, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
                     }
                 }
             }
-
             item(key = "about_study_note_card") {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = CardShape,
                     border = cardBorder(),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    )
+                    elevation = CardDefaults.cardElevation(0.dp),
+                    colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Text(
-                            text = "STUDY & REFLECTION NOTE",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = "Buddhism spans diverse traditions, languages, and historical periods. BodhiBytes serves as an approachable study companion rather than a substitute for direct engagement with primary texts, teachers, or practice communities.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("STUDY & REFLECTION NOTE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                        Text("Buddhism spans diverse traditions, languages, and historical periods. BodhiBytes serves as an approachable study companion rather than a substitute for direct engagement with primary texts, teachers, or practice communities.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
-
             item(key = "about_project_links_card") {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = CardShape,
                     border = cardBorder(),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    )
+                    elevation = CardDefaults.cardElevation(0.dp),
+                    colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Text(
-                            text = "PROJECT & SUPPORT",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = "Explore the project repository or report typos, lesson suggestions, and issues on GitHub.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        Button(
-                            onClick = { openExternalLink(githubRepoUrl) },
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("PROJECT & SUPPORT", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.primary)
+                        Text("Explore the project repository or report typos, lesson suggestions, and issues on GitHub.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Button(onClick = { openLink(repoUrl) }, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
                             ExternalLinkIcon()
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(text = "View on GitHub")
+                            Spacer(Modifier.width(8.dp))
+                            Text("View on GitHub")
                         }
-
-                        OutlinedButton(
-                            onClick = { openExternalLink(githubIssuesUrl) },
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(text = "Report an Issue or Suggestion")
+                        OutlinedButton(onClick = { openLink(issuesUrl) }, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
+                            Text("Report an Issue or Suggestion")
                         }
-
-                        linkError?.let { message ->
-                            Text(
-                                text = message,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                        linkError?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                 }
             }
         }
     }
 }
-
-// endregion
