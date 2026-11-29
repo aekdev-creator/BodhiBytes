@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -22,7 +21,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -95,7 +93,7 @@ fun WelcomeCard(lesson: Lesson, isDarkMode: Boolean = false) {
             Spacer(Modifier.height(6.dp))
             Text(lesson.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(6.dp))
-            Text("Explore structured lessons and classical texts on Buddhist wisdom, ethics, and meditation.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Explore structured lessons on Buddhist wisdom, ethics, and meditation.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -126,7 +124,7 @@ fun ContinueReadingCard(lesson: Lesson, onResumeClick: () -> Unit, onClearClick:
 }
 
 @Composable
-fun LessonCard(lesson: Lesson, isQuizCompleted: Boolean = false, showSummary: Boolean = true, isExpandedLesson: Boolean = false, onClick: () -> Unit) {
+fun LessonCard(lesson: Lesson, showSummary: Boolean = true, isExpandedLesson: Boolean = false, onClick: () -> Unit) {
     val summaryText = remember(lesson.id, lesson.title, lesson.summary, lesson.content) {
         lesson.summary.trim().ifEmpty { buildBriefSummary(lesson.content, lesson.title) }
     }
@@ -135,15 +133,7 @@ fun LessonCard(lesson: Lesson, isQuizCompleted: Boolean = false, showSummary: Bo
         colors = CardDefaults.cardColors(containerColor = if (isExpandedLesson) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
-            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                Text(lesson.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-                if (isQuizCompleted) {
-                    Spacer(Modifier.width(8.dp))
-                    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
-                        Text("Completed", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSecondaryContainer, maxLines = 1, softWrap = false, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
-                    }
-                }
-            }
+            Text(lesson.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             if (showSummary && summaryText.isNotEmpty()) {
                 Spacer(Modifier.height(6.dp))
                 Text(summaryText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 4, overflow = TextOverflow.Ellipsis)

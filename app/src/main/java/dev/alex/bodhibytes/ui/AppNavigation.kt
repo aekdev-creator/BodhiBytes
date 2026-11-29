@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -42,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -64,7 +64,6 @@ import dev.alex.bodhibytes.R
 import dev.alex.bodhibytes.data.CurriculumStructure
 import dev.alex.bodhibytes.data.Lesson
 import dev.alex.bodhibytes.data.LessonRepository
-import dev.alex.bodhibytes.data.Quiz
 import kotlinx.coroutines.launch
 
 val UnconditionedLightColorScheme = lightColorScheme(
@@ -92,7 +91,7 @@ val UnconditionedDarkColorScheme = darkColorScheme(
 val CardShape = RoundedCornerShape(14.dp)
 
 @Composable
-fun cardBorder(): BorderStroke = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+fun cardBorder() = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
 
 enum class ReadingFontSize(val key: String, val label: String, val bodyFontSize: TextUnit, val titleFontSize: TextUnit) {
     SMALL("small", "Small", 13.sp, 15.sp),
@@ -116,7 +115,6 @@ enum class ReadingLineSpacing(val key: String, val label: String, val lineHeight
 }
 
 const val PREFS_NAME = "bodhibytes_prefs"
-const val KEY_COMPLETED_QUIZ_LESSON_IDS = "completed_quiz_lesson_ids"
 const val KEY_BOOKMARKED_IDS = "bookmarked_ids"
 const val KEY_LAST_READ_LESSON_ID = "last_read_lesson_id"
 const val KEY_LAST_READ_SCROLL_INDEX = "last_read_scroll_index"
@@ -133,8 +131,8 @@ class BodhiBytesAppState(
 ) {
     var lessonListScrollIndex by mutableIntStateOf(0)
     var lessonListScrollOffset by mutableIntStateOf(0)
+    var lessonListScrollResetToken by mutableIntStateOf(0)
     var lessonListExpandedKeys by mutableStateOf(emptySet<String>())
-    var scrollToLibraryToken by mutableIntStateOf(0)
     var curriculumRetryToken by mutableIntStateOf(0)
     var isLoadingCurriculum by mutableStateOf(initialLoadingCurriculum)
     var bookmarksScrollIndex by mutableIntStateOf(0)
@@ -155,8 +153,6 @@ class BodhiBytesAppState(
     var keepScreenAwake by mutableStateOf(sharedPreferences.getBoolean(KEY_KEEP_SCREEN_AWAKE, true))
         private set
     var bookmarkedLessonIds by mutableStateOf(readIntSet(KEY_BOOKMARKED_IDS))
-        private set
-    var completedQuizLessonIds by mutableStateOf(readIntSet(KEY_COMPLETED_QUIZ_LESSON_IDS))
         private set
 
     private fun readIntSet(key: String): Set<Int> =
@@ -184,6 +180,12 @@ class BodhiBytesAppState(
         }
     }
 
+    fun resetLessonListScrollToTop() {
+        lessonListScrollIndex = 0
+        lessonListScrollOffset = 0
+        lessonListScrollResetToken += 1
+    }
+
     fun updateBookmarksScroll(index: Int, offset: Int) {
         if (bookmarksScrollIndex != index || bookmarksScrollOffset != offset) {
             bookmarksScrollIndex = index; bookmarksScrollOffset = offset
@@ -191,12 +193,20 @@ class BodhiBytesAppState(
     }
 
     fun recordLessonOpened(lessonId: Int) {
-        if (lastReadLessonId != lessonId) saveScroll(lessonId, 0, 0)
+        if (lastReadLessonId != lessonId || lastReadScrollIndex != 0 || lastReadScrollOffset != 0) {
+            saveScroll(lessonId, 0, 0)
+        }
     }
 
     fun updateLastReadScroll(lessonId: Int, index: Int, offset: Int) {
         if (lastReadLessonId == lessonId && (lastReadScrollIndex != index || lastReadScrollOffset != offset)) {
             saveScroll(lessonId, index, offset)
+        }
+    }
+
+    fun markLessonFinished(lessonId: Int) {
+        if (lastReadLessonId == lessonId) {
+            clearReadingProgress()
         }
     }
 
@@ -222,11 +232,6 @@ class BodhiBytesAppState(
         bookmarkedLessonIds = if (lessonId in bookmarkedLessonIds) bookmarkedLessonIds - lessonId else bookmarkedLessonIds + lessonId
         writeIntSet(KEY_BOOKMARKED_IDS, bookmarkedLessonIds)
     }
-
-    fun handleQuizCompleted(completedLessonId: Int) {
-        completedQuizLessonIds = completedQuizLessonIds + completedLessonId
-        writeIntSet(KEY_COMPLETED_QUIZ_LESSON_IDS, completedQuizLessonIds)
-    }
 }
 
 @Composable
@@ -238,7 +243,6 @@ fun rememberBodhiBytesAppState(context: Context, initialLoadingCurriculum: Boole
 sealed interface AppScreen {
     data object List : AppScreen
     data class Detail(val lesson: Lesson) : AppScreen
-    data class QuizScreenState(val quiz: Quiz, val lesson: Lesson) : AppScreen
     data object Bookmarks : AppScreen
     data object Settings : AppScreen
     data object Feedback : AppScreen
@@ -249,7 +253,6 @@ private fun appScreenSaver(lessonsProvider: () -> List<Lesson>): Saver<AppScreen
     save = { screen ->
         when (screen) {
             is AppScreen.Detail -> listOf("detail", screen.lesson.id.toString())
-            is AppScreen.QuizScreenState -> listOf("quiz", screen.lesson.id.toString())
             else -> listOf(screen.javaClass.simpleName.substringBefore("$").lowercase())
         }
     },
@@ -257,7 +260,6 @@ private fun appScreenSaver(lessonsProvider: () -> List<Lesson>): Saver<AppScreen
         val lesson = saved.getOrNull(1)?.toIntOrNull()?.let { id -> lessonsProvider().find { it.id == id } }
         when (saved.firstOrNull()) {
             "detail" -> lesson?.let(AppScreen::Detail) ?: AppScreen.List
-            "quiz" -> lesson?.quiz?.let { AppScreen.QuizScreenState(it, lesson) } ?: lesson?.let(AppScreen::Detail) ?: AppScreen.List
             "bookmarks" -> AppScreen.Bookmarks
             "settings" -> AppScreen.Settings
             "feedback" -> AppScreen.Feedback
@@ -293,7 +295,7 @@ fun BodhiBytesApp() {
 
     BackHandler(enabled = drawerState.isOpen) { scope.launch { drawerState.close() } }
     BackHandler(enabled = !drawerState.isOpen && currentScreen !is AppScreen.List) {
-        currentScreen = (currentScreen as? AppScreen.QuizScreenState)?.let { AppScreen.Detail(it.lesson) } ?: AppScreen.List
+        currentScreen = AppScreen.List
     }
 
     val orderedLessons = remember(allLessons) { CurriculumStructure.orderedLessons(allLessons) }
@@ -303,6 +305,11 @@ fun BodhiBytesApp() {
     fun openLesson(lesson: Lesson, recordOpened: Boolean = false) {
         if (recordOpened) appState.recordLessonOpened(lesson.id)
         currentScreen = AppScreen.Detail(lesson)
+    }
+    fun returnToHomeTop() {
+        searchQuery = ""
+        appState.resetLessonListScrollToTop()
+        currentScreen = AppScreen.List
     }
 
     val mainNavItems = listOf(
@@ -341,7 +348,7 @@ fun BodhiBytesApp() {
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
                         singleLine = true,
                         shape = CardShape,
-                        placeholder = { Text("Search lessons, terms, or texts…", style = MaterialTheme.typography.bodyMedium) },
+                        placeholder = { Text("Search lessons or terms…", style = MaterialTheme.typography.bodyMedium) },
                         leadingIcon = { Icon(Icons.Default.Search, "Search", tint = MaterialTheme.colorScheme.onSurfaceVariant) },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
@@ -372,51 +379,46 @@ fun BodhiBytesApp() {
             }
         ) {
             when (val screen = currentScreen) {
-                AppScreen.List -> LessonListScreen(
-                    initialIndex = appState.lessonListScrollIndex, initialOffset = appState.lessonListScrollOffset,
-                    expandedKeys = appState.lessonListExpandedKeys, searchQuery = searchQuery,
-                    onSearchQueryChanged = { searchQuery = it }, completedQuizLessonIds = appState.completedQuizLessonIds,
-                    lastReadLesson = lastReadLesson, isDarkMode = appState.isDarkMode, isLoadingCurriculum = appState.isLoadingCurriculum,
-                    allLessons = allLessons, scrollToLibraryToken = appState.scrollToLibraryToken,
-                    onScrollToLibraryHandled = { appState.scrollToLibraryToken = 0 },
-                    onRetryCurriculum = { appState.curriculumRetryToken += 1 },
-                    onExpandedKeysChanged = { appState.lessonListExpandedKeys = it },
-                    onScrollChanged = appState::updateLessonListScroll,
-                    onLessonSelected = { openLesson(it, recordOpened = true) },
-                    onContinueReadingClick = { openLesson(it) },
-                    onClearReadingProgress = appState::clearReadingProgress,
-                    onMenuClick = { scope.launch { drawerState.open() } }
-                )
-                is AppScreen.Detail -> {
-                    val isResuming = screen.lesson.id == appState.lastReadLessonId
-                    LessonDetailScreen(
-                        lesson = screen.lesson, isBookmarked = screen.lesson.id in appState.bookmarkedLessonIds,
-                        initialScrollIndex = if (isResuming) appState.lastReadScrollIndex else 0,
-                        initialScrollOffset = if (isResuming) appState.lastReadScrollOffset else 0,
-                        readingFontSize = appState.readingFontSize, readingLineSpacing = appState.readingLineSpacing,
-                        keepScreenAwake = appState.keepScreenAwake,
-                        onScrollChanged = { idx, off -> appState.updateLastReadScroll(screen.lesson.id, idx, off) },
-                        onBookmarkClick = { appState.toggleBookmark(screen.lesson.id) },
-                        onBackClick = { currentScreen = AppScreen.List },
-                        onQuizClick = { screen.lesson.quiz?.let { currentScreen = AppScreen.QuizScreenState(it, screen.lesson) } }
+                AppScreen.List -> key(appState.lessonListScrollResetToken) {
+                    LessonListScreen(
+                        initialIndex = appState.lessonListScrollIndex, initialOffset = appState.lessonListScrollOffset,
+                        expandedKeys = appState.lessonListExpandedKeys, searchQuery = searchQuery,
+                        onSearchQueryChanged = { searchQuery = it },
+                        lastReadLesson = lastReadLesson, isDarkMode = appState.isDarkMode, isLoadingCurriculum = appState.isLoadingCurriculum,
+                        allLessons = allLessons,
+                        onRetryCurriculum = { appState.curriculumRetryToken += 1 },
+                        onExpandedKeysChanged = { appState.lessonListExpandedKeys = it },
+                        onScrollChanged = appState::updateLessonListScroll,
+                        onLessonSelected = { openLesson(it, recordOpened = true) },
+                        onContinueReadingClick = { openLesson(it, recordOpened = true) },
+                        onClearReadingProgress = appState::clearReadingProgress,
+                        onMenuClick = { scope.launch { drawerState.open() } }
                     )
                 }
-                is AppScreen.QuizScreenState -> {
-                    val isLastMain = screen.lesson.id == CurriculumStructure.lastMainCurriculumLessonId
-                    val idx = orderedLessons.indexOfFirst { it.id == screen.lesson.id }
-                    val nextLesson = if (!isLastMain && idx in 0 until orderedLessons.lastIndex) orderedLessons[idx + 1] else null
-                    QuizScreen(
-                        quiz = screen.quiz, lesson = screen.lesson, nextLesson = nextLesson, showGoToLibrary = isLastMain,
-                        readingFontSize = appState.readingFontSize, readingLineSpacing = appState.readingLineSpacing,
-                        onQuizCompleted = appState::handleQuizCompleted,
-                        onBackClick = { currentScreen = AppScreen.Detail(screen.lesson) },
-                        onHomeClick = { currentScreen = AppScreen.List },
-                        onNextLessonClick = { openLesson(it, recordOpened = true) },
-                        onGoToLibraryClick = { appState.scrollToLibraryToken += 1; currentScreen = AppScreen.List }
-                    )
+                is AppScreen.Detail -> {
+                    val currentIndex = orderedLessons.indexOfFirst { it.id == screen.lesson.id }
+                    val nextLesson = if (currentIndex in 0 until orderedLessons.lastIndex) orderedLessons[currentIndex + 1] else null
+                    val isResuming = screen.lesson.id == appState.lastReadLessonId
+                    key(screen.lesson.id) {
+                        LessonDetailScreen(
+                            lesson = screen.lesson,
+                            nextLesson = nextLesson,
+                            isBookmarked = screen.lesson.id in appState.bookmarkedLessonIds,
+                            initialScrollIndex = if (isResuming) appState.lastReadScrollIndex else 0,
+                            initialScrollOffset = if (isResuming) appState.lastReadScrollOffset else 0,
+                            readingFontSize = appState.readingFontSize, readingLineSpacing = appState.readingLineSpacing,
+                            keepScreenAwake = appState.keepScreenAwake,
+                            onScrollChanged = { idx, off -> appState.updateLastReadScroll(screen.lesson.id, idx, off) },
+                            onReachedBottom = { appState.markLessonFinished(screen.lesson.id) },
+                            onBookmarkClick = { appState.toggleBookmark(screen.lesson.id) },
+                            onBackClick = { currentScreen = AppScreen.List },
+                            onContinueReadingClick = { target -> openLesson(target, recordOpened = true) },
+                            onReturnToHomeClick = { returnToHomeTop() }
+                        )
+                    }
                 }
                 AppScreen.Bookmarks -> BookmarksScreen(
-                    bookmarkedIds = appState.bookmarkedLessonIds, completedQuizLessonIds = appState.completedQuizLessonIds,
+                    bookmarkedIds = appState.bookmarkedLessonIds,
                     allLessons = allLessons.ifEmpty { orderedLessons },
                     initialIndex = appState.bookmarksScrollIndex, initialOffset = appState.bookmarksScrollOffset,
                     onScrollChanged = appState::updateBookmarksScroll,

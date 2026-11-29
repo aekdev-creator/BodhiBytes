@@ -8,20 +8,14 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 @Serializable
-data class Question(val id: Int, val text: String, val options: List<String>, val correctOptionIndex: Int, val explanation: String)
-
-@Serializable
-data class Quiz(val id: Int, val title: String, val questions: List<Question>)
-
-@Serializable
 data class Lesson(
     val id: Int, val title: String, val summary: String, val content: String,
-    val quiz: Quiz? = null, val category: String? = null, val order: Int? = null
+    val category: String? = null, val order: Int? = null
 )
 
 data class CurriculumModuleSpec(
     val key: String, val title: String, val summary: String, val lessonIds: List<Int>,
-    val isLibraryCollection: Boolean = false, val subModules: List<CurriculumModuleSpec> = emptyList()
+    val subModules: List<CurriculumModuleSpec> = emptyList()
 )
 
 object CurriculumStructure {
@@ -30,31 +24,10 @@ object CurriculumStructure {
         CurriculumModuleSpec("path", "The Path", "Foundational stages of the path, ethics, and core principles guiding practice.", listOf(2, 3, 4, 5, 6)),
         CurriculumModuleSpec("three_marks", "The Three Marks of Existence", "Exploring impermanence, unsatisfactoriness, and non-self across conditioned experience.", listOf(7, 8, 9, 10)),
         CurriculumModuleSpec("compassion_karma", "Compassion, Karma & Practice", "Contemplating mortality, cause and effect, bodhicitta, the six perfections, and Tsongkhapa.", listOf(11, 12, 13, 14, 15)),
-        CurriculumModuleSpec("interdependence_wisdom", "Interdependence & Wisdom (Emptiness)", "Insight into interdependence, emptiness, Nāgārjuna, and Āryadeva.", listOf(16, 17, 18, 19, 20, 21)),
-        CurriculumModuleSpec(
-            key = "library",
-            title = "Library",
-            summary = "Source texts and classical Buddhist works.",
-            lessonIds = emptyList(),
-            isLibraryCollection = true,
-            subModules = listOf(
-                CurriculumModuleSpec(
-                    "three_principal_aspects",
-                    "The Three Principal Aspects of the Path by Tsongkhapa",
-                    "Lam gyi gtso bo rnam gsum by Tsongkhapa: determination to be free, supreme bodhicitta, and the wisdom realizing dependent arising and emptiness.",
-                    listOf(32)
-                ),
-                CurriculumModuleSpec(
-                    "bodhicaryavatara",
-                    "A Guide to the Bodhisattva's Way of Life by Śāntideva",
-                    "Bodhicaryāvatāra — Chapters 1 to 10 on the awakening mind, ethics, patience, effort, meditation, wisdom, and dedication.",
-                    listOf(22, 23, 24, 25, 26, 27, 28, 29, 30, 31)
-                )
-            )
-        )
+        CurriculumModuleSpec("interdependence_wisdom", "Interdependence & Wisdom (Emptiness)", "Insight into interdependence, emptiness, Nāgārjuna, and Āryadeva.", listOf(16, 17, 18, 19, 20, 21))
     )
 
-    val mainCurriculumLessonIds: List<Int> = modules.filter { !it.isLibraryCollection && it.key != "glossary" }.flatMap { it.lessonIds }
+    val mainCurriculumLessonIds: List<Int> = modules.filter { it.key != "glossary" }.flatMap { it.lessonIds }
     val lastMainCurriculumLessonId: Int? = mainCurriculumLessonIds.lastOrNull()
 
     fun orderedLessons(allLessons: List<Lesson>): List<Lesson> {

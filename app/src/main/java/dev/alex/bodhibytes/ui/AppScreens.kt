@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -57,13 +56,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -90,14 +86,12 @@ import dev.alex.bodhibytes.data.CurriculumModuleSpec
 import dev.alex.bodhibytes.data.CurriculumStructure
 import dev.alex.bodhibytes.data.Lesson
 import dev.alex.bodhibytes.data.LessonRepository
-import dev.alex.bodhibytes.data.Quiz
 import dev.alex.bodhibytes.data.parseContentBlocks
 
 data class LessonModule(val title: String, val lessons: List<Lesson>, val summary: String = "")
 
 sealed interface HomeItem {
     data class RegularModule(val module: LessonModule) : HomeItem
-    data class NestedModule(val module: LessonModule, val subModules: List<LessonModule>) : HomeItem
     data class StandaloneLesson(val lesson: Lesson, val isReady: Boolean = true) : HomeItem
 }
 
@@ -167,13 +161,12 @@ private fun ExpandableModuleCard(tag: String, title: String, summary: String, ex
 
 private fun LazyListScope.lessonRow(
     lesson: Lesson,
-    completedQuizLessonIds: Set<Int>,
     onLessonSelected: (Lesson) -> Unit,
     padStart: Int = 0
 ) {
     item(key = "row_${lesson.id}_$padStart") {
         Box(if (padStart > 0) Modifier.padding(start = padStart.dp) else Modifier) {
-            LessonCard(lesson, lesson.id in completedQuizLessonIds, showSummary = true, isExpandedLesson = padStart > 0) { onLessonSelected(lesson) }
+            LessonCard(lesson, showSummary = true, isExpandedLesson = padStart > 0) { onLessonSelected(lesson) }
         }
     }
 }
@@ -181,10 +174,10 @@ private fun LazyListScope.lessonRow(
 @Composable
 fun LessonListScreen(
     initialIndex: Int, initialOffset: Int, expandedKeys: Set<String>, searchQuery: String = "",
-    onSearchQueryChanged: (String) -> Unit = {}, completedQuizLessonIds: Set<Int> = emptySet(),
+    onSearchQueryChanged: (String) -> Unit = {},
     lastReadLesson: Lesson? = null, isDarkMode: Boolean = false, isLoadingCurriculum: Boolean = false,
-    allLessons: List<Lesson> = remember { LessonRepository.getCachedCurriculum() }, scrollToLibraryToken: Int = 0,
-    onScrollToLibraryHandled: () -> Unit = {}, onRetryCurriculum: () -> Unit = {},
+    allLessons: List<Lesson> = remember { LessonRepository.getCachedCurriculum() },
+    onRetryCurriculum: () -> Unit = {},
     onExpandedKeysChanged: (Set<String>) -> Unit, onScrollChanged: (Int, Int) -> Unit,
     onLessonSelected: (Lesson) -> Unit, onContinueReadingClick: (Lesson) -> Unit = {},
     onClearReadingProgress: () -> Unit = {}, onMenuClick: () -> Unit
@@ -204,31 +197,17 @@ fun LessonListScreen(
                     val loaded = byId[id]
                     HomeItem.StandaloneLesson(loaded ?: Lesson(id, spec.title, spec.summary, ""), loaded != null)
                 }
-                spec.isLibraryCollection -> HomeItem.NestedModule(specToLessonModule(spec, byId), spec.subModules.map { specToLessonModule(it, byId) })
                 else -> HomeItem.RegularModule(specToLessonModule(spec, byId))
             }
         }
     }
 
-    val libraryHomeIndex = homeItems.indexOfFirst { it is HomeItem.NestedModule && it.module.title == "Library" }
-    val libraryParentKey = if (libraryHomeIndex >= 0) "nested_$libraryHomeIndex" else null
     val listState = rememberLazyListState(initialIndex, initialOffset)
-    var isJumpingToLibrary by remember { mutableStateOf(false) }
 
     fun toggleKey(key: String) { onExpandedKeysChanged(if (key in expandedKeys) expandedKeys - key else expandedKeys + key) }
 
-    LaunchedEffect(scrollToLibraryToken, libraryParentKey) {
-        if (scrollToLibraryToken > 0) {
-            isJumpingToLibrary = true; onSearchQueryChanged("")
-            if (libraryParentKey != null) onExpandedKeysChanged(expandedKeys + libraryParentKey)
-            withFrameNanos { }
-            listState.scrollToItem((listState.layoutInfo.totalItemsCount - 1).coerceAtLeast(0), Int.MAX_VALUE)
-            onScrollChanged(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
-            isJumpingToLibrary = false; onScrollToLibraryHandled()
-        }
-    }
-    LaunchedEffect(listState, isJumpingToLibrary, trimmedQuery) {
-        if (!isJumpingToLibrary && trimmedQuery.isEmpty()) {
+    LaunchedEffect(listState, trimmedQuery) {
+        if (trimmedQuery.isEmpty()) {
             snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }.collect { (i, o) -> onScrollChanged(i, o) }
         }
     }
@@ -255,13 +234,13 @@ fun LessonListScreen(
                 if (filteredLessons.isEmpty()) {
                     item(key = "search_empty_state") {
                         SurfaceCard {
-                            Text("No lessons or texts matched \"$trimmedQuery\".", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(18.dp))
+                            Text("No lessons matched \"$trimmedQuery\".", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(18.dp))
                         }
                     }
                 } else {
                     filteredLessons.forEach { lesson ->
                         item(key = "search_lesson_${lesson.id}") {
-                            LessonCard(lesson, lesson.id in completedQuizLessonIds, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) }
+                            LessonCard(lesson, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) }
                         }
                     }
                 }
@@ -283,26 +262,7 @@ fun LessonListScreen(
                         is HomeItem.RegularModule -> {
                             val key = "regular_$index"; val expanded = key in expandedKeys
                             item(key = key) { ExpandableModuleCard("MODULE · ${item.module.lessons.size} LESSONS", item.module.title, buildModuleSummary(item.module.title, item.module.lessons, item.module.summary), expanded, { toggleKey(key) }) }
-                            if (expanded) item.module.lessons.forEach { lessonRow(it, completedQuizLessonIds, onLessonSelected, 12) }
-                        }
-                        is HomeItem.NestedModule -> {
-                            val parentKey = "nested_$index"; val parentExpanded = parentKey in expandedKeys
-                            val parentSummary = item.module.summary.ifBlank {
-                                if (item.subModules.isEmpty()) "No items in ${item.module.title} yet."
-                                else "${item.subModules.size} ${if (item.subModules.size == 1) "work" else "works"} in ${item.module.title}."
-                            }
-                            item(key = parentKey) { ExpandableModuleCard("COLLECTION", item.module.title, parentSummary, parentExpanded, { toggleKey(parentKey) }) }
-                            if (parentExpanded) {
-                                item.module.lessons.forEach { lessonRow(it, completedQuizLessonIds, onLessonSelected, 12) }
-                                item.subModules.forEachIndexed { subIndex, sub ->
-                                    val subKey = "nested_${index}_sub_$subIndex"; val subExpanded = subKey in expandedKeys
-                                    val sectionWord = if (sub.lessons.size == 1) "SECTION" else "SECTIONS"
-                                    item(key = subKey) {
-                                        ExpandableModuleCard("TEXT · ${sub.lessons.size} $sectionWord", sub.title, buildModuleSummary(sub.title, sub.lessons, sub.summary), subExpanded, { toggleKey(subKey) }, Modifier.padding(start = 12.dp))
-                                    }
-                                    if (subExpanded) sub.lessons.forEach { lessonRow(it, completedQuizLessonIds, onLessonSelected, 24) }
-                                }
-                            }
+                            if (expanded) item.module.lessons.forEach { lessonRow(it, onLessonSelected, 12) }
                         }
                         is HomeItem.StandaloneLesson -> {
                             val container = if (isDarkMode) Color(0xFF221F1A) else Color(0xFFF7F3EA)
@@ -332,10 +292,20 @@ fun LessonListScreen(
 
 @Composable
 fun LessonDetailScreen(
-    lesson: Lesson, isBookmarked: Boolean, initialScrollIndex: Int = 0, initialScrollOffset: Int = 0,
-    readingFontSize: ReadingFontSize = ReadingFontSize.DEFAULT, readingLineSpacing: ReadingLineSpacing = ReadingLineSpacing.COMFORTABLE,
-    keepScreenAwake: Boolean = true, onScrollChanged: (Int, Int) -> Unit = { _, _ -> },
-    onBookmarkClick: () -> Unit, onBackClick: () -> Unit, onQuizClick: () -> Unit
+    lesson: Lesson,
+    nextLesson: Lesson? = null,
+    isBookmarked: Boolean,
+    initialScrollIndex: Int = 0,
+    initialScrollOffset: Int = 0,
+    readingFontSize: ReadingFontSize = ReadingFontSize.DEFAULT,
+    readingLineSpacing: ReadingLineSpacing = ReadingLineSpacing.COMFORTABLE,
+    keepScreenAwake: Boolean = true,
+    onScrollChanged: (Int, Int) -> Unit = { _, _ -> },
+    onReachedBottom: () -> Unit = {},
+    onBookmarkClick: () -> Unit,
+    onBackClick: () -> Unit,
+    onContinueReadingClick: (Lesson) -> Unit = {},
+    onReturnToHomeClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
     DisposableEffect(keepScreenAwake) {
@@ -351,7 +321,20 @@ fun LessonDetailScreen(
     }
     val detailListState = rememberLazyListState(initialScrollIndex, initialScrollOffset)
     LaunchedEffect(detailListState, lesson.id) {
-        snapshotFlow { detailListState.firstVisibleItemIndex to detailListState.firstVisibleItemScrollOffset }.collect { (i, o) -> onScrollChanged(i, o) }
+        snapshotFlow {
+            val layoutInfo = detailListState.layoutInfo
+            val lastVisible = layoutInfo.visibleItemsInfo.lastOrNull()
+            val atBottom = layoutInfo.totalItemsCount > 0 &&
+                lastVisible != null &&
+                lastVisible.index >= layoutInfo.totalItemsCount - 1 &&
+                (lastVisible.offset + lastVisible.size) <= layoutInfo.viewportEndOffset + 8
+            Triple(detailListState.firstVisibleItemIndex, detailListState.firstVisibleItemScrollOffset, atBottom)
+        }.collect { (i, o, atBottom) ->
+            onScrollChanged(i, o)
+            if (atBottom) {
+                onReachedBottom()
+            }
+        }
     }
 
     Scaffold(
@@ -373,16 +356,6 @@ fun LessonDetailScreen(
         }
     ) { innerPadding ->
         LazyColumn(state = detailListState, modifier = Modifier.fillMaxSize().padding(innerPadding), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 18.dp), verticalArrangement = Arrangement.spacedBy(readingLineSpacing.paragraphSpacing)) {
-            if (lesson.summary.isNotBlank()) {
-                item(key = "lesson_overview_card") {
-                    SurfaceCard(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(0.45f), border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(0.25f))) {
-                        Column(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(6.dp)) {
-                            ScreenLabel("LESSON OVERVIEW")
-                            Text(lesson.summary.trim(), fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurface)
-                        }
-                    }
-                }
-            }
             items(contentBlocks.size) { index ->
                 when (val block = contentBlocks[index]) {
                     is ContentBlock.SectionHeading -> Column(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 2.dp), Arrangement.spacedBy(6.dp)) {
@@ -420,132 +393,64 @@ fun LessonDetailScreen(
                     is ContentBlock.BodyParagraph -> Text(block.text, fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.fillMaxWidth())
                 }
             }
-            if (lesson.quiz != null) {
-                item(key = "lesson_quiz_button") {
+            if (lesson.content.isNotBlank() || lesson.summary.isNotBlank()) {
+                item(key = "lesson_footer_navigation_button") {
                     Spacer(Modifier.height(8.dp))
-                    Button(onClick = onQuizClick, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().height(50.dp), colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)) {
-                        Text("Take Lesson Quiz", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun QuizScreen(
-    quiz: Quiz, lesson: Lesson, nextLesson: Lesson? = null, showGoToLibrary: Boolean = false,
-    readingFontSize: ReadingFontSize = ReadingFontSize.DEFAULT, readingLineSpacing: ReadingLineSpacing = ReadingLineSpacing.COMFORTABLE,
-    onQuizCompleted: (Int) -> Unit = {}, onBackClick: () -> Unit, onHomeClick: () -> Unit = {},
-    onNextLessonClick: (Lesson) -> Unit = {}, onGoToLibraryClick: () -> Unit = {}
-) {
-    var currentQuestionIndex by rememberSaveable(quiz.id) { mutableIntStateOf(0) }
-    var selectedOptionIndex by rememberSaveable(quiz.id) { mutableStateOf<Int?>(null) }
-    var score by rememberSaveable(quiz.id) { mutableIntStateOf(0) }
-    var isQuizFinished by rememberSaveable(quiz.id) { mutableStateOf(false) }
-
-    val totalQuestions = quiz.questions.size
-    val currentQuestion = quiz.questions.getOrNull(currentQuestionIndex)
-    val rawProgress = if (totalQuestions == 0 || isQuizFinished) 1f else (currentQuestionIndex + if (selectedOptionIndex != null) 1 else 0).toFloat() / totalQuestions
-    val animatedProgress by animateFloatAsState(rawProgress, label = "quiz_progress")
-
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            BodhiBytesTopBar(
-                title = { Text(quiz.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(onClick = onBackClick) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
-                progress = animatedProgress
-            )
-        }
-    ) { innerPadding ->
-        if (isQuizFinished || currentQuestion == null) {
-            Column(Modifier.fillMaxSize().padding(innerPadding).padding(20.dp), Arrangement.Center, Alignment.CenterHorizontally) {
-                SurfaceCard {
-                    Column(Modifier.fillMaxWidth().padding(22.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
-                        ScreenLabel("QUIZ COMPLETE")
-                        Text("You scored $score out of $totalQuestions", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                        Text("Lesson: ${lesson.title}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.height(6.dp))
-                        Button(onClick = { score = 0; currentQuestionIndex = 0; selectedOptionIndex = null; isQuizFinished = false }, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) { Text("Retake Quiz") }
-                        if (showGoToLibrary) {
-                            Button(onClick = onGoToLibraryClick, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) { Text("Go to Library", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        } else if (nextLesson != null) {
-                            Button(onClick = { onNextLessonClick(nextLesson) }, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) { Text("Next Lesson: ${nextLesson.title}", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        }
-                        OutlinedButton(onClick = onBackClick, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) { Text("Back to Lesson") }
-                        OutlinedButton(onClick = onHomeClick, shape = CircleShape, modifier = Modifier.fillMaxWidth().height(46.dp)) { Text("Return to Home") }
-                    }
-                }
-            }
-        } else {
-            val hasAnswered = selectedOptionIndex != null
-            val isCorrect = selectedOptionIndex == currentQuestion.correctOptionIndex
-            LazyColumn(Modifier.fillMaxSize().padding(innerPadding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                item {
-                    ScreenLabel("QUESTION ${currentQuestionIndex + 1} OF $totalQuestions")
-                    Spacer(Modifier.height(6.dp))
-                    Text(currentQuestion.text, style = MaterialTheme.typography.titleMedium.copy(fontSize = readingFontSize.titleFontSize, lineHeight = readingLineSpacing.lineHeight), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-                }
-                items(currentQuestion.options.size) { optionIndex ->
-                    val isSelected = selectedOptionIndex == optionIndex
-                    val isCorrectOption = optionIndex == currentQuestion.correctOptionIndex
-                    val container = when {
-                        !hasAnswered -> MaterialTheme.colorScheme.surface
-                        isCorrectOption -> MaterialTheme.colorScheme.primaryContainer
-                        isSelected -> MaterialTheme.colorScheme.errorContainer
-                        else -> MaterialTheme.colorScheme.surface
-                    }
-                    val fg = when {
-                        !hasAnswered -> MaterialTheme.colorScheme.onSurface
-                        isCorrectOption -> MaterialTheme.colorScheme.onPrimaryContainer
-                        isSelected -> MaterialTheme.colorScheme.onErrorContainer
-                        else -> MaterialTheme.colorScheme.onSurface
-                    }
-                    val border = when {
-                        !hasAnswered -> cardBorder()
-                        isCorrectOption -> BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
-                        isSelected -> BorderStroke(1.5.dp, MaterialTheme.colorScheme.error)
-                        else -> cardBorder()
-                    }
-                    val tag = when {
-                        !hasAnswered -> null
-                        isSelected && isCorrectOption -> "Your choice · Correct"
-                        isSelected -> "Your choice"
-                        isCorrectOption -> "Correct answer"
-                        else -> null
-                    }
-                    SurfaceCard(containerColor = container, border = border, onClick = if (!hasAnswered) ({ selectedOptionIndex = optionIndex; if (isCorrectOption) score += 1 }) else null) {
-                        Row(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                            Text(
-                                currentQuestion.options[optionIndex],
-                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight),
-                                fontWeight = if (isSelected || (hasAnswered && isCorrectOption)) FontWeight.SemiBold else FontWeight.Normal,
-                                color = fg, modifier = Modifier.weight(1f)
-                            )
-                            if (tag != null) {
-                                Text(tag, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = if (isCorrectOption) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+                    if (nextLesson != null) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            OutlinedButton(
+                                onClick = onReturnToHomeClick,
+                                shape = RoundedCornerShape(12.dp),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                                modifier = Modifier.weight(1f).height(44.dp)
+                            ) {
+                                Text(
+                                    "Return Home",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            Button(
+                                onClick = { onContinueReadingClick(nextLesson) },
+                                shape = RoundedCornerShape(12.dp),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                                modifier = Modifier.weight(1f).height(44.dp),
+                                colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)
+                            ) {
+                                Text(
+                                    "Continue Reading",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
-                    }
-                }
-                if (hasAnswered) {
-                    item {
-                        SurfaceCard(containerColor = MaterialTheme.colorScheme.surfaceVariant) {
-                            Column(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(6.dp)) {
-                                Text(if (isCorrect) "Correct" else "Not quite", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = if (isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
-                                Text(currentQuestion.explanation, style = MaterialTheme.typography.bodyMedium.copy(fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                        }
-                    }
-                    item {
+                    } else {
                         Button(
-                            onClick = {
-                                if (currentQuestionIndex + 1 < totalQuestions) { currentQuestionIndex += 1; selectedOptionIndex = null }
-                                else { onQuizCompleted(lesson.id); isQuizFinished = true }
-                            },
-                            shape = CircleShape, modifier = Modifier.fillMaxWidth().height(48.dp)
-                        ) { Text(if (currentQuestionIndex + 1 < totalQuestions) "Next Question" else "Finish Quiz", fontWeight = FontWeight.SemiBold) }
+                            onClick = onReturnToHomeClick,
+                            shape = RoundedCornerShape(12.dp),
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                            modifier = Modifier.fillMaxWidth().height(44.dp),
+                            colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)
+                        ) {
+                            Text(
+                                "Return to Home",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                 }
             }
@@ -567,7 +472,7 @@ private fun ExternalLinkIcon(modifier: Modifier = Modifier, tint: Color = LocalC
 
 @Composable
 fun BookmarksScreen(
-    bookmarkedIds: Set<Int>, completedQuizLessonIds: Set<Int> = emptySet(), allLessons: List<Lesson>,
+    bookmarkedIds: Set<Int>, allLessons: List<Lesson>,
     initialIndex: Int, initialOffset: Int, onScrollChanged: (Int, Int) -> Unit,
     onLessonSelected: (Lesson) -> Unit, onBackClick: () -> Unit
 ) {
@@ -583,7 +488,7 @@ fun BookmarksScreen(
         } else {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(innerPadding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 bookmarkedLessons.forEach { lesson ->
-                    item(key = lesson.id) { LessonCard(lesson, lesson.id in completedQuizLessonIds, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) } }
+                    item(key = lesson.id) { LessonCard(lesson, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) } }
                 }
             }
         }
@@ -639,7 +544,7 @@ fun SettingsScreen(
                             Column(Modifier.padding(14.dp), Arrangement.spacedBy(readingLineSpacing.paragraphSpacing)) {
                                 ScreenLabel("PREVIEW")
                                 Text("Mindfulness is the gentle awareness of the present moment, observed with clarity, patience, and compassion.", fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurface)
-                                Text("Adjusting text size and spacing helps keep longer contemplative texts comfortable to read.", fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("Adjusting text size and spacing helps keep longer contemplative readings comfortable to read.", fontSize = readingFontSize.bodyFontSize, lineHeight = readingLineSpacing.lineHeight, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -694,8 +599,8 @@ fun AboutScreen(onBackClick: () -> Unit) {
     fun openLink(url: String) { linkError = null; runCatching { uriHandler.openUri(url) }.onFailure { linkError = "Unable to open browser. Visit $url." } }
 
     val highlights = listOf(
-        "Structured Modules & Texts" to "Step-by-step lessons covering core concepts, ethical foundations, and curated contemplative readings.",
-        "Lesson Quizzes & Glossary" to "Check your understanding with short quizzes and look up key terms whenever you need a quick refresher.",
+        "Structured Modules" to "Step-by-step lessons covering core concepts, ethical foundations, and contemplative principles.",
+        "Glossary & Reflections" to "Look up key terms whenever you need a quick refresher and read at your own pace.",
         "Tailored Reading Experience" to "Save bookmarks and customize text size, line spacing, dark mode, and screen wake behavior."
     )
 
@@ -712,7 +617,7 @@ fun AboutScreen(onBackClick: () -> Unit) {
                             }
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                        Text("BodhiBytes offers clear, structured introductions to foundational Buddhist philosophy, ethics, mindfulness, and classical contemplative texts.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Text("BodhiBytes offers clear, structured introductions to foundational Buddhist philosophy, ethics, and mindfulness.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                         Text("Designed for quiet, distraction-free reading and reflection.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
