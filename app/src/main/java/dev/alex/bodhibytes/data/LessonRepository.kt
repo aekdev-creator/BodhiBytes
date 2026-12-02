@@ -81,26 +81,26 @@ object CurriculumStructure {
         CurriculumModuleSpec(
             "path",
             "The Path",
-            "The Middle Way, Eightfold Path, Four Noble Truths, five aggregates, three higher trainings, and five precepts.",
-            listOf(1, 2, 3, 4, 5)
+            "From the Buddha's first teachings at Sarnath to the Fire Sermon, the Eightfold Path, and the Five Precepts",
+            listOf(1, 2, 3, 4, 5, 6)
         ),
         CurriculumModuleSpec(
             "three_marks",
             "The Three Marks of Existence",
             "Impermanence, unsatisfactoriness, non-self, and contemplating mortality across conditioned experience.",
-            listOf(6, 7, 8, 9, 10)
+            listOf(7, 8, 9, 10, 11)
         ),
         CurriculumModuleSpec(
             "compassion_karma",
             "Compassion",
             "Karma, bodhicitta, the six perfections, and teachings from Tsongkhapa and Śāntideva.",
-            listOf(11, 12, 13, 14, 15)
+            listOf(12, 13, 14, 15, 16)
         ),
         CurriculumModuleSpec(
             "interdependence_wisdom",
             "Wisdom",
             "Interdependence, interbeing, dependent origination, emptiness, Nāgārjuna, and Āryadeva.",
-            listOf(16, 17, 18, 19, 20, 21, 22)
+            listOf(17, 18, 19, 20, 21, 22)
         )
     )
 

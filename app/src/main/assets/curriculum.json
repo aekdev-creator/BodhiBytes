@@ -1,282 +1,622 @@
 [
   {
     "id": 1,
-    "title": "The Middle Way, Four Noble Truths, and Turning the Wheel",
-    "summary": "Exploring the Middle Way, the eight factors, the Four Noble Truths and their three turns, awakening, the Dharma eye, and turning the Wheel of Dharma.",
+    "title": "The Buddha's First Lesson",
+    "summary": "The story of Siddhartha Gautama's first teaching at the Deer Park.",
     "content": "",
     "blocks": [
       {
+        "type": "heading",
+        "text": "Awakening and Hesitation"
+      },
+      {
         "type": "paragraph",
-        "text": "At the core of Dharma teachings is a pretty simple idea: the Middle Way."
+        "text": "Right after Siddhartha Gautama became the Buddha under the Bodhi tree, he actually hesitated to teach anyone. He figured his realization—that suffering comes from our own attachments and mental habits—was way too subtle and counterintuitive for people caught up in everyday life. Honestly, he thought nobody would listen, and it would just exhaust him to try."
+      },
+      {
+        "type": "paragraph",
+        "text": "Eventually, though, he decided there had to be some people out there with \"just a little dust in their eyes\" who were ready to hear it. So, he walked over a hundred miles to a quiet deer park in Sarnath, just outside Varanasi, to find the first people who came to mind: his five old meditation buddies."
       },
       {
         "type": "heading",
-        "text": "Two Extremes to Avoid"
+        "text": "An Awkward Reunion at Sarnath"
+      },
+      {
+        "type": "paragraph",
+        "text": "There was just one awkward problem: these five guys had ditched him a few weeks earlier. For six years, the six of them had been practicing extreme self-denial—starving themselves, sleeping on thorns, pushing their bodies to the absolute brink to find spiritual truth. When Siddhartha realized starving himself was just making him weak and delirious, he accepted a bowl of rice pudding from a local village girl. To his five friends, that was the ultimate sellout. They assumed he’d given up on enlightenment and gone back to a life of luxury."
+      },
+      {
+        "type": "paragraph",
+        "text": "When they saw him walking toward them in the deer park, they made a pact: \"Here comes Gautama, the guy who gave up and went soft. Let’s not stand up for him, let’s not welcome him, and let’s not take his bowl. We’ll just leave an empty mat out in case he wants to sit.\""
+      },
+      {
+        "type": "heading",
+        "text": "Winning Them Over"
+      },
+      {
+        "type": "paragraph",
+        "text": "As he got closer, though, something about his presence completely disarmed them. He wasn't arrogant or defensive—he just looked entirely at peace, grounded, and clear. Before they knew it, they broke their own pact. One stood up to take his robe and bowl, another set up a seat, and another brought water to wash his feet. Still, they called him by his old name and treated him like an equal peer who had lost his way."
+      },
+      {
+        "type": "paragraph",
+        "text": "Siddhartha gently stopped them. \"Don’t call me by my old name anymore,\" he told them. \"I’ve woken up. Listen to me, and I’ll share what I’ve found.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "They pushed back at first—\"If you couldn't find the truth by starving yourself, how could you possibly find it now that you're eating normal meals?\"—but he asked them point-blank: \"Have I ever spoken to you like this before?\" They admitted he hadn't, and finally, they sat down to listen."
+      },
+      {
+        "type": "heading",
+        "text": "The Middle Way and Four Noble Truths"
+      },
+      {
+        "type": "paragraph",
+        "text": "What he laid out for them became known as Setting the Wheel of Dharma in Motion, and it boiled down to a remarkably practical, no-nonsense diagnosis of the human condition:"
+      },
+      {
+        "type": "paragraph",
+        "text": "Skip the extremes (The Middle Way): He told them that chasing every sensual pleasure is shallow and leaves you empty, while torturing your body is painful, pointless, and clouds your mind. Awakening lives right down the middle—taking care of your basic needs without obsessing over them."
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Over-Indulgence",
-        "body": "Constantly chasing physical pleasures or thrills that feel cheap, messy, or empty—and don't actually move you forward."
+        "title": "The Four Noble Truths: 1. Life has friction (Dukkha)",
+        "body": "Even when things are good, change, aging, and dissatisfaction are baked into the human experience."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Self-Denial",
-        "body": "Punishing yourself or living an overly harsh, extreme lifestyle that hurts for no good reason and doesn't get you anywhere either."
-      },
-      {
-        "type": "heading",
-        "text": "The Middle Way and the Eightfold Path"
-      },
-      {
-        "type": "paragraph",
-        "text": "When you step out of both extremes and find a healthy balance in the middle, you open up space for calm, real clarity, awakening, and peace."
-      },
-      {
-        "type": "paragraph",
-        "text": "That balanced route is called the Noble Eightfold Path, which breaks down into eight practical areas:\n\n• Right View\n• Right Intention\n• Right Speech\n• Right Action\n• Right Livelihood\n• Right Effort\n• Right Mindfulness\n• Right Concentration"
-      },
-      {
-        "type": "heading",
-        "text": "The Four Noble Truths"
-      },
-      {
-        "type": "paragraph",
-        "text": "Think of the Four Noble Truths alongside the Middle Way like a doctor's visit: spotting what's going on, figuring out why it's happening, checking if it's fixable, and laying out a treatment plan."
-      },
-      {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "The Truth of Suffering",
-        "body": "Life comes with unavoidable rough patches—being born, aging, getting sick, dying, grieving, feeling stuck with things you don't like, and losing or missing out on things you want."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "The Origin of Suffering",
-        "body": "A lot of that pain comes from craving—wanting sensory pleasure, wanting things to keep going, or wanting things to end—mixed with clinging, pushing things away, and not seeing clearly."
+        "title": "The Four Noble Truths: 2. We cause the sharpest pain ourselves",
+        "body": "Our suffering isn't just from bad luck; it's from our constant craving—demanding that things stay the same, chasing things we don't have, and fighting reality when it doesn't go our way."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "The Cessation of Suffering",
-        "body": "Real peace happens when you stop gripping onto those cravings and let them lose their pull."
+        "title": "The Four Noble Truths: 3. There’s a way out",
+        "body": "If you let go of that compulsive clinging, the mental suffering stops."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "The Path to Cessation",
-        "body": "This is the hands-on part—actually practicing the Noble Eightfold Path day to day."
+        "title": "The Four Noble Truths: 4. The game plan (The Eightfold Path)",
+        "body": "You don't just wish your way out; you train yourself out through eight practical habits—how you see the world, your intentions, how you speak, how you act, how you make a living, where you put your effort, staying present (mindfulness), and steady focus."
       },
       {
         "type": "heading",
-        "text": "Three Turns of Insight"
+        "text": "The First Student Awakens"
       },
       {
         "type": "paragraph",
-        "text": "Each of the four truths works through three stages: first recognizing what it is, then figuring out what to do with it (understand it, let it go, experience it directly, or build it up), and then actually living it out."
+        "text": "As he finished explaining how this worked, something clicked for Kondanna, the oldest of the five friends. He realized on the spot that whatever arises is subject to change and passing away. The Buddha smiled and said, \"Kondanna gets it!\"—and just like that, the first student was onboard, and the teaching was officially underway."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "The narrative and dialogue details come directly from classical Pali Canon texts that record the Buddha's awakening and first teaching:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Complete Awakening and Unshakable Freedom",
-        "body": "Seeing all twelve pieces clearly (four truths × three turns) leads to full awakening and a freedom that doesn't get knocked around easily."
+        "title": "Dhammacakkappavattana Sutta (SN 56.11 — \"Setting the Wheel of Dhamma in Motion\")",
+        "body": "The primary discourse containing the core teachings delivered at the Deer Park in Sarnath—specifically the Middle Way, the Four Noble Truths, the Noble Eightfold Path, and Kondanna's realization (\"Kondanna gets it!\" / Aññāsi vata bho Koṇḍañño)."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "The Arising of the Dharma Eye",
-        "body": "A direct, unmistakable realization that whatever shows up will eventually pass away."
+        "title": "Ariyapariyesana Sutta (MN 26 — \"The Noble Search\")",
+        "body": "The account of the Buddha's initial hesitation to teach after his awakening, his reflection on beings with \"little dust in their eyes,\" his walk to Varanasi, and the five ascetics initially agreeing not to greet him before being disarmed by his presence."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Setting the Wheel in Motion",
-        "body": "Seeing that truth firsthand gets the Wheel of Dharma rolling toward real freedom."
+        "title": "Mahāvagga of the Vinaya Piṭaka (Mv 1.6)",
+        "body": "The monastic discipline text that weaves the background story of the five ascetics, the pact at Sarnath, and the full Dhammacakkappavattana Sutta together into a single continuous narrative."
       }
     ]
   },
   {
     "id": 2,
-    "title": "The Five Aggregates and Non-Self",
-    "summary": "Examining the five aspects of experience and showing why none of them is a permanent self.",
+    "title": "The Buddha's Second Lesson",
+    "summary": "How the Buddha unpacked non-self across the five parts of human experience at Sarnath and helped his five friends break free.",
     "content": "",
     "blocks": [
       {
-        "type": "paragraph",
-        "text": "Five aspects of human experience—the five aggregates—are examined to see why they are not-self."
+        "type": "heading",
+        "text": "Moving Beyond the First Lesson"
       },
       {
         "type": "paragraph",
-        "text": "Each aspect of experience is tested directly: if something were truly a permanent self, it would be under complete control and would not lead to distress or change. Because these aspects shift, are conditioned, and cannot be permanently controlled, clinging to them as \"me\" or \"mine\" leads to distress, while seeing them clearly as they are brings disenchantment and freedom."
+        "text": "After the first teaching at the Deer Park in Sarnath, Kondanna had already caught on, and the other four friends were starting to lean in—though they still had old mental habits to sort through. In his first talk, the Buddha had introduced the five parts of human experience (often called the five aggregates) in broad strokes; now he sat down with them to look closely at why none of those pieces is a permanent \"self.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Back then, most spiritual seekers assumed there had to be a fixed, unchanging core or soul inside you calling the shots. The Buddha took a very direct, practical look at what actually makes up a person from moment to moment."
+      },
+      {
+        "type": "heading",
+        "text": "The Test of Control"
+      },
+      {
+        "type": "paragraph",
+        "text": "His test was simple: if something were truly a permanent self or inner boss, you'd be able to command it to stay just the way you want and never let it cause you grief. You could say, \"Let my body stay young and strong,\" or \"Let my mood stay upbeat,\" and it would obey."
+      },
+      {
+        "type": "paragraph",
+        "text": "Instead, every part of our experience shifts, reacts to conditions, and slips out of our control. When we treat temporary mental and physical states as \"me\" or \"mine,\" we set ourselves up for stress and disappointment whenever they change."
+      },
+      {
+        "type": "heading",
+        "text": "Breaking Down the Five Aggregates"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Form",
-        "body": "Physical form—including the body and sensory matter—is changeable and subject to conditions rather than a permanent, standalone self."
+        "title": "Form (Body and physical matter)",
+        "body": "Your physical body and the material world you sense are constantly changing—growing, aging, getting tired, and reacting to conditions—rather than acting as a permanent, standalone self."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Feeling",
-        "body": "Pleasant, painful, and neutral sensations arise and pass in response to contact and conditions rather than remaining under permanent control."
+        "title": "Feeling (Pleasant, unpleasant, and neutral tones)",
+        "body": "Every experience carries a basic feel—nice, rough, or in-between—that pops up when contact happens and fades just as fast, outside your permanent command."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Perception",
-        "body": "Recognizing, labeling, and interpreting what we encounter is a shifting mental process rather than a fixed self."
+        "title": "Perception (Recognizing and labeling)",
+        "body": "Your mind's habit of spotting a sound, naming a face, or categorizing what's in front of you is a shifting mental process, not a fixed self."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Mental Formations",
-        "body": "Intentions, impulses, moods, and habitual reactions arise and fade depending on conditions rather than acting as an unchanging owner."
+        "title": "Mental Formations (Intentions, impulses, and habits)",
+        "body": "Drives, moods, intentions, and knee-jerk reactions arise and pass depending on conditions rather than serving as an unchangeable owner."
       },
       {
         "type": "numbered_card",
         "number": "5",
-        "title": "Consciousness",
-        "body": "Moment-to-moment awareness of sights, sounds, smells, tastes, touches, and mental objects arises through conditions and is not a static, independent self."
+        "title": "Consciousness (Moment-to-moment awareness)",
+        "body": "Basic awareness of sights, sounds, smells, tastes, touches, and thoughts sparks through changing conditions and isn't a static, independent self."
+      },
+      {
+        "type": "heading",
+        "text": "Why Letting Go Brings Freedom"
+      },
+      {
+        "type": "paragraph",
+        "text": "The Buddha walked his five friends through a straightforward chain of questions for each of those five pieces: Is it permanent or impermanent? Since it's impermanent and bound to shift, does clinging to it bring lasting ease or friction? And if something is shifting, fragile, and outside your control, does it make sense to call it \"mine,\" \"what I am,\" or \"my self\"?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Each time, the answer came back no. Seeing all five pieces—past, present, or future; close or far; coarse or subtle—for what they actually are takes the wind out of obsessive clinging. When the mind stops gripping what can't hold still, desire loosens and real freedom opens up. By the end of the talk, all five friends had let go of that grasping and reached full awakening."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "The teachings and structure of this second discourse come from early Buddhist texts recording what followed the first sermon at Sarnath:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Anattalakkhaṇa Sutta (SN 22.59 — \"The Characteristic of Not-Self\")",
+        "body": "The core discourse delivered to the group of five mendicants at the Deer Park in Sarnath, walking through the five aggregates, the lack of ultimate control, the three-step questioning on impermanence and not-self, and the resulting liberation of the five monks."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Mahāvagga of the Vinaya Piṭaka (Mv 1.6)",
+        "body": "The monastic text that places this teaching right after the first discourse at Isipatana (Sarnath) and recounts how the five companions moved from initial skepticism to full awakening."
       }
     ]
   },
   {
     "id": 3,
-    "title": "Sensory Experience, Disenchantment, and Release",
-    "summary": "Exploring how reactivity across the six sense bases creates distress, and how clear insight leads to disenchantment and release.",
+    "title": "The First Sangha and Early Teachings",
+    "summary": "How the early community of awakened followers took shape around Sarnath and Varanasi, and how the Buddha began sending teachers out with clear, practical guidance.",
     "content": "",
     "blocks": [
       {
+        "type": "heading",
+        "text": "From Five Friends to a Growing Community"
+      },
+      {
         "type": "paragraph",
-        "text": "Our senses take in the world through six internal channels—eye, ear, nose, tongue, body, and mind—paired with what we perceive (sights, sounds, smells, tastes, touches, and thoughts). When a sense meets an object, contact happens, awareness sparks, and a pleasant, unpleasant, or neutral feeling pops up."
+        "text": "Once the five companions at Sarnath reached full awakening, the Buddha's circle wasn't just a small reunion anymore—it was the beginning of a real community. Shortly afterward, a wealthy young man from nearby Varanasi named Yasa came to the Buddha troubled by restlessness and inner dissatisfaction, heard his teachings, and found clarity and peace."
+      },
+      {
+        "type": "paragraph",
+        "text": "Word spread quickly through Yasa's circle. His parents became some of the earliest lay supporters, and dozens of Yasa's close friends soon came to listen, practice, and join the monastic community. Within a short time, the group had grown from six people to sixty-one awakened teachers."
       },
       {
         "type": "heading",
-        "text": "How Distress Arises in Sensory Experience"
+        "text": "Sending Out the First Teachers"
+      },
+      {
+        "type": "paragraph",
+        "text": "Rather than keeping everyone gathered around him in one spot, the Buddha saw an opportunity to share what they had discovered more widely. He encouraged his sixty awakened disciples to travel in different directions, teaching with clarity, warmth, and patience—especially helping people who had \"just a little dust in their eyes\" and were ready to understand."
+      },
+      {
+        "type": "paragraph",
+        "text": "At the same time, the Buddha didn't hand over a rigid set of rules overnight. Early on, the community was held together by shared insight, mutual support, and practical habits—like simple living, respectful conduct, and mindful speech—that helped people practice together without unnecessary friction."
+      },
+      {
+        "type": "heading",
+        "text": "Core Early Teachings in Action"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Attachment, Aversion, and Delusion",
-        "body": "Clinging and knee-jerk reactions set in when we get attached to what feels good, push away what feels bad, or miss what's really going on as contact and feelings happen."
+        "title": "The Three Jewels (Taking Refuge)",
+        "body": "Practitioners began orienting their lives around three steady touchstones: the Buddha (the example of awakening), the Dharma (the teachings and path that free the mind), and the Sangha (the supportive community walking the path together)."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Everyday Forms of Distress",
-        "body": "That constant grasping and pushing back ties into the bigger realities of life—birth, aging, and death—along with everyday sorrow, complaining, physical pain, grief, and feeling hopeless."
+        "title": "Simple, Grounded Living",
+        "body": "Early followers lived lightly—relying on basic robes, alms food, and simple shelter—so daily survival didn't swallow up all their attention or pull them back into chasing status and comfort."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Kindness and Clear Speech",
+        "body": "Rather than arguing or trying to win debates, early teachers were encouraged to speak clearly, listen carefully, and help others see through habitual clinging without harshness."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Learning Through Shared Practice",
+        "body": "Living and practicing alongside others offered a mirror for old habits like impatience, pride, or defensiveness, making it easier to catch those patterns early and let them go."
       },
       {
         "type": "heading",
-        "text": "From Reactivity to Disenchantment and Release"
+        "text": "A Wider Circle Takes Shape"
       },
       {
         "type": "paragraph",
-        "text": "When you really see how this cycle plays out across your senses, feelings, and reactions, the spell starts to break. Seeing through the hype takes the edge off your cravings; as that pull fades, you let go—and that letting go brings real freedom from suffering."
+        "text": "As more people heard the teachings, the early movement naturally expanded beyond lone wanderers and spiritual seekers. Laypeople—men and women going about family life, work, and community roles—began supporting the Sangha and applying the Dharma in their own everyday lives."
+      },
+      {
+        "type": "paragraph",
+        "text": "That balance between dedicated teachers and everyday lay supporters gave the early teachings roots. Instead of staying locked in one quiet corner of Sarnath, the Dharma started becoming a living path that ordinary people could test, practice, and share."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "The events and early community details come from classical Pali Canon texts describing the formation of the first Sangha and the Buddha's earliest instructions to his disciples:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Mahāvagga of the Vinaya Piṭaka (Mv 1.7–1.11)",
+        "body": "The monastic narrative recounting the story of Yasa and his friends, the growth of the first sixty awakened disciples, and the Buddha's instruction to travel and teach the Dharma for the welfare and happiness of many."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Ariyapariyesana Sutta (MN 26 — \"The Noble Search\")",
+        "body": "Early textual context for the Buddha's initial teachings, his focus on guiding those receptive to the Dharma, and the early shape of his instruction after awakening."
       }
     ]
   },
   {
     "id": 4,
-    "title": "The Three Higher Trainings",
-    "summary": "Engaging in the practical triad of higher ethics, higher concentration, and higher wisdom.",
+    "title": "The Fire Sermon",
+    "summary": "How the Buddha met former fire-worshippers near Uruvela and Gayāsīsa and showed them a deeper kind of fire burning inside everyday experience.",
     "content": "",
     "blocks": [
       {
-        "type": "paragraph",
-        "text": "Building on our exploration of the Dharma—from the Middle Way and the Four Noble Truths to the five aggregates, non-self, and sensory disenchantment—we now turn to practical training."
+        "type": "heading",
+        "text": "A New Crowd at Gayāsīsa"
       },
       {
         "type": "paragraph",
-        "text": "That path is structured into the Three Higher Trainings, which contain the eight factors."
+        "text": "After sending his first sixty disciples out to share the Dharma, the Buddha made his way toward the region of Uruvela and Gayāsīsa. There, he crossed paths with a large group of spiritual seekers—including the three Kassapa brothers and hundreds of their followers—who were accustomed to tending sacred fires and performing traditional fire rituals."
+      },
+      {
+        "type": "paragraph",
+        "text": "Having watched the Buddha's calm clarity and insight firsthand, these former fire-worshippers were ready to listen. The Buddha didn't dismiss their familiar imagery of fire; instead, he used it to point to something immediate that every person carries around."
+      },
+      {
+        "type": "heading",
+        "text": "Everything Is Burning"
+      },
+      {
+        "type": "paragraph",
+        "text": "He told them that while an outer fire needs wood and fuel to keep going, there is an inner heat fueled by everyday reactions. Whenever we see, hear, smell, taste, touch, or think, contact sparks feelings—and if we react with craving, anger, or confusion, those fires flare up."
+      },
+      {
+        "type": "paragraph",
+        "text": "It isn't just dramatic moments that burn. Even quiet attachments, lingering resentments, or blind spots keep that inner heat simmering beneath the surface."
+      },
+      {
+        "type": "heading",
+        "text": "Key Points From the Fire Sermon"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Higher Ethics (Morality)",
-        "body": "Establishing a clean, harmless foundation of speech, action, and livelihood to create safety and mental calm. It encompasses Right Speech, Right Action, and Right Livelihood."
+        "title": "The Senses and Feelings Catch the Spark",
+        "body": "Sight, sound, smell, taste, touch, and mind—along with the sensations and awareness that arise through them—are the very arenas where inner heat gets stirred up."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Higher Concentration (Meditation)",
-        "body": "Developing deep mental stability, focus, and clarity through sustained mindfulness. It encompasses Right Effort, Right Mindfulness, and Right Concentration."
+        "title": "Three Fires Fuel the Burn",
+        "body": "Craving (greedily pulling toward what we want), anger or ill will (pushing against what we dislike), and delusion (missing how things actually work) act like fuel on the flame."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Higher Wisdom (Emptiness)",
-        "body": "Applying a sharp, investigative understanding to see through illusions and perceive reality as it is. It encompasses Right Understanding and Right Thought."
+        "title": "Seeing Clearly Cools the Heat",
+        "body": "When you look closely at how those reactions feed the fire, the compulsive pull begins to lose its grip rather than getting fed more fuel."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Letting Go Brings Real Coolness",
+        "body": "As attachment, anger, and delusion fade, the mind steps back from grasping and settles into genuine calm and freedom."
+      },
+      {
+        "type": "heading",
+        "text": "Cooling Down in Everyday Life"
       },
       {
         "type": "paragraph",
-        "text": "These three trainings reinforce one another: Ethics supports calm concentration, and calm concentration empowers clear, liberating wisdom."
+        "text": "By the end of the talk, the listeners weren't looking for a bigger external blaze to tend—they were seeing how to stop feeding the inner fires that kept them restless. For them, and for anyone hearing the teaching today, cooling down starts with noticing what stirs reactivity in the moment and refusing to fan it further."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "The narrative and imagery of this teaching come from early Buddhist texts recording the Buddha's travels after establishing the first Sangha:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Ādittapariyāya Sutta (SN 35.28 — \"The Fire Sermon\")",
+        "body": "The classic discourse explaining how the senses, objects, consciousness, contact, and feelings can burn with the fires of passion (rāga), aversion (dosa), and delusion (moha), and how disenchantment leads to release."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Mahāvagga of the Vinaya Piṭaka (Mv 1.15–1.21)",
+        "body": "The monastic narrative recounting the Buddha's journey to Uruvela, his encounters with the Kassapa brothers and their followers, and the delivery of the Fire Sermon at Gayāsīsa hill."
       }
     ]
   },
   {
     "id": 5,
-    "title": "The Five Moral Precepts",
-    "summary": "Explore the foundational ethical training of the Five Precepts and how mindful restraint cultivates inner peace, trust, and clarity.",
+    "title": "The Noble Eightfold Path as a Daily Compass",
+    "summary": "How the eight habits of the Noble Eightfold Path work together in everyday life—helping you see clearly, speak and act with care, steady your attention, and cool the fires of reactivity.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "What Are the Five Moral Precepts"
+        "text": "From Early Insights to a Daily Compass"
       },
       {
         "type": "paragraph",
-        "text": "In Buddhism, the Five Moral Precepts form the foundational ethical framework for lay practitioners and beginners on the path. Rather than acting as rigid commandments imposed from outside, the precepts are voluntary training rules undertaken to free the mind from harm, guilt, and agitation."
+        "text": "In the earlier lessons, the Buddha pointed to what keeps us tangled up—clinging, shifting moods and physical states across the five aggregates, and inner fires of craving, anger, and confusion that flare up through our senses. Hearing those ideas is a powerful start, but real change happens in how you navigate ordinary days—at work, at home, in conversations, and when plans fall apart."
       },
       {
         "type": "paragraph",
-        "text": "Ethical conduct stabilizes attention and supports meditative clarity and insight. When our actions do not create fear or regret, the mind naturally settles more easily."
+        "text": "That is where the Noble Eightfold Path comes in. First introduced in the Deer Park at Sarnath, it isn't a rigid checklist or a test of perfection; it is a practical compass made up of eight interconnected habits that help you steer steadily through real life."
+      },
+      {
+        "type": "heading",
+        "text": "How the Eight Factors Work Together"
+      },
+      {
+        "type": "paragraph",
+        "text": "You don't practice the eight factors one by one in isolation until you finish the first and move on to the next. Instead, they support one another at the same time—like a compass that helps you orient your perspective, your conduct, and your attention in whatever situation you're in."
+      },
+      {
+        "type": "paragraph",
+        "text": "When your view is grounded and your conduct is steady, it is easier to keep your mind calm and attentive; when your attention is steadier, you can spot old reactions early and see situations more clearly."
+      },
+      {
+        "type": "heading",
+        "text": "The Eight Habits of the Compass"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Abstaining from Taking Life",
-        "body": "Practicing non-harm and reverence for all living beings. This training cultivates kindness, patience, and compassion, moving away from cruelty, anger, and violence toward both people and other creatures."
+        "title": "Right View (Seeing Clearly)",
+        "body": "Looking honestly at how things actually work—how clinging creates friction, how experiences shift and pass, and how our choices have consequences—rather than running on assumptions or wishful thinking."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Abstaining from Taking What Is Not Given",
-        "body": "Practicing generosity, honesty, and respect for others' property and well-being. It means refraining from theft, fraud, manipulation, or taking advantage of others' vulnerabilities."
+        "title": "Right Intention (Shaping Your Direction)",
+        "body": "Guiding your inner stance toward kindness, goodwill, and letting go rather than greed, hostility, or cruelty—especially when something triggers you."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Abstaining from Sexual Misconduct",
-        "body": "Practicing care, integrity, and respect in relationships and intimacy. It means avoiding harm, exploitation, deception, or breaking trust in ways that cause emotional or relational suffering."
+        "title": "Right Speech (Speaking With Care and Truth)",
+        "body": "Choosing words that are honest, constructive, and timely—stepping back from lies, harshness, gossip, or talk that stirs up needless conflict."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Abstaining from False Speech",
-        "body": "Practicing truthfulness, reliability, and wholesome communication. Beyond avoiding outright lies, this training encourages speech that is honest, helpful, timely, and free from harshness, gossip, or division."
+        "title": "Right Action (Acting Without Harm)",
+        "body": "Making everyday choices around body, relationships, and belongings that respect others and leave your own mind clear rather than weighed down by regret."
       },
       {
         "type": "numbered_card",
         "number": "5",
-        "title": "Abstaining from Intoxicants That Cloud the Mind",
-        "body": "Practicing mindfulness and clear awareness by avoiding alcohol and intoxicants that dull perception or weaken self-restraint. Because heedlessness makes it much easier to break the other four precepts, this fifth precept serves as a safeguard for overall mindfulness."
+        "title": "Right Livelihood (Earning a Living Skillfully)",
+        "body": "Supporting yourself in ways that don't harm others or compromise your integrity—keeping your daily work aligned with a calm, honest life."
+      },
+      {
+        "type": "numbered_card",
+        "number": "6",
+        "title": "Right Effort (Steady, Balanced Energy)",
+        "body": "Putting energy into letting go of unwholesome habits and cultivating helpful ones without burning yourself out or swinging between apathy and force."
+      },
+      {
+        "type": "numbered_card",
+        "number": "7",
+        "title": "Right Mindfulness (Staying Present in the Moment)",
+        "body": "Noticing what is happening in your body, feelings, mind, and surroundings right now so you don't react automatically on autopilot."
+      },
+      {
+        "type": "numbered_card",
+        "number": "8",
+        "title": "Right Concentration (Settling the Mind)",
+        "body": "Gathering scattered attention into a calmer, steadier focus so you can see clearly without getting pulled around by every distraction or spark of emotion."
       },
       {
         "type": "heading",
-        "text": "Living the Precepts Skillfully"
+        "text": "Steering Through Everyday Sparks"
       },
       {
         "type": "paragraph",
-        "text": "The precepts are meant to be practiced with wisdom and self-compassion rather than perfectionism or judgment. If a precept is slipped on, reflecting honestly on what happened, learning from it, and renewing one's intention keeps the ethical path alive and constructive."
+        "text": "Think back to the inner heat described in the Fire Sermon: a sharp comment, a sudden delay, or a tempting distraction can light a spark in seconds. The Eightfold Path gives you practical ways to respond before that spark turns into a blaze—pausing to notice what's happening (mindfulness), choosing calm and honest words (speech and action), keeping your motivation clean (intention), and seeing the bigger picture (view)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Even small adjustments in how you show up day to day change the climate around you. You don't have to master all eight all at once to begin—starting with whichever habit feels most relevant right now helps turn insight into a living practice."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "The framework of the Noble Eightfold Path and how its eight factors operate together come from early Buddhist discourses:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Dhammacakkappavattana Sutta (SN 56.11 — \"Setting the Wheel of Dhamma in Motion\")",
+        "body": "Introduces the Noble Eightfold Path as the fourth noble truth—the practical way leading to the end of suffering."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Magga-vibhaṅga Sutta (SN 45.8 — \"Analysis of the Path\")",
+        "body": "Breaks down each of the eight factors of the Noble Eightfold Path in clear, direct terms."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Cūḷavedalla Sutta (MN 44 — \"The Shorter Set of Discourses\")",
+        "body": "Explains how the eight factors of the path group into virtue, concentration, and wisdom and support one another in practice."
       }
     ]
   },
   {
     "id": 6,
+    "title": "The Five Moral Precepts",
+    "summary": "How the Five Moral Precepts turn the ethical habits of the Eightfold Path compass into everyday guardrails—helping calm inner friction, build trust, and steady the mind.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Turning the Compass Into Everyday Guardrails"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we looked at the Noble Eightfold Path as a daily compass—especially how habits like Right Speech, Right Action, and Right Livelihood help you steer through real moments without getting pulled off course. Knowing what healthy direction looks like is one thing; keeping your footing when you're tired, stressed, or tempted is another."
+      },
+      {
+        "type": "paragraph",
+        "text": "The Five Moral Precepts give you clear, down-to-earth guardrails for that everyday terrain. Rather than acting like strict commandments handed down from above or a scorecard for perfection, they are practical commitments you take on to protect yourself and others from unnecessary harm and inner turbulence."
+      },
+      {
+        "type": "heading",
+        "text": "Why Ethical Restraint Calms the Mind"
+      },
+      {
+        "type": "paragraph",
+        "text": "Think back to what we saw in the Fire Sermon and the Eightfold Path: when we act out of harshness, dishonesty, or impulse, it stirs up friction—both around us and inside our own head. Carrying regret, defensiveness, or secrecy takes a quiet toll and makes it harder for attention to settle."
+      },
+      {
+        "type": "paragraph",
+        "text": "When your everyday choices leave less fallout to clean up, your mind has more breathing room. Steady conduct creates trust with other people and gives you a cleaner baseline for mindfulness and clear insight."
+      },
+      {
+        "type": "heading",
+        "text": "The Five Moral Precepts in Daily Life"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Stepping Back From Harming Life",
+        "body": "Choosing non-harm and care toward living beings—moving away from cruelty, anger, or casual violence toward people and animals alike, and cultivating patience and empathy instead."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Respecting What Isn't Yours",
+        "body": "Practicing generosity, fairness, and honesty with property, work, and trust—avoiding theft, deceit, manipulation, or taking advantage when someone is vulnerable."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Caring and Integrity in Relationships",
+        "body": "Treating intimacy and close relationships with respect, honesty, and care—avoiding exploitation, betrayal, or emotional harm that breaks trust."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Speaking Truthfully and Constructively",
+        "body": "Choosing honest, reliable words while steering clear of outright lies, harshness, gossip, or speech meant to stir up drama and division."
+      },
+      {
+        "type": "numbered_card",
+        "number": "5",
+        "title": "Keeping a Clear Head",
+        "body": "Avoiding intoxicants that dull awareness or weaken self-restraint—not as a moral lecture, but as a practical safeguard so you don't lose your footing on the other four commitments."
+      },
+      {
+        "type": "heading",
+        "text": "Practicing Without Perfectionism"
+      },
+      {
+        "type": "paragraph",
+        "text": "Nobody walks a straight line every single day, and the precepts aren't meant to turn into a source of shame whenever you fall short. If you snap at someone, exaggerate a story, or lose your balance, the point isn't to beat yourself up—it's to notice what tripped you up, repair what needs repairing, and reset your intention."
+      },
+      {
+        "type": "paragraph",
+        "text": "Over time, small, consistent choices reshape your habits from the inside out. Used as a steady compass alongside the rest of the path, the Five Precepts help keep everyday life grounded, humane, and clear."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "The framing of the Five Moral Precepts as voluntary ethical training that supports calm and clarity comes from early Buddhist teachings:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Sāmaññaphala Sutta (DN 2 — \"The Fruits of the Contemplative Life\")",
+        "body": "Presents foundational moral conduct—including abstaining from taking life, taking what is not given, sexual misconduct, false speech, and intoxicants—as the starting ground that leads to mental composure."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Sigālovāda Sutta (DN 31 — \"The Discourse to Sigāla\")",
+        "body": "Shows how ethical commitments like avoiding harm, theft, falsehood, and heedlessness shape healthy relationships and everyday life."
+      }
+    ]
+  },
+  {
+    "id": 7,
     "title": "The Three Marks of Existence",
     "summary": "Exploring the three fundamental characteristics shared by all things: impermanence, unsatisfactoriness, and non-self.",
     "content": "",
@@ -310,7 +650,7 @@
     ]
   },
   {
-    "id": 7,
+    "id": 8,
     "title": "Impermanence",
     "summary": "Understanding that all conditioned phenomena are transient, shifting, and in constant flux.",
     "content": "",
@@ -368,7 +708,7 @@
     ]
   },
   {
-    "id": 8,
+    "id": 9,
     "title": "Unsatisfactoriness",
     "summary": "Examining how grasping onto impermanence and trying to control changing conditions leads to friction and distress.",
     "content": "",
@@ -426,7 +766,7 @@
     ]
   },
   {
-    "id": 9,
+    "id": 10,
     "title": "Non-Self",
     "summary": "Discovering that at the core of human experience there is no static, permanent, or isolated ego.",
     "content": "",
@@ -484,7 +824,7 @@
     ]
   },
   {
-    "id": 10,
+    "id": 11,
     "title": "Impermanence and Death",
     "summary": "Contemplating the transience of life and physical existence to overcome worldly attachment and prioritize meaningful practice.",
     "content": "",
@@ -542,7 +882,7 @@
     ]
   },
   {
-    "id": 11,
+    "id": 12,
     "title": "Karma (Cause and Effect)",
     "summary": "Understanding how intentional actions yield corresponding ethical and psychological results in human experience.",
     "content": "",
@@ -600,7 +940,7 @@
     ]
   },
   {
-    "id": 12,
+    "id": 13,
     "title": "Developing Bodhicitta",
     "summary": "Cultivating universal love, compassion, and the altruistic aspiration to attain full awakening for the benefit of all.",
     "content": "",
@@ -658,7 +998,7 @@
     ]
   },
   {
-    "id": 13,
+    "id": 14,
     "title": "Engaging in the Bodhisattva Practices",
     "summary": "Practicing the six perfections of generosity, ethics, patience, joyous effort, concentration, and wisdom.",
     "content": "",
@@ -710,7 +1050,7 @@
     ]
   },
   {
-    "id": 14,
+    "id": 15,
     "title": "Tsongkhapa and The Six Perfections",
     "summary": "Explore the life and teachings of Je Tsongkhapa, founder of the Gelug school, and how he synthesized rigorous study with the practice of the six perfections.",
     "content": "",
@@ -788,7 +1128,7 @@
     ]
   },
   {
-    "id": 15,
+    "id": 16,
     "title": "Śāntideva and The Way of the Bodhisattva",
     "summary": "Explore the teachings of Śāntideva on cultivating compassion, patience, mindfulness, and wisdom in everyday life.",
     "content": "",
@@ -878,7 +1218,7 @@
     ]
   },
   {
-    "id": 16,
+    "id": 17,
     "title": "Interdependence",
     "summary": "Exploring how all things are profoundly connected and arise in relation to one another.",
     "content": "",
@@ -936,7 +1276,7 @@
     ]
   },
   {
-    "id": 17,
+    "id": 18,
     "title": "Thich Nhat Hanh and Interbeing",
     "summary": "Exploring the teachings of Zen master Thich Nhat Hanh on 'Interbeing,' discovering how every element of the universe is profoundly interconnected.",
     "content": "",
@@ -990,7 +1330,7 @@
     ]
   },
   {
-    "id": 18,
+    "id": 19,
     "title": "Dependent Origination",
     "summary": "Understanding how events and experiences arise conditioned by preceding causes.",
     "content": "",
@@ -1048,7 +1388,7 @@
     ]
   },
   {
-    "id": 19,
+    "id": 20,
     "title": "Emptiness",
     "summary": "Realizing that all phenomena are empty of a separate, permanent, or independent self-nature.",
     "content": "",
@@ -1106,7 +1446,7 @@
     ]
   },
   {
-    "id": 20,
+    "id": 21,
     "title": "Nāgārjuna and The Fundamental Wisdom of the Middle Way",
     "summary": "Exploring the foundational text of Madhyamaka philosophy by Nāgārjuna, which demonstrates the emptiness of all phenomena through logical analysis.",
     "content": "",
@@ -1180,7 +1520,7 @@
     ]
   },
   {
-    "id": 21,
+    "id": 22,
     "title": "Āryadeva and The Four Hundred",
     "summary": "Exploring the 3rd-century Madhyamaka treatise Catuḥśataka by Āryadeva, bridging everyday ethical contemplation with the realization of emptiness.",
     "content": "",
