@@ -178,6 +178,11 @@ fun LessonListScreen(
                 }
             } else {
                 item(key = "welcome_lesson_card") { WelcomeCard(welcomeLesson, isDarkMode) }
+                if (lastReadLesson != null) {
+                    item(key = "continue_reading_card") {
+                        ContinueReadingCard(lastReadLesson, { onContinueReadingClick(lastReadLesson) }, onClearReadingProgress, isDarkMode)
+                    }
+                }
                 if (allLessons.isEmpty() && !isLoadingCurriculum) {
                     item(key = "curriculum_empty_retry_card") {
                         SurfaceCard {
@@ -192,11 +197,6 @@ fun LessonListScreen(
                 homeLessons.forEach { lesson ->
                     item(key = "home_lesson_${lesson.id}") {
                         LessonCard(lesson, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) }
-                    }
-                }
-                if (lastReadLesson != null) {
-                    item(key = "continue_reading_card") {
-                        ContinueReadingCard(lastReadLesson, { onContinueReadingClick(lastReadLesson) }, onClearReadingProgress)
                     }
                 }
             }
