@@ -77,7 +77,7 @@ data class CurriculumModuleSpec(
 )
 
 object CurriculumStructure {
-    private val configuredLessonIds: List<Int> = listOf(1, 2, 3, 4, 5, 6, 7)
+    private val configuredLessonIds: List<Int> = listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
 
     val modules: List<CurriculumModuleSpec> = emptyList()
 

@@ -60,7 +60,7 @@
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "The Four Noble Truths: 1. Life has friction (Dukkha)",
+        "title": "The Four Noble Truths: 1. Life has tension (Dukkha)",
         "body": "Even when things are good, change, aging, and dissatisfaction are baked into the human experience."
       },
       {
@@ -187,7 +187,7 @@
       },
       {
         "type": "paragraph",
-        "text": "The Buddha walked his five friends through a straightforward chain of questions for each of those five pieces: Is it permanent or impermanent? Since it's impermanent and bound to shift, does clinging to it bring lasting ease or friction? And if something is shifting, fragile, and outside your control, does it make sense to call it \"mine,\" \"what I am,\" or \"my self\"?"
+        "text": "The Buddha walked his five friends through a straightforward chain of questions for each of those five pieces: Is it permanent or impermanent? Since it's impermanent and bound to shift, does clinging to it bring lasting ease or tension? And if something is shifting, fragile, and outside your control, does it make sense to call it \"mine,\" \"what I am,\" or \"my self\"?"
       },
       {
         "type": "paragraph",
@@ -243,7 +243,7 @@
       },
       {
         "type": "paragraph",
-        "text": "At the same time, the Buddha didn't hand over a rigid set of rules overnight. Early on, the community was held together by shared insight, mutual support, and practical habits—like simple living, respectful conduct, and mindful speech—that helped people practice together without unnecessary friction."
+        "text": "At the same time, the Buddha didn't hand over a rigid set of rules overnight. Early on, the community was held together by shared insight, mutual support, and practical habits—like simple living, respectful conduct, and mindful speech—that helped people practice together without unnecessary tension."
       },
       {
         "type": "heading",
@@ -309,105 +309,17 @@
   },
   {
     "id": 4,
-    "title": "The Fire Sermon",
-    "summary": "How the Buddha met former fire-worshippers near Uruvela and Gayāsīsa and showed them a deeper kind of fire burning inside everyday experience.",
-    "content": "",
-    "blocks": [
-      {
-        "type": "heading",
-        "text": "A New Crowd at Gayāsīsa"
-      },
-      {
-        "type": "paragraph",
-        "text": "After sending his first sixty disciples out to share the Dharma, the Buddha made his way toward the region of Uruvela and Gayāsīsa. There, he crossed paths with a large group of spiritual seekers—including the three Kassapa brothers and hundreds of their followers—who were accustomed to tending sacred fires and performing traditional fire rituals."
-      },
-      {
-        "type": "paragraph",
-        "text": "Having watched the Buddha's calm clarity and insight firsthand, these former fire-worshippers were ready to listen. The Buddha didn't dismiss their familiar imagery of fire; instead, he used it to point to something immediate that every person carries around."
-      },
-      {
-        "type": "heading",
-        "text": "Everything Is Burning"
-      },
-      {
-        "type": "paragraph",
-        "text": "He told them that while an outer fire needs wood and fuel to keep going, there is an inner heat fueled by everyday reactions. Whenever we see, hear, smell, taste, touch, or think, contact sparks feelings—and if we react with craving, anger, or confusion, those fires flare up."
-      },
-      {
-        "type": "paragraph",
-        "text": "It isn't just dramatic moments that burn. Even quiet attachments, lingering resentments, or blind spots keep that inner heat simmering beneath the surface."
-      },
-      {
-        "type": "heading",
-        "text": "Key Points From the Fire Sermon"
-      },
-      {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "The Senses and Feelings Catch the Spark",
-        "body": "Sight, sound, smell, taste, touch, and mind—along with the sensations and awareness that arise through them—are the very arenas where inner heat gets stirred up."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "Three Fires Fuel the Burn",
-        "body": "Craving (greedily pulling toward what we want), anger or ill will (pushing against what we dislike), and delusion (missing how things actually work) act like fuel on the flame."
-      },
-      {
-        "type": "numbered_card",
-        "number": "3",
-        "title": "Seeing Clearly Cools the Heat",
-        "body": "When you look closely at how those reactions feed the fire, the compulsive pull begins to lose its grip rather than getting fed more fuel."
-      },
-      {
-        "type": "numbered_card",
-        "number": "4",
-        "title": "Letting Go Brings Real Coolness",
-        "body": "As attachment, anger, and delusion fade, the mind steps back from grasping and settles into genuine calm and freedom."
-      },
-      {
-        "type": "heading",
-        "text": "Cooling Down in Everyday Life"
-      },
-      {
-        "type": "paragraph",
-        "text": "By the end of the talk, the listeners weren't looking for a bigger external blaze to tend—they were seeing how to stop feeding the inner fires that kept them restless. For them, and for anyone hearing the teaching today, cooling down starts with noticing what stirs reactivity in the moment and refusing to fan it further."
-      },
-      {
-        "type": "heading",
-        "text": "Sources Behind the Story"
-      },
-      {
-        "type": "paragraph",
-        "text": "The narrative and imagery of this teaching come from early Buddhist texts recording the Buddha's travels after establishing the first Sangha:"
-      },
-      {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "Ādittapariyāya Sutta (SN 35.28 — \"The Fire Sermon\")",
-        "body": "The classic discourse explaining how the senses, objects, consciousness, contact, and feelings can burn with the fires of passion (rāga), aversion (dosa), and delusion (moha), and how disenchantment leads to release."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "Mahāvagga of the Vinaya Piṭaka (Mv 1.15–1.21)",
-        "body": "The monastic narrative recounting the Buddha's journey to Uruvela, his encounters with the Kassapa brothers and their followers, and the delivery of the Fire Sermon at Gayāsīsa hill."
-      }
-    ]
-  },
-  {
-    "id": 5,
     "title": "The Noble Eightfold Path as a Daily Compass",
-    "summary": "How the eight habits of the Noble Eightfold Path work together in everyday life—helping you see clearly, speak and act with care, steady your attention, and cool the fires of reactivity.",
+    "summary": "How the eight habits of the Noble Eightfold Path work together in everyday life—helping you see clearly, speak and act with care, steady your attention, and reduce reactivity.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "From Early Insights to a Daily Compass"
+        "text": "From Early Teachings to a Daily Compass"
       },
       {
         "type": "paragraph",
-        "text": "In the earlier lessons, the Buddha pointed to what keeps us tangled up—clinging, shifting moods and physical states across the five aggregates, and inner fires of craving, anger, and confusion that flare up through our senses. Hearing those ideas is a powerful start, but real change happens in how you navigate ordinary days—at work, at home, in conversations, and when plans fall apart."
+        "text": "In the last lesson, we saw how the early community took shape around shared insight, clear speech, and grounded living. Hearing those early ideas is a strong start, but real change happens in how you navigate ordinary days—at work, at home, in conversations, and when plans fall apart."
       },
       {
         "type": "paragraph",
@@ -433,7 +345,7 @@
         "type": "numbered_card",
         "number": "1",
         "title": "Right View (Seeing Clearly)",
-        "body": "Looking honestly at how things actually work—how clinging creates friction, how experiences shift and pass, and how our choices have consequences—rather than running on assumptions or wishful thinking."
+        "body": "Looking honestly at how things actually work—how clinging creates tension, how experiences shift and pass, and how our choices have consequences—rather than running on assumptions or wishful thinking."
       },
       {
         "type": "numbered_card",
@@ -479,11 +391,11 @@
       },
       {
         "type": "heading",
-        "text": "Steering Through Everyday Sparks"
+        "text": "Steering Through Everyday Triggers"
       },
       {
         "type": "paragraph",
-        "text": "Think back to the inner heat described in the Fire Sermon: a sharp comment, a sudden delay, or a tempting distraction can light a spark in seconds. The Eightfold Path gives you practical ways to respond before that spark turns into a blaze—pausing to notice what's happening (mindfulness), choosing calm and honest words (speech and action), keeping your motivation clean (intention), and seeing the bigger picture (view)."
+        "text": "A sharp comment, a sudden delay, or a tempting distraction can stir up reactivity in seconds. The Eightfold Path gives you practical ways to respond before a spark turns into a larger conflict—pausing to notice what's happening (mindfulness), choosing calm and honest words (speech and action), keeping your motivation clean (intention), and seeing the bigger picture (view)."
       },
       {
         "type": "paragraph",
@@ -518,9 +430,9 @@
     ]
   },
   {
-    "id": 6,
+    "id": 5,
     "title": "The Five Moral Precepts",
-    "summary": "How the Five Moral Precepts turn the ethical habits of the Eightfold Path compass into everyday guardrails—helping calm inner friction, build trust, and steady the mind.",
+    "summary": "How the Five Moral Precepts turn the ethical habits of the Eightfold Path compass into everyday guardrails—helping calm inner tension, build trust, and steady the mind.",
     "content": "",
     "blocks": [
       {
@@ -541,7 +453,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Think back to what we saw in the Fire Sermon and the Eightfold Path: when we act out of harshness, dishonesty, or impulse, it stirs up friction—both around us and inside our own head. Carrying regret, defensiveness, or secrecy takes a quiet toll and makes it harder for attention to settle."
+        "text": "When we act out of harshness, dishonesty, or impulse, it stirs up tension—both around us and inside our own head. Carrying regret, defensiveness, or secrecy takes a quiet toll and makes it harder for attention to settle."
       },
       {
         "type": "paragraph",
@@ -616,7 +528,7 @@
     ]
   },
   {
-    "id": 7,
+    "id": 6,
     "title": "From Ethics to a Settled Mind",
     "summary": "How everyday ethical guardrails clear the ground for mental training—progressing through Right Effort, Right Mindfulness, and Right Concentration to steady a restless mind.",
     "content": "",
@@ -738,6 +650,842 @@
         "number": "3",
         "title": "Sāmaññaphala Sutta (DN 2 — \"The Fruits of the Contemplative Life\")",
         "body": "Shows how grounded moral conduct leads step-by-step to guarding the senses, mindfulness, and mental composure."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Cultivating Loving-Kindness and Goodwill",
+    "summary": "How genuine goodwill and friendliness soften everyday tension, widen warmth in daily relationships, and keep a settled mind open and grounded.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Warmth After the Mind Settles"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we traced how ethical guardrails clear the ground for Right Effort, Right Mindfulness, and Right Concentration. When the mind stops constantly reacting to stress and distraction, it gains breathing room—and that breathing room makes room for warmth."
+      },
+      {
+        "type": "paragraph",
+        "text": "In early Buddhist teachings, loving-kindness (mettā) isn't sentimentality or forcing fake cheerfulness when you feel lousy. It is an active, steady wish for well-being and safety—a willingness to meet life with friendliness rather than coldness, resentment, or harshness."
+      },
+      {
+        "type": "heading",
+        "text": "Why Goodwill Cools Everyday Tension"
+      },
+      {
+        "type": "paragraph",
+        "text": "Earlier lessons showed how ill will and reactivity add strain to restless emotion. When we hold grudges, replay arguments, or speak sharply, we keep our own nervous system on edge long after the moment has passed."
+      },
+      {
+        "type": "paragraph",
+        "text": "Cultivating goodwill helps take the fuel out of that strain. Even a quiet shift toward fairness, patience, and wishing others well softens defensive tension and makes it easier to listen and respond clearly."
+      },
+      {
+        "type": "heading",
+        "text": "Widening the Circle in Everyday Life"
+      },
+      {
+        "type": "paragraph",
+        "text": "Traditional mettā practice often moves outward in stages so goodwill isn't limited to people who already make it easy:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Starting With a Grounded Anchor",
+        "body": "Beginning with someone easy to feel warmth toward—or with a simple, steady wish for ease and safety—so you know what genuine goodwill feels like rather than straining for it."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Meeting Yourself With Fairness",
+        "body": "Letting go of harsh self-criticism or endless rumination when you make mistakes, while still taking honest responsibility for your choices."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Extending Care to Everyday Acquaintances",
+        "body": "Noticing the neighbors, coworkers, cashiers, and drivers around you as real people carrying their own quiet pressures and hopes."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Softening Toward Difficult People",
+        "body": "Wishing even those who frustrate or hurt you freedom from unnecessary suffering—without pretending harmful behavior is okay or dropping healthy boundaries."
+      },
+      {
+        "type": "heading",
+        "text": "Keeping Kindness Clear and Balanced"
+      },
+      {
+        "type": "paragraph",
+        "text": "Goodwill works best when it stays grounded in reality. Wishing someone well doesn't mean saying yes to everything, tolerating mistreatment, or ignoring clear-eyed discernment."
+      },
+      {
+        "type": "paragraph",
+        "text": "Think of mettā like opening a window in a stuffy room: fresh air moves in naturally, without forcing anything. Practicing a few simple phrases—such as \"May I be safe and at ease; may others be safe and at ease\"—in quiet moments or busy commutes helps make kindness a living habit rather than an occasional mood."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This approach to loving-kindness and goodwill draws from early Buddhist teachings on heart practices (brahmavihāras) and friendly awareness:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Karaṇīya Mettā Sutta (Sn 1.8 — \"The Discourse on Loving-Kindness\")",
+        "body": "Outlines cultivating boundless goodwill toward all living beings—standing, walking, sitting, or lying down—with the steady care a mother has for her only child."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Metta Sutta / Discourses on Goodwill (AN 11.15–16 & SN 46.54)",
+        "body": "Highlights the practical benefits of cultivating loving-kindness—such as sleeping and waking peacefully, having a calm mind, and meeting others with warmth rather than ill will."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Seeing Things as They Really Are",
+    "summary": "How a steadier, kinder mind moves from concentration and goodwill into clear seeing—recognizing change, conditionality, and letting go in everyday life.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "What Steadiness and Goodwill Make Possible"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we looked at how cultivating goodwill (mettā) softens everyday tension and keeps a settled mind open and balanced. Once attention is steadier and less reactive, the mind can do more than just calm down; it can look closely at what is actually happening."
+      },
+      {
+        "type": "paragraph",
+        "text": "In early Buddhist teachings, this shift is often described as knowing and seeing things as they really are (yathābhūta-ñāṇadassana). It isn't about adopting a complicated theory or forcing a mystical mood. It is about seeing ordinary moments clearly, without distortion from craving, fear, or old assumptions."
+      },
+      {
+        "type": "heading",
+        "text": "Clear Seeing vs. Habitual Story-Making"
+      },
+      {
+        "type": "paragraph",
+        "text": "Most of the time, we don't just experience a situation—we immediately wrap a story around it. A delay becomes \"Everything always goes wrong for me,\" a quiet reply becomes \"They're upset with me,\" or a pleasant moment becomes \"I have to hold onto this.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Seeing things as they really are means separating raw experience from those automatic stories. You notice what is actually present—a feeling tone, a thought, a shift in posture, a passing mood—rather than treating every reaction as absolute truth."
+      },
+      {
+        "type": "heading",
+        "text": "Four Marks of Clear Seeing in Daily Life"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a calm, attentive mind looks closely at experience, a few steady realities stand out again and again:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Everything Shifts and Passes",
+        "body": "Moments, moods, plans, and circumstances arise because of conditions and change when conditions change—even when we wish something would stay put."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Clinging Creates Extra Strain",
+        "body": "Difficulty itself isn't the whole story; gripping tightly to what shifts, or fighting what is already happening, turns ordinary ups and downs into heavy inner struggle."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Nothing Stands Alone in Isolation",
+        "body": "Experiences don't pop up out of nowhere—they depend on triggers, habits, sensations, and context, which also means shifting conditions can shift the outcome."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Nothing Is a Fixed, Permanent Self",
+        "body": "Thoughts, feelings, and impulses come and go like weather rather than acting as an unchangeable inner ruler."
+      },
+      {
+        "type": "heading",
+        "text": "How Clear Seeing Leads to Letting Go"
+      },
+      {
+        "type": "paragraph",
+        "text": "In early discourses, knowing and seeing things as they really are naturally leads to letting go and cooling attachment (nibbidā and virāga). When you clearly see that chasing an illusion or fighting reality costs more than it gives, you don't have to bully yourself into letting go—the grip loosens on its own."
+      },
+      {
+        "type": "paragraph",
+        "text": "That loosening brings quiet relief and freedom. Instead of being pushed around by every spike of desire or aversion, you can meet what happens with steadiness, honesty, and room to breathe."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This progression from settled attention to clear seeing and letting go draws from early Buddhist teachings on insight and liberation:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Upanisa Sutta (SN 12.23 — \"Supported by Conditions\")",
+        "body": "Traces how right concentration supports knowing and seeing things as they really are, which in turn leads to disenchantment/letting go, dispassion, and liberation."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Saḷāyatana-vibhaṅga Sutta / Discourses on Clear Knowing (MN 137 & SN 22.59)",
+        "body": "Highlights seeing feelings, mental states, and the five aggregates as impermanent and conditioned rather than clinging to them as a permanent self."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Conditioned Grasping",
+    "summary": "How conditioned habits link triggers, feelings, and desire into tight grasping—and how clear seeing opens space to loosen the hold in everyday life.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "From Clear Seeing to Conditioned Loops"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we looked at how clear seeing separates raw experience from automatic stories and shows that nothing happens in isolation. When you look closely at why old reactions repeat so reliably, you start seeing conditioned grasping: how past conditioning shapes present reactions and pulls us into tight gripping."
+      },
+      {
+        "type": "paragraph",
+        "text": "In everyday life, habits rarely lock in all at once. They link together step by step—often moving so fast that a passing moment turns into a whole wave of stress before we even notice, setting up the broader conditional pattern we examine formally in Dependent Arising."
+      },
+      {
+        "type": "heading",
+        "text": "How Conditioned Grasping Takes Hold"
+      },
+      {
+        "type": "paragraph",
+        "text": "Think about checking your phone, getting a sharp email, or hearing an offhand remark. A spark of sensory contact brings up a pleasant, unpleasant, or neutral feeling tone. Right there, conditioned patterns step in: wanting more of what feels good, pushing away what feels uncomfortable, or zoning out when things feel flat."
+      },
+      {
+        "type": "paragraph",
+        "text": "When that pull goes unexamined, desire hardens into grasping—holding onto a mood, an outcome, a self-image, or a grievance as if our peace depends on locking it in."
+      },
+      {
+        "type": "heading",
+        "text": "Links in the Chain of Grasping"
+      },
+      {
+        "type": "paragraph",
+        "text": "Watching how conditioned reactions build makes it easier to spot where the loop gains momentum:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Past Conditioning Shapes the Lens",
+        "body": "Old habits, expectations, and emotional grooves tilt how we interpret a moment before we even step back."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Feeling Tones Trigger a Pull",
+        "body": "A pleasant or unpleasant feeling often sparks an automatic urge to chase, fix, avoid, or defend."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Craving Turns Into Grasping",
+        "body": "Wanting or resisting shifts from a passing urge into white-knuckle holding—clinging to roles, opinions, outcomes, or resentment."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Grasping Feeds Future Loops",
+        "body": "Tight holding leaves the mind tense and reactive, making the next trigger even more likely to spark another round."
+      },
+      {
+        "type": "heading",
+        "text": "Loosening the Grip in Everyday Life"
+      },
+      {
+        "type": "paragraph",
+        "text": "Breaking a conditioned loop doesn't require forcing your mind to go blank. Often, the biggest shift comes from catching the link right between a feeling tone and the urge to grasp—pausing for one breath, naming what is actually happening, and refusing to treat every impulse as an order."
+      },
+      {
+        "type": "paragraph",
+        "text": "Even small pauses change the pattern. Over time, seeing how conditioned grasping works helps you meet triggers with more steadiness, less self-blame, and real room to choose how you respond."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This look at conditional links, craving, and grasping draws from early Buddhist teachings on causation and liberation:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Mahānidāna Sutta (DN 15 — \"The Great Discourse on Causation\")",
+        "body": "Explores how feeling, craving, and clinging/grasping (upādāna) bind together in human experience and how understanding their conditionality loosens that hold."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Nidāna Saṁyutta (SN 12 — Connected Discourses on Causation)",
+        "body": "Presents conditional arising (paṭicca samuppāda) as a practical map of how conditioned states give rise to one another—and how ending craving and grasping brings release."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Letting Go of Grasping",
+    "summary": "How tight holding turns ordinary change into inner strain—and how clear seeing and steady attention help you let go of grasping in everyday life.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Where Grasping Shows Up Most"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we looked at how conditioned habits link feeling tones, craving, and tight grasping into repeating loops. One of the clearest places to spot grasping in action is whenever something shifts—a plan falls through, a routine changes, a relationship takes a new shape, or a comfortable phase comes to a close."
+      },
+      {
+        "type": "paragraph",
+        "text": "Change itself is part of how life moves. Letting go of grasping starts when we notice how much extra strain comes from trying to lock shifting conditions into place."
+      },
+      {
+        "type": "heading",
+        "text": "Practical Care vs. Holding On Tight"
+      },
+      {
+        "type": "paragraph",
+        "text": "Letting go of grasping does not mean becoming passive, careless, or indifferent to outcomes. Preparing for a trip, keeping promises, or taking care of your health is sensible, grounded care."
+      },
+      {
+        "type": "paragraph",
+        "text": "Grasping is the inner push to force a fixed outcome—the quiet demand that says, \"This has to stay just like this,\" or \"I cannot handle things if they move.\" When conditions shift anyway, that tight grip turns a normal transition into a tug-of-war."
+      },
+      {
+        "type": "heading",
+        "text": "Practical Ways to Let Go of Grasping"
+      },
+      {
+        "type": "paragraph",
+        "text": "Releasing grasping gets clearer when you catch a few everyday patterns in real time:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Spot Rigid Demands",
+        "body": "Notice when you are treating a shifting mood, role, plan, or arrangement as if it were permanent and under your control."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Name the Shift Honestly",
+        "body": "Acknowledge what is changing or ending—whether big or small—without brushing it aside or turning it into a catastrophe."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Drop Extra Story-Fuel",
+        "body": "Watch for added tension from blame, regret, or worst-case forecasting, and bring attention back to what is actually present right now."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Hold What Matters With an Open Hand",
+        "body": "Care deeply about people, work, and values while remembering that conditioned things change as conditions shift."
+      },
+      {
+        "type": "heading",
+        "text": "Steadiness When Letting Go"
+      },
+      {
+        "type": "paragraph",
+        "text": "Letting go of grasping does not always happen in one dramatic leap. Often it starts with a small release—unclenching the jaw, softening a rigid expectation, or stepping back from a mental replay—so you are no longer burning energy fighting what has already moved."
+      },
+      {
+        "type": "paragraph",
+        "text": "Over time, letting go of grasping makes room for steadier footing. Even when external circumstances keep shifting, an open, unforced stance gives you space to respond clearly."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This look at letting go of grasping amid change draws from early Buddhist teachings on impermanence and release:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Anicca Sutta / Discourses on Impermanence (SN 22 & SN 35)",
+        "body": "Highlights how conditioned phenomena—including bodily states, feelings, perceptions, mental formations, and sense experiences—are impermanent and subject to change."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Dhammacakkappavattana Sutta (SN 56.11 — \"Setting the Wheel of Dhamma in Motion\")",
+        "body": "Connects the insight that whatever arises is subject to cessation with letting go of craving and grasping."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Dependent Arising",
+    "summary": "How people take shape through linked conditions rather than existing as fixed, standalone selves—and how seeing that conditional makeup brings clarity and flexibility in daily life.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Why Fixed Views of People Fall Short"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we examined how letting go of grasping eases the strain of change. In daily life, it is easy to treat yourself and other people as if you are fixed, self-contained entities with no moving parts. Statements like \"I am just a short-tempered person,\" \"They are simply difficult,\" or \"That is just how I am wired\" treat a shifting person or pattern as a permanent, standalone fact."
+      },
+      {
+        "type": "paragraph",
+        "text": "Viewing people as fixed or self-contained creates two predictable problems:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Change Feels Out of Reach",
+        "body": "When a person's mood, habit, or role is treated as a static trait, growth or shifts in behavior look unlikely or unnatural."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Reactions Run Without Context",
+        "body": "Treating someone's reaction as a permanent identity makes it easy to miss what conditions actually shaped that moment."
+      },
+      {
+        "type": "heading",
+        "text": "How People Are Shaped by Dependent Arising"
+      },
+      {
+        "type": "paragraph",
+        "text": "Dependent arising (paṭicca samuppāda) explains how conditioned events—including how a person feels, thinks, and acts in a given moment—take shape: when this is present, that comes to be; when this is absent, that does not come to be. A person is not a sealed-off core operating outside cause and effect; what shows up in a person's experience and behavior is assembled out of ongoing, shifting conditions."
+      },
+      {
+        "type": "paragraph",
+        "text": "In ordinary human life, those conditional links show up clearly:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Background Conditions Shape Readiness",
+        "body": "Sleep, fatigue, hunger, stress, past habits, and current pressures set a person's baseline before a single word is spoken."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Contact Sparks a Feeling Tone",
+        "body": "A comment, task, memory, or situation meets awareness and brings up a pleasant, unpleasant, or neutral feeling tone."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Reactions Link Into Loops",
+        "body": "Without a pause, a feeling tone can feed wanting, defensiveness, or tight holding, turning a passing moment into a longer chain of strain."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Changing Conditions Shift the Person's State",
+        "body": "When supporting conditions change—such as getting rest, lowering pressure, or clarifying a misunderstanding—the chain loses momentum and the person's response shifts."
+      },
+      {
+        "type": "heading",
+        "text": "Applying This to Yourself and Others"
+      },
+      {
+        "type": "paragraph",
+        "text": "You can test how dependent arising shapes people directly in everyday situations:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Spot the Fixed Label",
+        "body": "Notice when you are treating your own mood or another person's behavior as a permanent, unchangeable label."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Name the Active Conditions",
+        "body": "Ask what is present right now—fatigue, time pressure, noise, prior strain, or a recent exchange."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Track Shifts Across Time and Context",
+        "body": "Watch how the same person—including yourself—responds differently when rested, supported, or in a calmer setting."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Respond to Current Conditions",
+        "body": "Act on what is actually present now rather than bracing around a fixed label or assuming nothing can shift."
+      },
+      {
+        "type": "heading",
+        "text": "Practical Clarity Without Excuses"
+      },
+      {
+        "type": "paragraph",
+        "text": "Seeing people through dependent arising does not erase real feelings, personal responsibility, or real consequences. Fatigue still calls for rest; commitments still call for follow-through; harmful behavior still calls for clear boundaries and care."
+      },
+      {
+        "type": "paragraph",
+        "text": "What changes is how rigidly you lock yourself or others into fixed boxes. Recognizing that how we feel and act depends on changing conditions gives you clearer judgment, fairer perspective, and steadier room to adapt as conditions move."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This look at how people and experiences are shaped by dependent arising draws from early Buddhist teachings:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Kaccānagotta Sutta (SN 12.15 — \"Right View\")",
+        "body": "Examines how everyday views often swing between treating things as existing permanently or ceasing into nothingness, and points instead to conditioned arising and cessation."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Nidāna Saṁyutta (SN 12 — Connected Discourses on Causation)",
+        "body": "Sets out dependent arising (paṭicca samuppāda)—when this is, that is—and shows how conditioned links form, shift, and unwind."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Three Modes of Dependence",
+    "summary": "An analytical breakdown of causal dependence, mutual dependence, and dependence by concept—showing how different forms of reliance operate without requiring a fixed, standalone essence.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Why One Kind of Dependence Isn't Enough"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the previous lesson, we examined how dependent arising shows that human moods, habits, and reactions take shape through linked conditions rather than standalone selves. In analytical theory, however, calling something \"dependent\" can mean more than one thing. Treating every form of dependence as simple cause-and-effect leaves out relational categories and mental labeling."
+      },
+      {
+        "type": "paragraph",
+        "text": "Breaking dependence into three distinct modes—causal dependence, mutual dependence, and dependence by concept—gives a sharper analytical framework for testing why phenomena remain fluid and why nothing stands as an isolated, self-sufficient core."
+      },
+      {
+        "type": "heading",
+        "text": "The Three Modes of Dependence"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Causal Dependence",
+        "body": "A state or event arises from prior and concurrent conditions across time. Sleep loss, hunger, time pressure, prior habits, or environmental shifts shape how a person reacts next; when those conditions change, the resulting state shifts as well. Causal dependence tracks diachronic conditioning rather than a static, unmoved entity."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Mutual Dependence",
+        "body": "Two or more aspects are defined and sustained only in relation to each other. A teacher and student, a parent and child, a whole and its parts, or an inside and outside exist as correlative poles. Neither side stands alone as an independent origin; each depends on its counterpart to function as that relation."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Dependence by Concept",
+        "body": "Before a label appears, a collection of shifting parts and conditions forms an unlabeled base; when a thought or memory engages it, the mind attaches a name or identity onto that base."
+      },
+      {
+        "type": "heading",
+        "text": "How the Three Modes Work Together"
+      },
+      {
+        "type": "paragraph",
+        "text": "In real situations, all three modes of dependence can operate at once:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Same Event, Different Angles",
+        "body": "A sharp exchange in a meeting involves causal dependence (fatigue, stress, or a prior delay shaping tone), mutual dependence (speaker and listener, or leader and teammate, operating in relation), and dependence by concept (attaching a label like \"personality clash\" or \"fixed trait\" to the situation)."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "No Shortcut to Standalone Essence",
+        "body": "None of the three modes points to an independent, unchanging essence (svabhāva). Causal links shift over time, mutual roles rely on their counterpart, and conceptual labels attach onto shifting bases of conditions."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Bridge to Emptiness",
+        "body": "Distinguishing these three modes prepares the ground for analyzing emptiness (śūnyatā): things can function coherently through causes, relations, and practical concepts without possessing an inherent, self-contained core."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This analytical breakdown draws from classical Buddhist philosophy on dependent origination, relational analysis, and conceptual designation:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Mūlamadhyamakakārikā (Nāgārjuna — \"Fundamental Verses on the Middle Way\")",
+        "body": "Examines causal conditions, relational pairings, and the absence of inherent existence (svabhāva) in dependently arisen phenomena."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Nidāna Saṁyutta (SN 12 — Connected Discourses on Causation)",
+        "body": "Presents dependent arising (paṭicca samuppāda) as an analytical account of how conditioned states arise and cease through dependence on conditions."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Emptiness and Inherent Existence",
+    "summary": "A theoretical analysis of inherent existence (svabhāva) and emptiness (śūnyatā)—using cosmic history, human evolution, and the conditions of modern life to test why nothing exists as a self-contained, unchanging essence while conditioned processes still operate with real consequence.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "The Claim of Inherent Existence"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we broke dependence into causal dependence, mutual dependence, and dependence by concept—showing how conditions, relations, and labels operate without pointing to a standalone core. Moving further into theory, Buddhist philosophy examines a deeper assumption built into ordinary perception: inherent existence (svabhāva)—the idea that a thing or self possesses an independent, self-sufficient, unchanging essence of its own."
+      },
+      {
+        "type": "paragraph",
+        "text": "If something truly had inherent existence, it would not rely on prior causes, supporting conditions, or shifting context to arise, persist, or function. Testing that claim against both philosophical analysis and large-scale causal history shows why standalone essence does not hold up."
+      },
+      {
+        "type": "heading",
+        "text": "Cosmic and Evolutionary Conditionality"
+      },
+      {
+        "type": "paragraph",
+        "text": "Look at the scale of conditions required for anything like a human life to appear at all:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "The Big Bang and a ~13.8-Billion-Year Universe",
+        "body": "Cosmological evidence places the hot, dense early expansion of the universe—often called the Big Bang—roughly 13.8 billion years ago. Early hydrogen and helium cooled, gathered under gravity, ignited early stars, and forged heavier elements inside stellar cores and supernovae—elements without which rocky planets, chemistry, or biology could never form."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Formation of a ~4.54-Billion-Year Earth",
+        "body": "About 4.54 billion years ago, Earth coalesced from the solar nebula alongside the Sun and early planetary bodies, gradually cooling into oceans, atmosphere, and geological cycles. Nothing about Earth's crust, water, or climate arose independently of prior stellar and planetary dynamics."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Human Evolution and Biological Descent",
+        "body": "Over millions of years on Earth, evolutionary processes — variation, selection, adaptation, and environmental shifts — shaped lineages of hominins and eventually Homo sapiens. Rather than appearing as a static, pre-existing essence, human anatomy, cognition, and culture shifted across five major leaps:\n\n• Divergence and Habitual Bipedalism (~7–2.5 Million Years Ago): After splitting from the lineage shared with chimpanzees, early hominins in shifting African environments moved toward habitual upright walking — reshaping posture, pelvis, spine, and feet while freeing the hands.\n\n• Early Stone Tools and Dispersal (~2.8–0.8 Million Years Ago): Early Homo populations developed stone tool traditions (such as Oldowan and later Acheulean tools), adjusted diets, and expanded across wider regions and climates — showing behavior and technology feeding back into survival and adaptation.\n\n• Control of Fire, Brain Expansion, and Homo sapiens (~800,000–100,000 Years Ago): More consistent control of fire, noticeable brain expansion relative to body size, longer developmental windows, and the emergence of Homo sapiens (around 300,000 years ago) alongside other hominin groups like Neanderthals and Denisovans reshaped group cooperation, foraging, and learning.\n\n• Symbolic Culture, Language, and Global Spread (~100,000–12,000 Years Ago): Ornaments, pigments, composite tools, art, and wider migration across continents reflect expanding symbolic communication and cumulative culture passed down across generations.\n\n• Agriculture, Settled Societies, and Cumulative Technology (~12,000 Years Ago to Present): Domestication of plants and animals, permanent settlements, writing, science, and complex institutions multiplied how densely humans organize and reshape their surroundings."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Conditions Behind Modern Life",
+        "body": "Enjoying life in the modern age depends on layers of ongoing conditions stacked atop that evolutionary history: stable ecosystems and agriculture, centuries of scientific and engineering knowledge, language, social institutions, energy and communication networks, and the labor and choices of countless people past and present."
+      },
+      {
+        "type": "heading",
+        "text": "Why Conditionality Rules Out Inherent Existence"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tracing this chain—from cosmic expansion and planetary formation through human evolution to modern infrastructure—sharpens the theoretical case against svabhāva:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Dependence Excludes Self-Sufficiency",
+        "body": "Every stage relies on prior and concurrent conditions. Something that arises only when specific conditions meet cannot possess an unconditioned, self-contained essence."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Change Excludes Static Essence",
+        "body": "Stars burn out, continents drift, hominin traits and species shift or go extinct, and technologies and cultures transform. A fixed, unchanging core cannot account for continuous transformation across billions of years."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Causality Requires Relationality",
+        "body": "Cause and effect operate precisely because states and structures are open to influence and change. If a thing were locked in an isolated, immutable essence, it could neither be shaped by conditions nor participate in causal chains."
+      },
+      {
+        "type": "heading",
+        "text": "What Emptiness Means in Theory"
+      },
+      {
+        "type": "paragraph",
+        "text": "In Buddhist theory, emptiness (śūnyatā) does not mean that nothing exists, that history is fake, or that modern life is an illusion with no practical weight. Rather, it means that phenomena—from galaxies and organisms to concepts and identities—are empty of inherent, independent, self-sufficient existence (svabhāva)."
+      },
+      {
+        "type": "paragraph",
+        "text": "This theoretical framing keeps two distinctions clear:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Empty of Inherent Essence, Full of Causal Function",
+        "body": "Lacking a standalone essence does not stop conditions from producing real effects. Evolutionary pressures, physical laws, and modern social systems still operate with tangible consequences."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Conventional Reality vs. Ultimate Analysis",
+        "body": "In frameworks like the Two Truths, conventional categories (such as \"Earth,\" \"evolution,\" \"person,\" or \"modern life\") remain valid and useful for practical reasoning and communication, while theoretical analysis checks whether those categories possess an ultimate, self-existent core."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This theoretical analysis of inherent existence, emptiness, and conditioned origination draws from classical Buddhist philosophy alongside modern scientific cosmology and evolutionary theory:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Mūlamadhyamakakārikā (Nāgārjuna — \"Fundamental Verses on the Middle Way\")",
+        "body": "Analyzes svabhāva and śūnyatā, showing that dependently arisen phenomena lack inherent existence while remaining coherent within conditioned causality."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Kaccānagotta Sutta (SN 12.15 — \"Right View\")",
+        "body": "Examines conditioned arising and cessation as a middle path distinct from views of permanent existence or absolute non-existence."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Modern Cosmology and Evolutionary Biology",
+        "body": "Establishes the ~13.8-billion-year cosmic timeline from the early hot dense universe, the ~4.54-billion-year formation of Earth, and hominin and Homo sapiens evolution as interconnected causal processes."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "The Six Perfections",
+    "summary": "How the eighth-century scholar-monk Śāntideva mapped the six perfections (pāramitās)—showing how everyday habits of giving, ethics, patience, effort, concentration, and wisdom work together as a practical and theoretical path.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "A Reputation Nobody Expected"
+      },
+      {
+        "type": "paragraph",
+        "text": "At the monastic university of Nālandā in eighth-century India, Śāntideva had a bit of an image problem. To many of his peers, he looked like someone who barely participated in the usual routines: he ate quietly, slept a lot, and didn't show off his debating skills or scholarly brilliance. Some figured he wasn't taking the rigorous training seriously at all."
+      },
+      {
+        "type": "paragraph",
+        "text": "Eventually, his fellow monks decided to put him on the spot. They invited him to give a public discourse—expecting either a routine talk or a stumble—while secretly hoping he might surprise them. When Śāntideva took the seat and asked whether they wanted something familiar or something new, they asked for something new. He then recited verse after verse of what became the Bodhicaryāvatāra (Guide to the Bodhisattva's Way of Life), turning their skepticism on its head with a clear-eyed, deeply structured guide to transforming reactive habits."
+      },
+      {
+        "type": "heading",
+        "text": "Why Starting With Habits Beats Waiting for Perfection"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we examined how conditionality rules out inherent existence (svabhāva) while leaving causal processes intact. Śāntideva's approach is remarkably down-to-earth: how do you actually train a restless, self-protective mind day to day?"
+      },
+      {
+        "type": "paragraph",
+        "text": "His answer is that you don't fix a deeply conditioned habit by lecturing yourself or waiting for a sudden breakthrough. You build six connected qualities—the Six Perfections (pāramitās)—that counter specific reactive patterns and reinforce one another over time."
+      },
+      {
+        "type": "heading",
+        "text": "Śāntideva's Six Connected Gears"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Generosity (Dāna — Loosening the Hoard)",
+        "body": "Most of us hold tight—to time, attention, credit, or possessions—as if gripping harder makes us safer. Generosity practices letting go without keeping score or boosting your own ego."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Ethical Discipline (Śīla — Clearing the Ground)",
+        "body": "Harsh words, dishonesty, and careless actions create inner strain and regret that pull attention off balance. Steady, non-harming conduct gives your mind a clean baseline instead of forcing you to clean up fallout."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Patience (Kṣānti — Absorbing the Shock)",
+        "body": "When someone criticizes you, plans derail, or discomfort hits, anger wants an immediate counterpunch. Śāntideva treats patience as mental discipline against reactivity—giving you room to stay clear instead of escalating conflict."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Diligence (Vīrya — Joyful, Steady Momentum)",
+        "body": "Real effort isn't grim burnout or forcing yourself through misery. It is steady, enthusiastic engagement in what helps—pushing past laziness, discouragement, and distraction without wearing yourself out."
+      },
+      {
+        "type": "numbered_card",
+        "number": "5",
+        "title": "Meditative Concentration (Dhyāna — Gathering the Scatter)",
+        "body": "A mind pulled in ten directions at once can't see anything in focus. Concentration settles scattered energy into calm, collected attention so you can examine experience steadily."
+      },
+      {
+        "type": "numbered_card",
+        "number": "6",
+        "title": "Wisdom (Prajñā — Seeing How Things Actually Stand)",
+        "body": "Generosity, ethics, patience, effort, and concentration all need a clear lens. Wisdom examines conditionality and emptiness (śūnyatā)—seeing that things arise through conditions without fixed, standalone essences—so your effort stays grounded and free of rigid clinging."
+      },
+      {
+        "type": "heading",
+        "text": "Why the Six Work Together"
+      },
+      {
+        "type": "paragraph",
+        "text": "In Śāntideva's telling, none of these six works well as a solo trick. If you practice generosity while nursing resentment, or push hard with diligence while ignoring how conditions shape your reactions, you miss the point. Ethics steadies the ground, patience keeps anger from hijacking the moment, concentration sharpens attention, and wisdom keeps the whole chain clear-eyed."
+      },
+      {
+        "type": "paragraph",
+        "text": "Taken together, the Six Perfections turn abstract insight into a living sequence—showing how small, deliberate shifts in how we give, act, endure, apply effort, focus, and analyze reshape the mind from the inside out."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This look at Śāntideva and the Six Perfections draws from classical Mahāyāna literature on the bodhisattva path and philosophical analysis:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Bodhicaryāvatāra (Śāntideva — \"Guide to the Bodhisattva's Way of Life\")",
+        "body": "Examines ethical discipline, patience, diligence, concentration, and wisdom in detail as practical and analytical training against reactivity and grasping."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Prajñāpāramitā & Madhyamaka Tradition",
+        "body": "Pairs the perfection of wisdom (prajñā) with insight into dependent origination and the absence of inherent existence (svabhāva)."
       }
     ]
   }
