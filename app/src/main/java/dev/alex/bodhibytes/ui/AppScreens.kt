@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.pm.PackageManager
 import android.os.Build
 import android.view.WindowManager
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -28,7 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -69,12 +67,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -83,27 +78,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.alex.bodhibytes.R
 import dev.alex.bodhibytes.data.ContentBlock
-import dev.alex.bodhibytes.data.CurriculumModuleSpec
 import dev.alex.bodhibytes.data.CurriculumStructure
 import dev.alex.bodhibytes.data.Lesson
 import dev.alex.bodhibytes.data.LessonRepository
 import dev.alex.bodhibytes.data.buildLessonContentBlocks
-
-data class LessonModule(val title: String, val lessons: List<Lesson>, val summary: String = "")
-
-sealed interface HomeItem {
-    data class RegularModule(val module: LessonModule) : HomeItem
-    data class StandaloneLesson(val lesson: Lesson, val isReady: Boolean = true) : HomeItem
-}
-
-private fun buildModuleSummary(title: String, lessons: List<Lesson>, explicitSummary: String = ""): String =
-    explicitSummary.ifBlank {
-        if (lessons.isEmpty()) "No lessons in $title yet."
-        else "${lessons.size} ${if (lessons.size == 1) "reading" else "readings"} in $title."
-    }
-
-private fun specToLessonModule(spec: CurriculumModuleSpec, lessonsById: Map<Int, Lesson>): LessonModule =
-    LessonModule(spec.title, spec.lessonIds.mapNotNull { lessonsById[it] }, spec.summary)
 
 @Composable
 private fun ScreenLabel(text: String, color: Color = MaterialTheme.colorScheme.primary) {
@@ -134,45 +112,6 @@ private fun BackTopBar(title: String, onBackClick: () -> Unit) {
 }
 
 @Composable
-private fun ExpandChevronIcon(expanded: Boolean, contentDescription: String, tint: Color, modifier: Modifier = Modifier) {
-    val rotation by animateFloatAsState(if (expanded) 180f else 0f, label = "expand_chevron_rotation")
-    Canvas(modifier.size(24.dp).graphicsLayer { rotationZ = rotation }.semantics { this.contentDescription = contentDescription }) {
-        val stroke = 2.dp.toPx(); val inset = size.width * 0.28f; val topY = size.height * 0.38f; val botY = size.height * 0.62f; val midX = size.width * 0.5f
-        drawLine(tint, Offset(inset, topY), Offset(midX, botY), stroke, StrokeCap.Round)
-        drawLine(tint, Offset(midX, botY), Offset(size.width - inset, topY), stroke, StrokeCap.Round)
-    }
-}
-
-@Composable
-private fun ExpandableModuleCard(tag: String, title: String, summary: String, expanded: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
-    SurfaceCard(modifier = modifier, onClick = onToggle) {
-        Row(Modifier.fillMaxWidth().padding(18.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).padding(end = 8.dp)) {
-                ScreenLabel(tag)
-                Spacer(Modifier.height(6.dp))
-                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-                Spacer(Modifier.height(4.dp))
-                Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 5, overflow = TextOverflow.Ellipsis)
-            }
-            Spacer(Modifier.width(8.dp))
-            ExpandChevronIcon(expanded, if (expanded) "Collapse Module" else "Expand Module", MaterialTheme.colorScheme.primary)
-        }
-    }
-}
-
-private fun LazyListScope.lessonRow(
-    lesson: Lesson,
-    onLessonSelected: (Lesson) -> Unit,
-    padStart: Int = 0
-) {
-    item(key = "row_${lesson.id}_$padStart") {
-        Box(if (padStart > 0) Modifier.padding(start = padStart.dp) else Modifier) {
-            LessonCard(lesson, showSummary = true, isExpandedLesson = padStart > 0) { onLessonSelected(lesson) }
-        }
-    }
-}
-
-@Composable
 fun LessonListScreen(
     initialIndex: Int, initialOffset: Int, expandedKeys: Set<String>, searchQuery: String = "",
     onSearchQueryChanged: (String) -> Unit = {},
@@ -193,23 +132,11 @@ fun LessonListScreen(
         }
     }
     val welcomeLesson = remember { Lesson(0, "Welcome to BodhiBytes", "", "") }
-    val homeItems = remember(allLessons) {
-        val byId = allLessons.associateBy { it.id }
-        CurriculumStructure.modules.map { spec ->
-            when {
-                spec.key == "glossary" -> {
-                    val id = spec.lessonIds.firstOrNull() ?: 1
-                    val loaded = byId[id]
-                    HomeItem.StandaloneLesson(loaded ?: Lesson(id, spec.title, spec.summary, ""), loaded != null)
-                }
-                else -> HomeItem.RegularModule(specToLessonModule(spec, byId))
-            }
-        }
+    val homeLessons = remember(allLessons) {
+        CurriculumStructure.orderedLessons(allLessons)
     }
 
     val listState = rememberLazyListState(initialIndex, initialOffset)
-
-    fun toggleKey(key: String) { onExpandedKeysChanged(if (key in expandedKeys) expandedKeys - key else expandedKeys + key) }
 
     LaunchedEffect(listState, trimmedQuery) {
         if (trimmedQuery.isEmpty()) {
@@ -262,32 +189,14 @@ fun LessonListScreen(
                         }
                     }
                 }
-                homeItems.forEachIndexed { index, item ->
-                    when (item) {
-                        is HomeItem.RegularModule -> {
-                            val key = "regular_$index"; val expanded = key in expandedKeys
-                            item(key = key) { ExpandableModuleCard("MODULE · ${item.module.lessons.size} LESSONS", item.module.title, buildModuleSummary(item.module.title, item.module.lessons, item.module.summary), expanded, { toggleKey(key) }) }
-                            if (expanded) item.module.lessons.forEach { lessonRow(it, onLessonSelected, 12) }
-                        }
-                        is HomeItem.StandaloneLesson -> {
-                            val container = if (isDarkMode) Color(0xFF221F1A) else Color(0xFFF7F3EA)
-                            val labelColor = if (isDarkMode) Color(0xFFD6A66B) else Color(0xFF8C5A2B)
-                            val borderColor = if (isDarkMode) Color(0xFF473E31) else Color(0xFFE3D8C3)
-                            item(key = "standalone_lesson_${item.lesson.id}") {
-                                SurfaceCard(containerColor = container, border = BorderStroke(1.dp, borderColor), onClick = if (item.isReady) ({ onLessonSelected(item.lesson) }) else null) {
-                                    Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                                        ScreenLabel("GLOSSARY", labelColor)
-                                        Spacer(Modifier.height(6.dp))
-                                        Text(item.lesson.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-                                    }
-                                }
-                            }
-                            if (lastReadLesson != null) {
-                                item(key = "continue_reading_card") {
-                                    ContinueReadingCard(lastReadLesson, { onContinueReadingClick(lastReadLesson) }, onClearReadingProgress)
-                                }
-                            }
-                        }
+                homeLessons.forEach { lesson ->
+                    item(key = "home_lesson_${lesson.id}") {
+                        LessonCard(lesson, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) }
+                    }
+                }
+                if (lastReadLesson != null) {
+                    item(key = "continue_reading_card") {
+                        ContinueReadingCard(lastReadLesson, { onContinueReadingClick(lastReadLesson) }, onClearReadingProgress)
                     }
                 }
             }
@@ -729,14 +638,13 @@ fun AboutScreen(onBackClick: () -> Unit) {
         }.getOrDefault("1.0")
     }
 
-    val moduleCount = CurriculumStructure.modules.size
     val totalLessonCount = CurriculumStructure.mainCurriculumLessonIds.distinct().size
 
-    val highlights = remember(moduleCount, totalLessonCount) {
+    val highlights = remember(totalLessonCount) {
         listOf(
             AboutFeatureHighlight(
-                title = "Structured Modules",
-                description = "Browse $moduleCount curriculum modules ($totalLessonCount lessons) covering The Path, The Three Marks of Existence, Compassion, and Wisdom."
+                title = "Structured Lessons",
+                description = "Browse $totalLessonCount lessons covering the Buddha's early teachings, the Fire Sermon, the Eightfold Path, the Five Precepts, and mental training."
             )
         )
     }

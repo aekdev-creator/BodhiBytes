@@ -77,42 +77,21 @@ data class CurriculumModuleSpec(
 )
 
 object CurriculumStructure {
-    val modules: List<CurriculumModuleSpec> = listOf(
-        CurriculumModuleSpec(
-            "path",
-            "The Path",
-            "From the Buddha's first teachings at Sarnath to the Fire Sermon, the Eightfold Path, and the Five Precepts",
-            listOf(1, 2, 3, 4, 5, 6)
-        ),
-        CurriculumModuleSpec(
-            "three_marks",
-            "The Three Marks of Existence",
-            "Impermanence, unsatisfactoriness, non-self, and contemplating mortality across conditioned experience.",
-            listOf(7, 8, 9, 10, 11)
-        ),
-        CurriculumModuleSpec(
-            "compassion_karma",
-            "Compassion",
-            "Karma, bodhicitta, the six perfections, and teachings from Tsongkhapa and Śāntideva.",
-            listOf(12, 13, 14, 15, 16)
-        ),
-        CurriculumModuleSpec(
-            "interdependence_wisdom",
-            "Wisdom",
-            "Interdependence, interbeing, dependent origination, emptiness, Nāgārjuna, and Āryadeva.",
-            listOf(17, 18, 19, 20, 21, 22)
-        )
-    )
+    private val configuredLessonIds: List<Int> = listOf(1, 2, 3, 4, 5, 6, 7)
 
-    val mainCurriculumLessonIds: List<Int> = modules.flatMap { it.lessonIds }
+    val modules: List<CurriculumModuleSpec> = emptyList()
+
+    val mainCurriculumLessonIds: List<Int> = configuredLessonIds
     val lastMainCurriculumLessonId: Int? = mainCurriculumLessonIds.lastOrNull()
 
     fun orderedLessons(allLessons: List<Lesson>): List<Lesson> {
         if (allLessons.isEmpty()) return emptyList()
         val byId = allLessons.associateBy { it.id }
-        val configuredIds = modules.flatMap { it.lessonIds }.distinct()
-        val remaining = allLessons.filter { it.id !in configuredIds }.sortedWith(compareBy({ it.order ?: Int.MAX_VALUE }, { it.id }))
-        return configuredIds.mapNotNull { byId[it] } + remaining
+        val distinctConfiguredIds = configuredLessonIds.distinct()
+        val remaining = allLessons
+            .filter { it.id !in distinctConfiguredIds }
+            .sortedWith(compareBy({ it.order ?: Int.MAX_VALUE }, { it.id }))
+        return distinctConfiguredIds.mapNotNull { byId[it] } + remaining
     }
 }
 
