@@ -193,7 +193,7 @@ class BodhiBytesAppState(
     }
 
     fun recordLessonOpened(lessonId: Int) {
-        if (lastReadLessonId != lessonId || lastReadScrollIndex != 0 || lastReadScrollOffset != 0) {
+        if (lastReadLessonId != lessonId) {
             saveScroll(lessonId, 0, 0)
         }
     }
@@ -390,7 +390,7 @@ fun BodhiBytesApp() {
                         onExpandedKeysChanged = { appState.lessonListExpandedKeys = it },
                         onScrollChanged = appState::updateLessonListScroll,
                         onLessonSelected = { openLesson(it, recordOpened = true) },
-                        onContinueReadingClick = { openLesson(it, recordOpened = true) },
+                        onContinueReadingClick = { openLesson(it, recordOpened = it.id != appState.lastReadLessonId) },
                         onClearReadingProgress = appState::clearReadingProgress,
                         onMenuClick = { scope.launch { drawerState.open() } }
                     )

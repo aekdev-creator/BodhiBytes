@@ -218,32 +218,48 @@
   {
     "id": 3,
     "title": "The First Sangha and Early Teachings",
-    "summary": "How the early community of awakened followers took shape around Sarnath and Varanasi, and how the Buddha began sending teachers out with clear, practical guidance.",
+    "summary": "How Yasa's restless night in Varanasi led him to the Buddha, sparked a growing community of sixty-one awakened teachers, and sent early disciples out to teach with care.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "From Five Friends to a Growing Community"
+        "text": "Sleeplessness Before Dawn"
       },
       {
         "type": "paragraph",
-        "text": "Once the five companions at Sarnath reached full awakening, the Buddha's circle wasn't just a small reunion anymore—it was the beginning of a real community. Shortly afterward, a wealthy young man from nearby Varanasi named Yasa came to the Buddha troubled by restlessness and inner dissatisfaction, heard his teachings, and found clarity and peace."
+        "text": "In the last lesson, the Buddha unpacked not-self across the five parts of human experience at Sarnath, helping his five companions let go of clinging and reach awakening. Soon after, the quiet of early morning in nearby Varanasi was broken by footsteps—a wealthy young man named Yasa was pacing in distress, weighed down by a restless agitation that comfort and status couldn't touch."
       },
       {
         "type": "paragraph",
-        "text": "Word spread quickly through Yasa's circle. His parents became some of the earliest lay supporters, and dozens of Yasa's close friends soon came to listen, practice, and join the monastic community. Within a short time, the group had grown from six people to sixty-one awakened teachers."
+        "text": "\"What a wretched life! What a miserable existence!\" Yasa muttered to himself as he moved through the dim streets, feeling trapped inside his own unease. Turning toward the outskirts of town, he walked until he spotted the Buddha sitting quietly in the open air."
       },
       {
         "type": "heading",
-        "text": "Sending Out the First Teachers"
+        "text": "Sitting Down With the Buddha"
       },
       {
         "type": "paragraph",
-        "text": "Rather than keeping everyone gathered around him in one spot, the Buddha saw an opportunity to share what they had discovered more widely. He encouraged his sixty awakened disciples to travel in different directions, teaching with clarity, warmth, and patience—especially helping people who had \"just a little dust in their eyes\" and were ready to understand."
+        "text": "\"I am in such distress, so full of trouble,\" Yasa said as he approached and sat beside him."
       },
       {
         "type": "paragraph",
-        "text": "At the same time, the Buddha didn't hand over a rigid set of rules overnight. Early on, the community was held together by shared insight, mutual support, and practical habits—like simple living, respectful conduct, and mindful speech—that helped people practice together without unnecessary tension."
+        "text": "The Buddha didn't hand him a complicated riddle or scold him for being restless. Speaking calmly and directly, he began talking about generosity, ethical living, and the reward of letting go of what we cling to—then gradually turned to the heart of the Dharma: how clinging stirs up suffering, and how releasing it brings peace."
+      },
+      {
+        "type": "paragraph",
+        "text": "As the words settled in, the tight knot in Yasa's chest began to loosen. When his father came searching for him in the morning and found him sitting peacefully with the Buddha, the father listened too—and soon became the first layperson to take refuge in the Buddha, the Dharma, and the Sangha."
+      },
+      {
+        "type": "heading",
+        "text": "Sixty-One Teachers Head Out"
+      },
+      {
+        "type": "paragraph",
+        "text": "Word moved fast through Yasa's circle. Dozens of his close friends came to listen, practice, and join the community, until sixty men had reached awakening alongside the Buddha."
+      },
+      {
+        "type": "paragraph",
+        "text": "One morning, the Buddha gathered the sixty disciples and looked out at them. \"Go, mendicants,\" he told them, \"and wander for the welfare and happiness of many, out of compassion for the world. Teach the Dharma that is good in the beginning, good in the middle, and good in the end. There are beings with little dust in their eyes who are falling away because they do not hear the Dharma; they will come to understand it.\""
       },
       {
         "type": "heading",
@@ -279,7 +295,7 @@
       },
       {
         "type": "paragraph",
-        "text": "As more people heard the teachings, the early movement naturally expanded beyond lone wanderers and spiritual seekers. Laypeople—men and women going about family life, work, and community roles—began supporting the Sangha and applying the Dharma in their own everyday lives."
+        "text": "As the sixty disciples traveled outward, the early movement naturally expanded beyond lone wanderers and spiritual seekers. Laypeople—men and women going about family life, work, and community roles—began supporting the Sangha and applying the Dharma in their own everyday lives."
       },
       {
         "type": "paragraph",
@@ -655,77 +671,93 @@
   },
   {
     "id": 7,
-    "title": "Cultivating Loving-Kindness and Goodwill",
-    "summary": "How genuine goodwill and friendliness soften everyday tension, widen warmth in daily relationships, and keep a settled mind open and grounded.",
+    "title": "Dōgen and the Kitchen at Tiantong",
+    "summary": "How an encounter with an elderly monastery cook led Dōgen to see everyday chores—washing rice, drying mushrooms, and tending the hearth—as direct training for steady concentration.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "Warmth After the Mind Settles"
+        "text": "Looking for Enlightenment in All the Wrong Places"
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we traced how ethical guardrails clear the ground for Right Effort, Right Mindfulness, and Right Concentration. When the mind stops constantly reacting to stress and distraction, it gains breathing room—and that breathing room makes room for warmth."
+        "text": "In the last lesson, we traced how ethical guardrails clear the ground for Right Effort, Right Mindfulness, and Right Concentration. When you sit quietly and return to a single anchor like the breath, the mind begins to settle. The tricky part is what happens the moment you stand up and walk back into ordinary life—doing dishes, answering messages, wiping a counter, or cooking dinner—while your mind races ahead to whatever comes next."
       },
       {
         "type": "paragraph",
-        "text": "In early Buddhist teachings, loving-kindness (mettā) isn't sentimentality or forcing fake cheerfulness when you feel lousy. It is an active, steady wish for well-being and safety—a willingness to meet life with friendliness rather than coldness, resentment, or harshness."
+        "text": "In thirteenth-century China, a young Japanese monk named Dōgen ran straight into that exact divide. He had traveled across the sea looking for deep spiritual realization, and to him, \"real\" practice meant sitting quietly in meditation or studying philosophical texts. Manual labor in the monastery kitchen felt like a distraction—necessary grunt work you got through so you could get back to what supposedly mattered."
       },
       {
         "type": "heading",
-        "text": "Why Goodwill Cools Everyday Tension"
+        "text": "A Surprise Encounter in the Sun"
       },
       {
         "type": "paragraph",
-        "text": "Earlier lessons showed how ill will and reactivity add strain to restless emotion. When we hold grudges, replay arguments, or speak sharply, we keep our own nervous system on edge long after the moment has passed."
+        "text": "One hot afternoon at Tiantong Monastery, Dōgen walked past the courtyard and spotted an elderly monk—the monastery's chief cook, or tenzo—working out in the blazing sun with no hat on his head. Sweat was pouring down his face as he carefully laid out mushrooms to dry on the hot tiles, leaning on a bamboo staff with a bent back and shaggy eyebrows."
       },
       {
         "type": "paragraph",
-        "text": "Cultivating goodwill helps take the fuel out of that strain. Even a quiet shift toward fairness, patience, and wishing others well softens defensive tension and makes it easier to listen and respond clearly."
+        "text": "Dōgen walked over, genuinely puzzled. This was an older, respected monk who could have been sitting peacefully in meditation or reading ancient teachings. Instead, he was out in the heat doing tedious, physical chore work. \"Venerable sir,\" Dōgen asked, \"why don't you sit in meditation or study the words of the ancients? Why put yourself through the trouble of working as a cook in your old age?\""
       },
       {
         "type": "heading",
-        "text": "Widening the Circle in Everyday Life"
+        "text": "Why Chores Aren't Second-Class Practice"
       },
       {
         "type": "paragraph",
-        "text": "Traditional mettā practice often moves outward in stages so goodwill isn't limited to people who already make it easy:"
+        "text": "The old cook looked up and laughed. \"Young man from a foreign land,\" he said, \"you don't yet understand practical work, nor do you understand what words and letters are really for.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Dōgen was taken aback—he hadn't expected a scolding over drying mushrooms. \"What is practical work?\" he asked. \"And what are words and letters?\" Before Dōgen could even finish his question, the cook turned and walked off into the sun, leaving Dōgen standing there thinking."
+      },
+      {
+        "type": "paragraph",
+        "text": "Later, Dōgen met another elderly cook at Ayuwang Monastery who drove the point home even more clearly. That cook explained that caring for the community's food wasn't a side job or something he could hand off to someone else; it was his practice itself. If you treat chores as an annoyance to rush through while your mind is somewhere else, you miss what is right in front of you—and you end up exhausted and scattered."
+      },
+      {
+        "type": "heading",
+        "text": "How Everyday Chores Build Concentration"
+      },
+      {
+        "type": "paragraph",
+        "text": "Years later, Dōgen wrote Tenzo Kyōkun (Instructions for the Cook) to share what he had learned. Instead of treating concentration as something that only happens on a cushion in a quiet room, he showed how ordinary tasks give you built-in training all day long:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Starting With a Grounded Anchor",
-        "body": "Beginning with someone easy to feel warmth toward—or with a simple, steady wish for ease and safety—so you know what genuine goodwill feels like rather than straining for it."
+        "title": "Washing Rice Without Losing a Grain",
+        "body": "When washing rice, you pick out grit and pebbles while taking care not to lose a single grain—seeing the rice and the grit clearly at the same time instead of rushing on autopilot."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Meeting Yourself With Fairness",
-        "body": "Letting go of harsh self-criticism or endless rumination when you make mistakes, while still taking honest responsibility for your choices."
+        "title": "Treating Simple Ingredients With Full Care",
+        "body": "Even plain vegetables or leftover scraps deserve wholehearted attention—no complaining because the task feels minor or unglamorous, and no getting carried away just because something looks fancy."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Extending Care to Everyday Acquaintances",
-        "body": "Noticing the neighbors, coworkers, cashiers, and drivers around you as real people carrying their own quiet pressures and hopes."
+        "title": "Keeping Your Whole Self in the Action",
+        "body": "Dōgen urged cooks to use their own eyes, hands, and sincerity rather than dividing their attention—putting things back where they belong and staying present to each step as it happens."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Softening Toward Difficult People",
-        "body": "Wishing even those who frustrate or hurt you freedom from unnecessary suffering—without pretending harmful behavior is okay or dropping healthy boundaries."
+        "title": "Refusing to Split \"Practice\" From \"Daily Life\"",
+        "body": "When you treat sweeping, cooking, or tidying as separate from a settled mind, your attention stays fragmented; when you bring full, unhurried care to the chore itself, the task becomes your anchor."
       },
       {
         "type": "heading",
-        "text": "Keeping Kindness Clear and Balanced"
+        "text": "Bringing It Home to Ordinary Tasks"
       },
       {
         "type": "paragraph",
-        "text": "Goodwill works best when it stays grounded in reality. Wishing someone well doesn't mean saying yes to everything, tolerating mistreatment, or ignoring clear-eyed discernment."
+        "text": "You don't need a monastery kitchen to test Dōgen's insight. Washing a mug, folding laundry, chopping vegetables, or putting tools away happens every day whether you notice it or not. Usually, our minds treat those moments like speed bumps on the way to \"real\" life or \"real\" relaxation."
       },
       {
         "type": "paragraph",
-        "text": "Think of mettā like opening a window in a stuffy room: fresh air moves in naturally, without forcing anything. Practicing a few simple phrases—such as \"May I be safe and at ease; may others be safe and at ease\"—in quiet moments or busy commutes helps make kindness a living habit rather than an occasional mood."
+        "text": "Try picking just one small chore today and giving it your undivided attention—feeling the temperature of the water, noticing the rhythm of your hands, and bringing your mind back gently whenever it drifts to a to-do list. That quiet, steady return is concentration in motion."
       },
       {
         "type": "heading",
@@ -733,95 +765,105 @@
       },
       {
         "type": "paragraph",
-        "text": "This approach to loving-kindness and goodwill draws from early Buddhist teachings on heart practices (brahmavihāras) and friendly awareness:"
+        "text": "The narrative and teachings on mindful kitchen and everyday labor come from Dōgen's classic monastic writings:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Karaṇīya Mettā Sutta (Sn 1.8 — \"The Discourse on Loving-Kindness\")",
-        "body": "Outlines cultivating boundless goodwill toward all living beings—standing, walking, sitting, or lying down—with the steady care a mother has for her only child."
+        "title": "Tenzo Kyōkun (Eihei Dōgen — \"Instructions for the Cook\")",
+        "body": "Recounts Dōgen's encounters with elderly monastery cooks in Song China and lays out practical guidance on washing rice, caring for ingredients, and practicing wholehearted attention in kitchen work."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Metta Sutta / Discourses on Goodwill (AN 11.15–16 & SN 46.54)",
-        "body": "Highlights the practical benefits of cultivating loving-kindness—such as sleeping and waking peacefully, having a calm mind, and meeting others with warmth rather than ill will."
+        "title": "Eihei Shingi (Eihei Dōgen — \"Pure Standards for Eihei\")",
+        "body": "Collects Dōgen's writings on daily monastic routines and procedures, treating ordinary activities—like preparing and taking meals—as direct expressions of practice."
       }
     ]
   },
   {
     "id": 8,
-    "title": "Seeing Things as They Really Are",
-    "summary": "How a steadier, kinder mind moves from concentration and goodwill into clear seeing—recognizing change, conditionality, and letting go in everyday life.",
+    "title": "Joshu and a Cup of Tea",
+    "summary": "How Zen master Joshu's simple invitation to have a cup of tea cut through expectations, labels, and autopilot habits in everyday encounters.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "What Steadiness and Goodwill Make Possible"
+        "text": "Looking for Wisdom in Grand Answers"
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we looked at how cultivating goodwill (mettā) softens everyday tension and keeps a settled mind open and balanced. Once attention is steadier and less reactive, the mind can do more than just calm down; it can look closely at what is actually happening."
+        "text": "In the last lesson, we saw how Dōgen discovered that everyday chores—drying mushrooms in the sun, washing rice without losing a grain, and tending the monastery kitchen—aren't second-class distractions from spiritual training, but practice itself. Bringing steady attention to small tasks keeps a scattered mind from drifting off on autopilot."
       },
       {
         "type": "paragraph",
-        "text": "In early Buddhist teachings, this shift is often described as knowing and seeing things as they really are (yathābhūta-ñāṇadassana). It isn't about adopting a complicated theory or forcing a mystical mood. It is about seeing ordinary moments clearly, without distortion from craving, fear, or old assumptions."
+        "text": "Once you start paying attention to ordinary tasks, another habit tends to show up: the way we walk into conversations and moments expecting something dramatic, mysterious, or impressive. Many seekers picture a seasoned teacher as someone who speaks in grand riddles or holds back secret wisdom until the moment feels \"deep\" enough."
+      },
+      {
+        "type": "paragraph",
+        "text": "In Tang-dynasty China, a Zen master named Joshu (Zhaozhou Congshen) had a quiet way of disarming that expectation. Known for living simply and meeting people directly, he didn't put on a theatrical show of profundity—and his most famous habit was astonishingly plain."
       },
       {
         "type": "heading",
-        "text": "Clear Seeing vs. Habitual Story-Making"
+        "text": "A Cup of Tea for Every Visitor"
       },
       {
         "type": "paragraph",
-        "text": "Most of the time, we don't just experience a situation—we immediately wrap a story around it. A delay becomes \"Everything always goes wrong for me,\" a quiet reply becomes \"They're upset with me,\" or a pleasant moment becomes \"I have to hold onto this.\""
+        "text": "At Joshu's monastery, travelers and monks arrived regularly looking for answers to heavy questions about life, awakening, and spiritual progress. Some came tired from long roads; others came eager to test or impress a well-known teacher."
       },
       {
         "type": "paragraph",
-        "text": "Seeing things as they really are means separating raw experience from those automatic stories. You notice what is actually present—a feeling tone, a thought, a shift in posture, a passing mood—rather than treating every reaction as absolute truth."
+        "text": "Whenever a newcomer arrived, Joshu had a disarmingly simple routine. He would look at the visitor and ask, \"Have you been here before?\""
+      },
+      {
+        "type": "paragraph",
+        "text": "If the guest answered, \"Yes, I have,\" Joshu would reply, \"Have a cup of tea.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "If the guest answered, \"No, I haven't,\" Joshu would still say, \"Have a cup of tea.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Even the monastery's head monk once asked why he offered tea to everyone regardless of their answer. Joshu's reply was just as plain: \"Have a cup of tea.\""
       },
       {
         "type": "heading",
-        "text": "Four Marks of Clear Seeing in Daily Life"
+        "text": "Why a Simple Cup of Tea Cuts Through Noise"
       },
       {
         "type": "paragraph",
-        "text": "When a calm, attentive mind looks closely at experience, a few steady realities stand out again and again:"
+        "text": "At first glance, offering tea to everyone can sound like a riddle or a brush-off. Yet in everyday life, people often use labels like \"experienced\" or \"newcomer\" to put themselves—and others—into boxes before the real moment has even begun:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Everything Shifts and Passes",
-        "body": "Moments, moods, plans, and circumstances arise because of conditions and change when conditions change—even when we wish something would stay put."
+        "title": "Dropping Spiritual Scripts",
+        "body": "Showing up to the actual person and moment in front of you rather than performing a role or waiting for a dramatic \"aha\" moment."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Clinging Creates Extra Strain",
-        "body": "Difficulty itself isn't the whole story; gripping tightly to what shifts, or fighting what is already happening, turns ordinary ups and downs into heavy inner struggle."
+        "title": "Simplicity Over Showiness",
+        "body": "Letting plain care, warmth, and presence do the work instead of dressing up ordinary moments with heavy pretension."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Nothing Stands Alone in Isolation",
-        "body": "Experiences don't pop up out of nowhere—they depend on triggers, habits, sensations, and context, which also means shifting conditions can shift the outcome."
-      },
-      {
-        "type": "numbered_card",
-        "number": "4",
-        "title": "Nothing Is a Fixed, Permanent Self",
-        "body": "Thoughts, feelings, and impulses come and go like weather rather than acting as an unchangeable inner ruler."
+        "title": "Meeting Everyday Moments Fresh",
+        "body": "Catching autopilot habits—whether you feel like a seasoned veteran or a total beginner—and coming back to what is right here."
       },
       {
         "type": "heading",
-        "text": "How Clear Seeing Leads to Letting Go"
+        "text": "Bringing It Home to Everyday Encounters"
       },
       {
         "type": "paragraph",
-        "text": "In early discourses, knowing and seeing things as they really are naturally leads to letting go and cooling attachment (nibbidā and virāga). When you clearly see that chasing an illusion or fighting reality costs more than it gives, you don't have to bully yourself into letting go—the grip loosens on its own."
+        "text": "You don't need a Zen monastery or a ceremonial teapot to test Joshu's insight. In daily life, we often treat routine check-ins, greetings, or quiet breaks as throwaway moments while our attention stays locked onto whatever we think is \"more important\" next."
       },
       {
         "type": "paragraph",
-        "text": "That loosening brings quiet relief and freedom. Instead of being pushed around by every spike of desire or aversion, you can meet what happens with steadiness, honesty, and room to breathe."
+        "text": "Next time someone greets you—or you sit down with a mug of coffee, a glass of water, or a meal—try noticing what script you're running in your head. You don't have to manufacture a profound feeling; simply meeting the moment as it is, without rushing past it, is already a start."
       },
       {
         "type": "heading",
@@ -829,95 +871,105 @@
       },
       {
         "type": "paragraph",
-        "text": "This progression from settled attention to clear seeing and letting go draws from early Buddhist teachings on insight and liberation:"
+        "text": "The motif of Joshu asking newcomers whether they have been there before and offering a cup of tea comes from early Chan/Zen literature recording his teachings:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Upanisa Sutta (SN 12.23 — \"Supported by Conditions\")",
-        "body": "Traces how right concentration supports knowing and seeing things as they really are, which in turn leads to disenchantment/letting go, dispassion, and liberation."
+        "title": "The Recorded Sayings of Zen Master Joshu (Zhaozhou Zhenji Chanshi Yulu)",
+        "body": "Preserves the well-known exchange in which Joshu asks visitors whether they have been there before and invites them to have a cup of tea regardless of their reply."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Saḷāyatana-vibhaṅga Sutta / Discourses on Clear Knowing (MN 137 & SN 22.59)",
-        "body": "Highlights seeing feelings, mental states, and the five aggregates as impermanent and conditioned rather than clinging to them as a permanent self."
+        "title": "Book of Serenity (Congrong Lu, Case 18)",
+        "body": "A classic Chan koan collection that features Joshu's \"Have a cup of tea\" exchange and explores how ordinary, unforced responses cut through intellectual fixation."
       }
     ]
   },
   {
     "id": 9,
-    "title": "Conditioned Grasping",
-    "summary": "How conditioned habits link triggers, feelings, and desire into tight grasping—and how clear seeing opens space to loosen the hold in everyday life.",
+    "title": "Ryōkan and the Thief in the Hut",
+    "summary": "How Edo-period Zen hermit Ryōkan met a night burglar with disarming generosity and found peace in having almost nothing to guard.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "From Clear Seeing to Conditioned Loops"
+        "text": "Clinging to Things We Barely Need"
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we looked at how clear seeing separates raw experience from automatic stories and shows that nothing happens in isolation. When you look closely at why old reactions repeat so reliably, you start seeing conditioned grasping: how past conditioning shapes present reactions and pulls us into tight gripping."
+        "text": "In the last lesson, we saw how Zen master Joshu cut through expectations and spiritual labels with a plain offer of tea, meeting whatever was right in front of him without putting on a show. Once you stop treating everyday moments as auditions or riddles, another subtle habit comes into view: how tightly we hold onto possessions, comfort, and the feeling of having enough."
       },
       {
         "type": "paragraph",
-        "text": "In everyday life, habits rarely lock in all at once. They link together step by step—often moving so fast that a passing moment turns into a whole wave of stress before we even notice, setting up the broader conditional pattern we examine formally in Dependent Arising."
+        "text": "Most of us build quiet fortresses around what we own—checking locks, worrying about loss, and assuming our peace of mind depends on keeping our belongings intact and our options open. Even small losses can feel sharp when we wrap our sense of security inside them."
+      },
+      {
+        "type": "paragraph",
+        "text": "In rural Echigo during Japan's Edo period, a Zen hermit named Ryōkan lived at the opposite extreme. Known for his gentle humor, poetry, and love of children, he lived in a tiny, nearly bare hut at the foot of Mount Kugami—carrying almost nothing and needing very little to feel at ease."
       },
       {
         "type": "heading",
-        "text": "How Conditioned Grasping Takes Hold"
+        "text": "A Night Visitor Finds an Empty Room"
       },
       {
         "type": "paragraph",
-        "text": "Think about checking your phone, getting a sharp email, or hearing an offhand remark. A spark of sensory contact brings up a pleasant, unpleasant, or neutral feeling tone. Right there, conditioned patterns step in: wanting more of what feels good, pushing away what feels uncomfortable, or zoning out when things feel flat."
+        "text": "One evening, a thief slipped into Ryōkan's hut under cover of darkness, expecting to find money, fine robes, or something worth carrying away."
       },
       {
         "type": "paragraph",
-        "text": "When that pull goes unexamined, desire hardens into grasping—holding onto a mood, an outcome, a self-image, or a grievance as if our peace depends on locking it in."
+        "text": "Ryōkan was already there in the dim room, quietly watching him search the corners. There were no chests of gold, no stacked silks, and no valuables tucked away—only a few worn odds and ends and a single thin blanket."
+      },
+      {
+        "type": "paragraph",
+        "text": "Realizing the hut had almost nothing to steal, the thief started to slip out empty-handed, frustrated and caught off guard."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ryōkan called out softly to stop him. \"You've come a long way to visit me,\" Ryōkan said. \"You shouldn't go away empty-handed. Please take this.\" He held out the quilt or blanket he used to keep warm at night."
       },
       {
         "type": "heading",
-        "text": "Links in the Chain of Grasping"
+        "text": "Why Having Less Leaves Room to Breathe"
       },
       {
         "type": "paragraph",
-        "text": "Watching how conditioned reactions build makes it easier to spot where the loop gains momentum:"
+        "text": "The thief grabbed the blanket and hurried out into the night, while Ryōkan sat down by the open window or doorway. Looking out at the moonlight pouring over the ground, he famously remarked—or wrote in verse—that the poor thief had at least left him the moon."
+      },
+      {
+        "type": "paragraph",
+        "text": "Stories of Ryōkan are often told with a wink, yet they point to a very real shift in how we relate to what we have:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Past Conditioning Shapes the Lens",
-        "body": "Old habits, expectations, and emotional grooves tilt how we interpret a moment before we even step back."
+        "title": "Lightness Over Clutter",
+        "body": "When you don't pile up possessions or status symbols to prove your worth, there is far less weight to carry and far less to guard."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Feeling Tones Trigger a Pull",
-        "body": "A pleasant or unpleasant feeling often sparks an automatic urge to chase, fix, avoid, or defend."
+        "title": "Meeting Loss Without Panic",
+        "body": "Realizing that your steadiness doesn't vanish when a comfort or possession goes missing takes away much of the fear that drives constant grasping."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Craving Turns Into Grasping",
-        "body": "Wanting or resisting shifts from a passing urge into white-knuckle holding—clinging to roles, opinions, outcomes, or resentment."
-      },
-      {
-        "type": "numbered_card",
-        "number": "4",
-        "title": "Grasping Feeds Future Loops",
-        "body": "Tight holding leaves the mind tense and reactive, making the next trigger even more likely to spark another round."
+        "title": "Simple Joy Right Here",
+        "body": "Ordinary, unpurchased moments—quiet evenings, fresh air, a shared laugh, or time outdoors—become rich enough when we aren't distracted by wanting more."
       },
       {
         "type": "heading",
-        "text": "Loosening the Grip in Everyday Life"
+        "text": "Bringing It Home to Everyday Stuff"
       },
       {
         "type": "paragraph",
-        "text": "Breaking a conditioned loop doesn't require forcing your mind to go blank. Often, the biggest shift comes from catching the link right between a feeling tone and the urge to grasp—pausing for one breath, naming what is actually happening, and refusing to treat every impulse as an order."
+        "text": "You don't have to move into a mountain hut or give away everything you own to test Ryōkan's perspective. In daily life, we often spend hours stressing over gadgets, clutter, minor dents, or things we feel we're missing out on."
       },
       {
         "type": "paragraph",
-        "text": "Even small pauses change the pattern. Over time, seeing how conditioned grasping works helps you meet triggers with more steadiness, less self-blame, and real room to choose how you respond."
+        "text": "Next time you feel a spike of worry over losing something—or a pull to buy or hold onto more than you need—pause and ask what that thing is actually doing for your peace of mind. Letting go of even a little unnecessary grip can leave surprising breathing room right where you are."
       },
       {
         "type": "heading",
@@ -925,95 +977,113 @@
       },
       {
         "type": "paragraph",
-        "text": "This look at conditional links, craving, and grasping draws from early Buddhist teachings on causation and liberation:"
+        "text": "The anecdote of Ryōkan offering his blanket to a burglar and appreciating the moon afterward is one of the best-known stories from his life and Zen folklore:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Mahānidāna Sutta (DN 15 — \"The Great Discourse on Causation\")",
-        "body": "Explores how feeling, craving, and clinging/grasping (upādāna) bind together in human experience and how understanding their conditionality loosens that hold."
+        "title": "Traditional Biographical Accounts and Anecdotes of Ryōkan (Ryōkan-den / Early Zen Stories)",
+        "body": "Recounts Ryōkan's simple hermit life in Echigo, the nighttime visit from a thief finding almost nothing, Ryōkan's gift of his bedding, and his reflection on the moon."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Nidāna Saṁyutta (SN 12 — Connected Discourses on Causation)",
-        "body": "Presents conditional arising (paṭicca samuppāda) as a practical map of how conditioned states give rise to one another—and how ending craving and grasping brings release."
+        "title": "Collected Poems of Ryōkan",
+        "body": "Reflects the broader themes of poverty, solitude, non-attachment, and quiet delight in nature and everyday simplicity that characterize his teachings."
       }
     ]
   },
   {
     "id": 10,
-    "title": "Letting Go of Grasping",
-    "summary": "How tight holding turns ordinary change into inner strain—and how clear seeing and steady attention help you let go of grasping in everyday life.",
+    "title": "Bankei and the Unborn Mind",
+    "summary": "How Edo-period Zen master Bankei Yōtaku pointed ordinary people to the 'Unborn'—the natural, unforced awareness already clear before overthinking and self-judgment step in.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "Where Grasping Shows Up Most"
+        "text": "Fighting What Is Already There"
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we looked at how conditioned habits link feeling tones, craving, and tight grasping into repeating loops. One of the clearest places to spot grasping in action is whenever something shifts—a plan falls through, a routine changes, a relationship takes a new shape, or a comfortable phase comes to a close."
+        "text": "In the last lesson, we saw how Ryōkan met a night burglar with calm generosity and found freedom in having almost nothing to guard. Letting go of external clutter makes life lighter, yet even in a quiet room, our minds can still stir up tension from the inside out."
       },
       {
         "type": "paragraph",
-        "text": "Change itself is part of how life moves. Letting go of grasping starts when we notice how much extra strain comes from trying to lock shifting conditions into place."
+        "text": "A flash of anger, an anxious loop, an old memory, or an uninvited urge can show up out of nowhere. When that happens, our instinct is often to argue with the thought, scold ourselves for having it, or strain to force our mind blank—turning a passing mental ripple into a full-blown struggle."
       },
       {
         "type": "heading",
-        "text": "Practical Care vs. Holding On Tight"
+        "text": "A Flare-Up of Temper in the Hall"
       },
       {
         "type": "paragraph",
-        "text": "Letting go of grasping does not mean becoming passive, careless, or indifferent to outcomes. Preparing for a trip, keeping promises, or taking care of your health is sensible, grounded care."
+        "text": "In seventeenth-century Japan, hundreds of ordinary people—farmers, merchants, samurai, and monks—crowded into a hall to hear Zen master Bankei Yōtaku speak in plain, everyday Japanese rather than lofty Zen riddles."
       },
       {
         "type": "paragraph",
-        "text": "Grasping is the inner push to force a fixed outcome—the quiet demand that says, \"This has to stay just like this,\" or \"I cannot handle things if they move.\" When conditions shift anyway, that tight grip turns a normal transition into a tug-of-war."
+        "text": "After the talk, a troubled listener stepped forward, stiff with frustration. \"Master,\" they said, \"every time a surge of temper hits me, it feels like my peace is ruined on the spot. How do I stamp anger out—or stop my mind from ever conjuring it up in the first place?\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Bankei looked at them calmly and asked, \"Right now, when you aren't angry, do you have anger sitting in your pocket waiting to pull out?\""
+      },
+      {
+        "type": "paragraph",
+        "text": "\"No,\" the listener admitted. \"It just flares up out of nowhere.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "\"Exactly,\" Bankei said. \"You didn't plan that flare-up ahead of time, and it isn't a permanent fixture. When a spark of irritation shows up and you don't fan the flames or scold yourself for having it, it doesn't have to run the whole show.\""
       },
       {
         "type": "heading",
-        "text": "Practical Ways to Let Go of Grasping"
+        "text": "What Bankei Meant by the \"Unborn\""
       },
       {
         "type": "paragraph",
-        "text": "Releasing grasping gets clearer when you catch a few everyday patterns in real time:"
+        "text": "When Bankei spoke of the \"Unborn\" (fushō), he wasn't pointing to a mystical fog or a rare trance earned through years of strain. He meant the simple, clear awareness that isn't \"born\" out of our deliberate effort, plans, or self-talk—and doesn't get \"born\" into a crisis just because a passing thought or mood shows up."
+      },
+      {
+        "type": "paragraph",
+        "text": "You can spot it in ordinary moments: when a bird calls outside and you hear it before you even name it, when someone speaks in the next room and you take in the words effortlessly, or when a flash of irritation passes through without you turning it into a war. Thoughts, moods, and impulses are \"born\" and pass away depending on conditions—like clouds drifting across the sky—whereas that basic, unforced capacity to notice and respond clearly is already functioning right now."
+      },
+      {
+        "type": "heading",
+        "text": "Why Dropping the Inner Fight Changes the Weather"
+      },
+      {
+        "type": "paragraph",
+        "text": "When you treat every passing thought or mood as a personal failure or an enemy to defeat, you keep your nervous system wound tight. Bankei's approach invites a different stance:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Spot Rigid Demands",
-        "body": "Notice when you are treating a shifting mood, role, plan, or arrangement as if it were permanent and under your control."
+        "title": "Not Every Thought Needs a Fight",
+        "body": "An uninvited mood, worry, or impulse is a passing event in the mind, not an order you have to obey or a verdict on who you are."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Name the Shift Honestly",
-        "body": "Acknowledge what is changing or ending—whether big or small—without brushing it aside or turning it into a catastrophe."
+        "title": "Resting in What Is Already Working",
+        "body": "You don't have to build clarity from scratch when a calm, clear awareness is already noticing what's happening in the moment."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Drop Extra Story-Fuel",
-        "body": "Watch for added tension from blame, regret, or worst-case forecasting, and bring attention back to what is actually present right now."
-      },
-      {
-        "type": "numbered_card",
-        "number": "4",
-        "title": "Hold What Matters With an Open Hand",
-        "body": "Care deeply about people, work, and values while remembering that conditioned things change as conditions shift."
+        "title": "Plain Language Over Jargon",
+        "body": "Keeping practice simple and honest—seeing what is actually there without dressing it up in complicated theories—makes it easier to apply in real life."
       },
       {
         "type": "heading",
-        "text": "Steadiness When Letting Go"
+        "text": "Bringing It Home to Everyday Thoughts"
       },
       {
         "type": "paragraph",
-        "text": "Letting go of grasping does not always happen in one dramatic leap. Often it starts with a small release—unclenching the jaw, softening a rigid expectation, or stepping back from a mental replay—so you are no longer burning energy fighting what has already moved."
+        "text": "You don't need a crowded lecture hall or a quiet mountain retreat to test Bankei's point. In ordinary days, a sharp tone in a message, a lingering worry, or a sudden wave of impatience can trigger an automatic second wave of self-criticism."
       },
       {
         "type": "paragraph",
-        "text": "Over time, letting go of grasping makes room for steadier footing. Even when external circumstances keep shifting, an open, unforced stance gives you space to respond clearly."
+        "text": "Next time a prickly thought or mood shows up, pause before arguing with it or judging yourself for having it. Simply notice that the thought is there, let it pass without feeding it extra fuel, and see what shifts when you stop fighting your own mind."
       },
       {
         "type": "heading",
@@ -1021,131 +1091,113 @@
       },
       {
         "type": "paragraph",
-        "text": "This look at letting go of grasping amid change draws from early Buddhist teachings on impermanence and release:"
+        "text": "Bankei's emphasis on the \"Unborn\" (fushō), plain everyday speech, and letting passing mental states settle without force comes from early records of his sermons and talks:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Anicca Sutta / Discourses on Impermanence (SN 22 & SN 35)",
-        "body": "Highlights how conditioned phenomena—including bodily states, feelings, perceptions, mental formations, and sense experiences—are impermanent and subject to change."
+        "title": "Recorded Sermons and Talks of Bankei Yōtaku (Bankei Zen / The Unborn)",
+        "body": "Preserves Bankei's plain-spoken teachings to laypeople and monastics on the \"Unborn,\" natural clarity, and working with anger, habits, and passing thoughts without strain."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Dhammacakkappavattana Sutta (SN 56.11 — \"Setting the Wheel of Dhamma in Motion\")",
-        "body": "Connects the insight that whatever arises is subject to cessation with letting go of craving and grasping."
+        "title": "Edo-Period Zen Biographical Records of Bankei",
+        "body": "Document his life, public talks across Japan, and practical guidance aimed at helping ordinary people recognize clarity in everyday life."
       }
     ]
   },
   {
     "id": 11,
-    "title": "Dependent Arising",
-    "summary": "How people take shape through linked conditions rather than existing as fixed, standalone selves—and how seeing that conditional makeup brings clarity and flexibility in daily life.",
+    "title": "Milarepa and the Stone Towers",
+    "summary": "How Tibetan yogi Milarepa faced deep regret over past harm, endured grueling stone-tower trials with his teacher Marpa, and transformed bitterness into compassion and perseverance.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "Why Fixed Views of People Fall Short"
+        "text": "Carrying Regret Without Quitting"
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we examined how letting go of grasping eases the strain of change. In daily life, it is easy to treat yourself and other people as if you are fixed, self-contained entities with no moving parts. Statements like \"I am just a short-tempered person,\" \"They are simply difficult,\" or \"That is just how I am wired\" treat a shifting person or pattern as a permanent, standalone fact."
+        "text": "In the last lesson, we saw how Bankei pointed ordinary people to the \"Unborn\"—the natural, unforced awareness already clear before overthinking and self-judgment step in. Letting go of inner battles makes space for clarity, yet sometimes the heaviest weight isn't a passing mood in the room—it's what we carry from the past."
       },
       {
         "type": "paragraph",
-        "text": "Viewing people as fixed or self-contained creates two predictable problems:"
-      },
-      {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "Change Feels Out of Reach",
-        "body": "When a person's mood, habit, or role is treated as a static trait, growth or shifts in behavior look unlikely or unnatural."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "Reactions Run Without Context",
-        "body": "Treating someone's reaction as a permanent identity makes it easy to miss what conditions actually shaped that moment."
+        "text": "Most of us have moments we wish we could rewind: a sharp word we can't take back, a choice made out of hurt or pride, or a stretch of time we feel we wasted. Left alone, regret can turn into a heavy stone that convinces you it's too late to change or too hard to keep going."
       },
       {
         "type": "heading",
-        "text": "How People Are Shaped by Dependent Arising"
+        "text": "A Heavy Burden at Marpa's Door"
       },
       {
         "type": "paragraph",
-        "text": "Dependent arising (paṭicca samuppāda) explains how conditioned events—including how a person feels, thinks, and acts in a given moment—take shape: when this is present, that comes to be; when this is absent, that does not come to be. A person is not a sealed-off core operating outside cause and effect; what shows up in a person's experience and behavior is assembled out of ongoing, shifting conditions."
+        "text": "In eleventh-century Tibet, a young man named Milarepa arrived at Marpa's settlement haunted by what he had done in his youth. Driven by grief and bitterness after his family was mistreated, he had lashed out with destructive retaliation—ruining neighbors' crops and livelihoods, escalating a bitter feud that hurt innocent people, and leaving himself trapped inside deep remorse."
       },
       {
         "type": "paragraph",
-        "text": "In ordinary human life, those conditional links show up clearly:"
+        "text": "\"I have brought great harm upon others,\" Milarepa told Marpa, bowing low with an aching chest. \"Please give me teachings that will free me from this weight.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Marpa didn't offer soothing words or wipe the slate clean on the spot. Looking at Milarepa directly, he said, \"If you want real teachings, first build me a round stone tower here on this slope—by yourself, with no help from anyone else.\""
+      },
+      {
+        "type": "heading",
+        "text": "Building and Tearing Down the Towers"
+      },
+      {
+        "type": "paragraph",
+        "text": "At dawn the next morning, Milarepa began hauling heavy rocks up the hillside, fitting stone against stone until his hands bled and his shoulders burned. Whenever the tower rose a few courses higher, Marpa would walk by, shake his head, and say, \"I never told you to build a round tower here. Tear it down and carry every stone back where you found it.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "One week it was a round tower; the next, a square one or a half-moon shape. Time after time, Milarepa stacked stones until his back ached and his skin split open, only to hear Marpa order him to dismantle the wall and haul the rock back down."
+      },
+      {
+        "type": "paragraph",
+        "text": "One afternoon, exhausted and raw-handed, Milarepa stood looking at a half-finished wall as Marpa's wife Damema quietly brought him food and water. \"Why does he make me tear down everything I build?\" Milarepa asked, his voice tight with doubt and frustration. \"Am I being rejected for what I did in the past?\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Damema looked at him gently and urged him to keep his heart steady, while Marpa continued to refuse shortcuts. Over months of grueling labor, Milarepa's old pride, impatience, and self-pity began to wear down rock by rock—and when Marpa finally gave him teachings and sent him into mountain caves to practice with single-minded grit, that heavy remorse transformed into deep compassion and freedom."
+      },
+      {
+        "type": "heading",
+        "text": "Why Hard Growth Changes What We Carry"
+      },
+      {
+        "type": "paragraph",
+        "text": "Milarepa's story isn't about punishing yourself forever; it's about what happens when we refuse to stay stuck in bitterness or bail out the moment growth gets hard:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Background Conditions Shape Readiness",
-        "body": "Sleep, fatigue, hunger, stress, past habits, and current pressures set a person's baseline before a single word is spoken."
+        "title": "Regret Can Become a Compass",
+        "body": "Painful mistakes don't have to lock you in shame—they can sharpen your care, honesty, and resolve to act differently going forward."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Contact Sparks a Feeling Tone",
-        "body": "A comment, task, memory, or situation meets awareness and brings up a pleasant, unpleasant, or neutral feeling tone."
+        "title": "Perseverance Through Setbacks",
+        "body": "Real change rarely moves in a straight line; staying steady when effort feels repetitive or unrewarded builds quiet resilience."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Reactions Link Into Loops",
-        "body": "Without a pause, a feeling tone can feed wanting, defensiveness, or tight holding, turning a passing moment into a longer chain of strain."
-      },
-      {
-        "type": "numbered_card",
-        "number": "4",
-        "title": "Changing Conditions Shift the Person's State",
-        "body": "When supporting conditions change—such as getting rest, lowering pressure, or clarifying a misunderstanding—the chain loses momentum and the person's response shifts."
+        "title": "Patience Over Bitterness",
+        "body": "Holding onto old resentment keeps the past alive in the present, while patient practice loosens its grip over time."
       },
       {
         "type": "heading",
-        "text": "Applying This to Yourself and Others"
+        "text": "Bringing It Home to Tough Work"
       },
       {
         "type": "paragraph",
-        "text": "You can test how dependent arising shapes people directly in everyday situations:"
-      },
-      {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "Spot the Fixed Label",
-        "body": "Notice when you are treating your own mood or another person's behavior as a permanent, unchangeable label."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "Name the Active Conditions",
-        "body": "Ask what is present right now—fatigue, time pressure, noise, prior strain, or a recent exchange."
-      },
-      {
-        "type": "numbered_card",
-        "number": "3",
-        "title": "Track Shifts Across Time and Context",
-        "body": "Watch how the same person—including yourself—responds differently when rested, supported, or in a calmer setting."
-      },
-      {
-        "type": "numbered_card",
-        "number": "4",
-        "title": "Respond to Current Conditions",
-        "body": "Act on what is actually present now rather than bracing around a fixed label or assuming nothing can shift."
-      },
-      {
-        "type": "heading",
-        "text": "Practical Clarity Without Excuses"
+        "text": "You don't need to stack stone towers in the Himalayas to feel the pull of Milarepa's story. In ordinary life, it shows up whenever you're repairing a strained relationship, breaking an old habit, or sticking with a difficult project after early setbacks."
       },
       {
         "type": "paragraph",
-        "text": "Seeing people through dependent arising does not erase real feelings, personal responsibility, or real consequences. Fatigue still calls for rest; commitments still call for follow-through; harmful behavior still calls for clear boundaries and care."
-      },
-      {
-        "type": "paragraph",
-        "text": "What changes is how rigidly you lock yourself or others into fixed boxes. Recognizing that how we feel and act depends on changing conditions gives you clearer judgment, fairer perspective, and steadier room to adapt as conditions move."
+        "text": "Next time regret or frustration makes you want to throw your hands up, pause and ask what one honest, steady step looks like today. You can't erase yesterday in an afternoon, but you can keep laying the next stone with care."
       },
       {
         "type": "heading",
@@ -1153,87 +1205,113 @@
       },
       {
         "type": "paragraph",
-        "text": "This look at how people and experiences are shaped by dependent arising draws from early Buddhist teachings:"
+        "text": "The account of Milarepa's early sorrow, his demanding training under Marpa, and his eventual transformation comes from classical Tibetan biographical traditions:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Kaccānagotta Sutta (SN 12.15 — \"Right View\")",
-        "body": "Examines how everyday views often swing between treating things as existing permanently or ceasing into nothingness, and points instead to conditioned arising and cessation."
+        "title": "The Life of Milarepa (Milarepa'i rnam thar)",
+        "body": "Recounts Milarepa's youth, his remorse over past harm, his trials building and dismantling stone towers with Marpa, and his long years of dedicated practice."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Nidāna Saṁyutta (SN 12 — Connected Discourses on Causation)",
-        "body": "Sets out dependent arising (paṭicca samuppāda)—when this is, that is—and shows how conditioned links form, shift, and unwind."
+        "title": "The Hundred Thousand Songs of Milarepa (Milarepa'i mgur 'bum)",
+        "body": "Collects Milarepa's sung teachings reflecting on perseverance, letting go of bitterness, and compassion born through hardship."
       }
     ]
   },
   {
     "id": 12,
-    "title": "Three Modes of Dependence",
-    "summary": "An analytical breakdown of causal dependence, mutual dependence, and dependence by concept—showing how different forms of reliance operate without requiring a fixed, standalone essence.",
+    "title": "Kisa Gotami and the Mustard Seed",
+    "summary": "How a grieving mother's search for a mustard seed from a house untouched by death helped her see impermanence and connect with others in ordinary sorrow.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "Why One Kind of Dependence Isn't Enough"
+        "text": "When Grief Makes Us Feel Completely Alone"
       },
       {
         "type": "paragraph",
-        "text": "In the previous lesson, we examined how dependent arising shows that human moods, habits, and reactions take shape through linked conditions rather than standalone selves. In analytical theory, however, calling something \"dependent\" can mean more than one thing. Treating every form of dependence as simple cause-and-effect leaves out relational categories and mental labeling."
+        "text": "In the last lesson, we saw how Milarepa worked through deep regret and grueling setbacks, turning old bitterness into steadiness and compassion over time. Hard growth tests our endurance, yet few things knock the wind out of us quite like sudden loss or deep grief."
       },
       {
         "type": "paragraph",
-        "text": "Breaking dependence into three distinct modes—causal dependence, mutual dependence, and dependence by concept—gives a sharper analytical framework for testing why phenomena remain fluid and why nothing stands as an isolated, self-sufficient core."
+        "text": "When something precious is lost—a loved one, a relationship, a health baseline, or a chapter we counted on—it is easy to feel stranded in an island of pain. We can start acting as though nobody else could possibly understand how heavy it feels, or as though reality made a special mistake just for us."
+      },
+      {
+        "type": "paragraph",
+        "text": "In early Buddhist stories, a young woman named Kisa Gotami knew that shock firsthand. After losing her only child, she was overwhelmed with grief and disbelief, carrying her child from door to door in hopes of finding someone who could bring him back."
       },
       {
         "type": "heading",
-        "text": "The Three Modes of Dependence"
+        "text": "A Simple Task With a Hidden Catch"
+      },
+      {
+        "type": "paragraph",
+        "text": "People tried to tell her gently that nothing could be done, while a few pointed her toward the Buddha, thinking he might help her find solid ground. Desperate and hoping for a miracle, Kisa Gotami approached him and asked for medicine or a remedy to restore her child."
+      },
+      {
+        "type": "paragraph",
+        "text": "Instead of arguing with her grief or lecturing her on philosophy, the Buddha gave her a concrete, everyday errand. Go back into the town, he told her, and bring back a single mustard seed—from a household where no one has ever died."
+      },
+      {
+        "type": "paragraph",
+        "text": "To Kisa Gotami, that sounded easy enough. Mustard seeds were everywhere in kitchens and pantries, and she set off right away, hopeful that she would be back in no time."
+      },
+      {
+        "type": "heading",
+        "text": "Walking From Door to Door"
+      },
+      {
+        "type": "paragraph",
+        "text": "At the first house, people were eager to help and offered her a handful of mustard seeds. \"Has anyone ever died in this family?\" she asked. \"Oh, yes,\" they answered—parents, grandparents, relatives over the years. She thanked them and moved on, knowing she couldn't take that seed."
+      },
+      {
+        "type": "paragraph",
+        "text": "At the next house, the story was the same. And the next. By evening, after knocking on doors across the town, she hadn't found a single home untouched by loss. Every family had its own quiet history of grief, parting, and change."
+      },
+      {
+        "type": "paragraph",
+        "text": "Slowly, the sharp isolation of her sorrow began to shift. She wasn't the only one hurting—and impermanence wasn't a cruel exception aimed only at her; it was part of the shared fabric of human life. She laid her child to rest with care, returned to the Buddha, and began learning a steadier way to meet life as it changes."
+      },
+      {
+        "type": "heading",
+        "text": "What Shared Impermanence Opens Up"
+      },
+      {
+        "type": "paragraph",
+        "text": "Kisa Gotami's walk through town points to a quiet turning point that happens when we stop treating pain as purely private and exceptional:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Causal Dependence",
-        "body": "A state or event arises from prior and concurrent conditions across time. Sleep loss, hunger, time pressure, prior habits, or environmental shifts shape how a person reacts next; when those conditions change, the resulting state shifts as well. Causal dependence tracks diachronic conditioning rather than a static, unmoved entity."
+        "title": "Loss of Isolation",
+        "body": "Recognizing that heartache, change, and disappointment touch every life softens the feeling that you are fighting a lonely battle against the universe."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Mutual Dependence",
-        "body": "Two or more aspects are defined and sustained only in relation to each other. A teacher and student, a parent and child, a whole and its parts, or an inside and outside exist as correlative poles. Neither side stands alone as an independent origin; each depends on its counterpart to function as that relation."
+        "title": "Gentle Realism Over Denial",
+        "body": "Facing reality plainly—without forcing false cheer or pretending nothing hurts—gives you honest footing to grieve and heal."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Dependence by Concept",
-        "body": "Before a label appears, a collection of shifting parts and conditions forms an unlabeled base; when a thought or memory engages it, the mind attaches a name or identity onto that base."
+        "title": "Compassion That Widens Outward",
+        "body": "When you feel how much weight other people carry behind closed doors, patience and kindness toward others come much more naturally."
       },
       {
         "type": "heading",
-        "text": "How the Three Modes Work Together"
+        "text": "Bringing It Home to Hard Days"
       },
       {
         "type": "paragraph",
-        "text": "In real situations, all three modes of dependence can operate at once:"
+        "text": "You don't have to go searching for mustard seeds to feel the shift in Kisa Gotami's story. On hard days—when plans fall apart, a friendship strains, or stress piles up—it's easy to assume everyone else has it figured out."
       },
       {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "Same Event, Different Angles",
-        "body": "A sharp exchange in a meeting involves causal dependence (fatigue, stress, or a prior delay shaping tone), mutual dependence (speaker and listener, or leader and teammate, operating in relation), and dependence by concept (attaching a label like \"personality clash\" or \"fixed trait\" to the situation)."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "No Shortcut to Standalone Essence",
-        "body": "None of the three modes points to an independent, unchanging essence (svabhāva). Causal links shift over time, mutual roles rely on their counterpart, and conceptual labels attach onto shifting bases of conditions."
-      },
-      {
-        "type": "numbered_card",
-        "number": "3",
-        "title": "Bridge to Emptiness",
-        "body": "Distinguishing these three modes prepares the ground for analyzing emptiness (śūnyatā): things can function coherently through causes, relations, and practical concepts without possessing an inherent, self-contained core."
+        "type": "paragraph",
+        "text": "Next time you feel singled out by frustration or sorrow, take a quiet breath and remember the households down the street. You don't have to rush past your feelings, but letting yourself feel connected to the wider human story can take a little of the lonely edge off."
       },
       {
         "type": "heading",
@@ -1241,121 +1319,103 @@
       },
       {
         "type": "paragraph",
-        "text": "This analytical breakdown draws from classical Buddhist philosophy on dependent origination, relational analysis, and conceptual designation:"
+        "text": "The story of Kisa Gotami searching for a mustard seed from a home without death comes from early Buddhist commentary and verse traditions:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Mūlamadhyamakakārikā (Nāgārjuna — \"Fundamental Verses on the Middle Way\")",
-        "body": "Examines causal conditions, relational pairings, and the absence of inherent existence (svabhāva) in dependently arisen phenomena."
+        "title": "Therīgāthā Commentary (Paramatthadīpanī on the Verses of the Elder Nuns)",
+        "body": "Preserves the narrative of Kisa Gotami's bereavement, the Buddha's instruction to fetch a mustard seed from a household that has known no death, and her realization of universal impermanence."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Nidāna Saṁyutta (SN 12 — Connected Discourses on Causation)",
-        "body": "Presents dependent arising (paṭicca samuppāda) as an analytical account of how conditioned states arise and cease through dependence on conditions."
+        "title": "Dhammapada Commentary (Story of Kisāgotamī)",
+        "body": "Recounts her journey from door to door across the town, her letting go of denial, and her subsequent path as a nun and teacher."
       }
     ]
   },
   {
     "id": 13,
-    "title": "Emptiness and Inherent Existence",
-    "summary": "A theoretical analysis of inherent existence (svabhāva) and emptiness (śūnyatā)—using cosmic history, human evolution, and the conditions of modern life to test why nothing exists as a self-contained, unchanging essence while conditioned processes still operate with real consequence.",
+    "title": "Loving-Kindness and Compassion in Everyday Life",
+    "summary": "How recognizing shared sorrow and impermanence opens into grounded loving-kindness (mettā) and compassion (karuṇā)—starting with honest care for yourself and extending steady warmth and clear boundaries to others.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "The Claim of Inherent Existence"
+        "text": "Turning Shared Sorrow Into Warmth"
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we broke dependence into causal dependence, mutual dependence, and dependence by concept—showing how conditions, relations, and labels operate without pointing to a standalone core. Moving further into theory, Buddhist philosophy examines a deeper assumption built into ordinary perception: inherent existence (svabhāva)—the idea that a thing or self possesses an independent, self-sufficient, unchanging essence of its own."
+        "text": "In the last lesson, Kisa Gotami walked from door to door searching for a mustard seed from a house untouched by death, only to discover that loss and change touch every household. Recognizing that nobody escapes hardship takes away the lonely feeling that you are fighting a private battle—and it naturally softens how you look at the people around you."
       },
       {
         "type": "paragraph",
-        "text": "If something truly had inherent existence, it would not rely on prior causes, supporting conditions, or shifting context to arise, persist, or function. Testing that claim against both philosophical analysis and large-scale causal history shows why standalone essence does not hold up."
+        "text": "Once you see how much quiet weight other people carry, warmth stops feeling like a polite extra and starts feeling like a grounded way to meet the world. In early Buddhist teachings, two closely related qualities grow right out of that opening: loving-kindness (mettā), a steady wish for well-being and peace, and compassion (karuṇā), a genuine readiness to care when someone—including yourself—is hurting."
       },
       {
         "type": "heading",
-        "text": "Cosmic and Evolutionary Conditionality"
+        "text": "Starting With Yourself Without Self-Judgment"
       },
       {
         "type": "paragraph",
-        "text": "Look at the scale of conditions required for anything like a human life to appear at all:"
+        "text": "Many of us find it easier to offer patience to a friend than to give ourselves a break when we are worn down, irritable, or behind on things. Yet running yourself down with harsh self-talk usually leaves you shorter-tempered and less steady when real pressure hits."
+      },
+      {
+        "type": "paragraph",
+        "text": "Treating yourself with basic goodwill doesn't mean excusing carelessness or pretending everything is fine. It means noticing when you're tired, hurt, or stretched thin and responding with honest care rather than piling extra blame on top of what already hurts."
+      },
+      {
+        "type": "heading",
+        "text": "How Loving-Kindness and Compassion Show Up"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "The Big Bang and a ~13.8-Billion-Year Universe",
-        "body": "Cosmological evidence places the hot, dense early expansion of the universe—often called the Big Bang—roughly 13.8 billion years ago. Early hydrogen and helium cooled, gathered under gravity, ignited early stars, and forged heavier elements inside stellar cores and supernovae—elements without which rocky planets, chemistry, or biology could never form."
+        "title": "Steady Goodwill Toward Yourself",
+        "body": "Meeting your own stress, fatigue, or missteps with firm honesty and basic care instead of self-contempt."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Formation of a ~4.54-Billion-Year Earth",
-        "body": "About 4.54 billion years ago, Earth coalesced from the solar nebula alongside the Sun and early planetary bodies, gradually cooling into oceans, atmosphere, and geological cycles. Nothing about Earth's crust, water, or climate arose independently of prior stellar and planetary dynamics."
+        "title": "Patience With Imperfect People",
+        "body": "Remembering that coworkers, family members, and strangers are also navigating shifting moods, blind spots, and pressures you can't always see."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Human Evolution and Biological Descent",
-        "body": "Over millions of years on Earth, evolutionary processes — variation, selection, adaptation, and environmental shifts — shaped lineages of hominins and eventually Homo sapiens. Rather than appearing as a static, pre-existing essence, human anatomy, cognition, and culture shifted across five major leaps:\n\n• Divergence and Habitual Bipedalism (~7–2.5 Million Years Ago): After splitting from the lineage shared with chimpanzees, early hominins in shifting African environments moved toward habitual upright walking — reshaping posture, pelvis, spine, and feet while freeing the hands.\n\n• Early Stone Tools and Dispersal (~2.8–0.8 Million Years Ago): Early Homo populations developed stone tool traditions (such as Oldowan and later Acheulean tools), adjusted diets, and expanded across wider regions and climates — showing behavior and technology feeding back into survival and adaptation.\n\n• Control of Fire, Brain Expansion, and Homo sapiens (~800,000–100,000 Years Ago): More consistent control of fire, noticeable brain expansion relative to body size, longer developmental windows, and the emergence of Homo sapiens (around 300,000 years ago) alongside other hominin groups like Neanderthals and Denisovans reshaped group cooperation, foraging, and learning.\n\n• Symbolic Culture, Language, and Global Spread (~100,000–12,000 Years Ago): Ornaments, pigments, composite tools, art, and wider migration across continents reflect expanding symbolic communication and cumulative culture passed down across generations.\n\n• Agriculture, Settled Societies, and Cumulative Technology (~12,000 Years Ago to Present): Domestication of plants and animals, permanent settlements, writing, science, and complex institutions multiplied how densely humans organize and reshape their surroundings."
+        "title": "Care Paired With Clear Boundaries",
+        "body": "Compassion means wanting less harm and suffering—not sacrificing your health, honesty, or safety to keep everyone else comfortable."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Conditions Behind Modern Life",
-        "body": "Enjoying life in the modern age depends on layers of ongoing conditions stacked atop that evolutionary history: stable ecosystems and agriculture, centuries of scientific and engineering knowledge, language, social institutions, energy and communication networks, and the labor and choices of countless people past and present."
+        "title": "Small, Practical Kindness",
+        "body": "Offering a calm tone, a listening ear, a practical favor, or simply withholding a sharp remark when tensions are high."
       },
       {
         "type": "heading",
-        "text": "Why Conditionality Rules Out Inherent Existence"
+        "text": "Compassion That Doesn't Burn You Out"
       },
       {
         "type": "paragraph",
-        "text": "Tracing this chain—from cosmic expansion and planetary formation through human evolution to modern infrastructure—sharpens the theoretical case against svabhāva:"
+        "text": "Real care isn't an endless well you drain until you're bitter and resentful. When you try to fix every problem or absorb everyone else's crisis without boundaries, warmth turns into exhaustion—and exhaustion easily curdles into impatience."
       },
       {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "Dependence Excludes Self-Sufficiency",
-        "body": "Every stage relies on prior and concurrent conditions. Something that arises only when specific conditions meet cannot possess an unconditioned, self-contained essence."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "Change Excludes Static Essence",
-        "body": "Stars burn out, continents drift, hominin traits and species shift or go extinct, and technologies and cultures transform. A fixed, unchanging core cannot account for continuous transformation across billions of years."
-      },
-      {
-        "type": "numbered_card",
-        "number": "3",
-        "title": "Causality Requires Relationality",
-        "body": "Cause and effect operate precisely because states and structures are open to influence and change. If a thing were locked in an isolated, immutable essence, it could neither be shaped by conditions nor participate in causal chains."
+        "type": "paragraph",
+        "text": "Ground your care the same way you ground Right Effort: stay present to what is actually yours to do, speak and act with honesty, and step back when overextending only creates more tension. Even a brief, unhurried moment of genuine goodwill shifts the tone of a room."
       },
       {
         "type": "heading",
-        "text": "What Emptiness Means in Theory"
+        "text": "Bringing It Home to Everyday Moments"
       },
       {
         "type": "paragraph",
-        "text": "In Buddhist theory, emptiness (śūnyatā) does not mean that nothing exists, that history is fake, or that modern life is an illusion with no practical weight. Rather, it means that phenomena—from galaxies and organisms to concepts and identities—are empty of inherent, independent, self-sufficient existence (svabhāva)."
+        "text": "You don't need a formal meditation cushion or a dramatic crisis to practice loving-kindness and compassion. They show up in ordinary tension—a tense email, a tired partner, a rushed commute, or a quiet evening when you feel worn out."
       },
       {
         "type": "paragraph",
-        "text": "This theoretical framing keeps two distinctions clear:"
-      },
-      {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "Empty of Inherent Essence, Full of Causal Function",
-        "body": "Lacking a standalone essence does not stop conditions from producing real effects. Evolutionary pressures, physical laws, and modern social systems still operate with tangible consequences."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "Conventional Reality vs. Ultimate Analysis",
-        "body": "In frameworks like the Two Truths, conventional categories (such as \"Earth,\" \"evolution,\" \"person,\" or \"modern life\") remain valid and useful for practical reasoning and communication, while theoretical analysis checks whether those categories possess an ultimate, self-existent core."
+        "text": "Next time someone's frustration rubs you the wrong way—or you catch yourself being harsh on your own mistakes—pause for one breath and ask: What would a steadier, kinder response look like right here? You don't have to force warm feelings on command; simply refusing to add extra harm is already a real step forward."
       },
       {
         "type": "heading",
@@ -1363,109 +1423,107 @@
       },
       {
         "type": "paragraph",
-        "text": "This theoretical analysis of inherent existence, emptiness, and conditioned origination draws from classical Buddhist philosophy alongside modern scientific cosmology and evolutionary theory:"
+        "text": "The framing of loving-kindness (mettā) and compassion (karuṇā) as everyday qualities of care paired with steady boundaries draws from early Buddhist teachings:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Mūlamadhyamakakārikā (Nāgārjuna — \"Fundamental Verses on the Middle Way\")",
-        "body": "Analyzes svabhāva and śūnyatā, showing that dependently arisen phenomena lack inherent existence while remaining coherent within conditioned causality."
+        "title": "Karaṇīya Mettā Sutta (Sn 1.8 / Kp 9 — \"The Discourse on Loving-Kindness\")",
+        "body": "Describes cultivating an open, steady, unforced goodwill toward all living beings—much like a mother protecting an only child—while keeping conduct upright and clear."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Kaccānagotta Sutta (SN 12.15 — \"Right View\")",
-        "body": "Examines conditioned arising and cessation as a middle path distinct from views of permanent existence or absolute non-existence."
-      },
-      {
-        "type": "numbered_card",
-        "number": "3",
-        "title": "Modern Cosmology and Evolutionary Biology",
-        "body": "Establishes the ~13.8-billion-year cosmic timeline from the early hot dense universe, the ~4.54-billion-year formation of Earth, and hominin and Homo sapiens evolution as interconnected causal processes."
+        "title": "Brahmavihāra Teachings in the Early Discourses (such as MN 99 and DN 13)",
+        "body": "Presents loving-kindness and compassion alongside equanimity and sympathetic joy as practical attitudes that steady the heart and reduce ill will in daily life."
       }
     ]
   },
   {
     "id": 14,
-    "title": "The Six Perfections",
-    "summary": "How the eighth-century scholar-monk Śāntideva mapped the six perfections (pāramitās)—showing how everyday habits of giving, ethics, patience, effort, concentration, and wisdom work together as a practical and theoretical path.",
+    "title": "From Small Bands to Global Cooperation",
+    "summary": "How recognizing shared vulnerability and practicing everyday kindness connects to the long story of human cooperation—from our divergence from a common ape ancestor and early cooperative caregiving to cities, institutions, and global networks today.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "A Reputation Nobody Expected"
+        "text": "Turning Inner Care Into Shared Survival"
       },
       {
         "type": "paragraph",
-        "text": "At the monastic university of Nālandā in eighth-century India, Śāntideva had a bit of an image problem. To many of his peers, he looked like someone who barely participated in the usual routines: he ate quietly, slept a lot, and didn't show off his debating skills or scholarly brilliance. Some figured he wasn't taking the rigorous training seriously at all."
+        "text": "In the last lesson, we explored how recognizing shared sorrow and impermanence opens into loving-kindness (mettā) and compassion (karuṇā). Starting with honest care for yourself makes it easier to extend steady warmth and clear boundaries to others. That shift isn't just a gentle ideal; it taps into one of the oldest survival strengths of our species."
       },
       {
         "type": "paragraph",
-        "text": "Eventually, his fellow monks decided to put him on the spot. They invited him to give a public discourse—expecting either a routine talk or a stumble—while secretly hoping he might surprise them. When Śāntideva took the seat and asked whether they wanted something familiar or something new, they asked for something new. He then recited verse after verse of what became the Bodhicaryāvatāra (Guide to the Bodhisattva's Way of Life), turning their skepticism on its head with a clear-eyed, deeply structured guide to transforming reactive habits."
+        "text": "Millions of years ago, our hominin ancestors split from a shared lineage with modern great apes (such as chimpanzees and bonobos). Changing African landscapes opened up more varied woodland and savanna habitats, pushing early hominins to adapt in new ways."
+      },
+      {
+        "type": "paragraph",
+        "text": "Walking upright on two legs (bipedalism) freed our hands for carrying food, tools, and infants. At the same time, upright posture narrowed the birth canal, setting the stage for babies born helpless with rapidly growing brains."
+      },
+      {
+        "type": "paragraph",
+        "text": "Because infants needed years of care and food supplies could be unpredictable, going it alone became increasingly risky. Groups who shared food, watched over vulnerable young, and worked together stood a far better chance of surviving."
       },
       {
         "type": "heading",
-        "text": "Why Starting With Habits Beats Waiting for Perfection"
+        "text": "How Human Cooperation Evolved"
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we examined how conditionality rules out inherent existence (svabhāva) while leaving causal processes intact. Śāntideva's approach is remarkably down-to-earth: how do you actually train a restless, self-protective mind day to day?"
-      },
-      {
-        "type": "paragraph",
-        "text": "His answer is that you don't fix a deeply conditioned habit by lecturing yourself or waiting for a sudden breakthrough. You build six connected qualities—the Six Perfections (pāramitās)—that counter specific reactive patterns and reinforce one another over time."
-      },
-      {
-        "type": "heading",
-        "text": "Śāntideva's Six Connected Gears"
+        "text": "Human cooperation didn't stay frozen in small primate troops or early family bands. Over millions of years, our ability to work together scaled up in stages—each bringing new strengths and new friction:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Generosity (Dāna — Loosening the Hoard)",
-        "body": "Most of us hold tight—to time, attention, credit, or possessions—as if gripping harder makes us safer. Generosity practices letting go without keeping score or boosting your own ego."
+        "title": "From Ape Ancestors to Cooperative Bands",
+        "body": "Our closest living great ape relatives typically raise offspring largely through maternal care alone and compete intensely over status and food. By contrast, the human lineage took a distinct evolutionary turn toward cooperative breeding (allomaternal care)—sharing feeding, carrying, and childcare across kin and helpers. Paired with shared intentionality—forming joint attention, sharing mental states, and pursuing common goals together—early hominins and Homo sapiens built deeper trust, passed down toolmaking and survival skills, and relied on mutual aid when fortunes turned."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Ethical Discipline (Śīla — Clearing the Ground)",
-        "body": "Harsh words, dishonesty, and careless actions create inner strain and regret that pull attention off balance. Steady, non-harming conduct gives your mind a clean baseline instead of forcing you to clean up fallout."
+        "title": "Farming, Villages, and Larger Communities",
+        "body": "As humans settled into farming villages and growing towns, cooperation had to stretch beyond close family and small foraging circles. Sharing water, storing grain, building shelter, and dividing labor made larger communities possible—while also creating new temptations around hoarding, status, and turf."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Patience (Kṣānti — Absorbing the Shock)",
-        "body": "When someone criticizes you, plans derail, or discomfort hits, anger wants an immediate counterpunch. Śāntideva treats patience as mental discipline against reactivity—giving you room to stay clear instead of escalating conflict."
+        "title": "Shared Norms, Stories, and Cultural Scaling",
+        "body": "Brain and social-bonding limits mean close face-to-face circles only stretch so far. Humans scale cooperation far past small primate troops through culture—shared customs, promises, moral codes, exchange systems, and institutions that let strangers trust one another enough to trade, build, and live side by side."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Diligence (Vīrya — Joyful, Steady Momentum)",
-        "body": "Real effort isn't grim burnout or forcing yourself through misery. It is steady, enthusiastic engagement in what helps—pushing past laziness, discouragement, and distraction without wearing yourself out."
-      },
-      {
-        "type": "numbered_card",
-        "number": "5",
-        "title": "Meditative Concentration (Dhyāna — Gathering the Scatter)",
-        "body": "A mind pulled in ten directions at once can't see anything in focus. Concentration settles scattered energy into calm, collected attention so you can examine experience steadily."
-      },
-      {
-        "type": "numbered_card",
-        "number": "6",
-        "title": "Wisdom (Prajñā — Seeing How Things Actually Stand)",
-        "body": "Generosity, ethics, patience, effort, and concentration all need a clear lens. Wisdom examines conditionality and emptiness (śūnyatā)—seeing that things arise through conditions without fixed, standalone essences—so your effort stays grounded and free of rigid clinging."
+        "title": "Global and Digital Interdependence Today",
+        "body": "Today, your morning meal, clothes, tools, and messages pass through the hands of thousands of people across regions and time zones you will never visit. Our reach is vastly wider, yet the same everyday bottlenecks—misunderstanding, defensiveness, greed, and burnout—can still trip up cooperation in a group chat, a workplace, or a neighborhood."
       },
       {
         "type": "heading",
-        "text": "Why the Six Work Together"
+        "text": "Why Cooperation Still Needs Inner Grounding"
       },
       {
         "type": "paragraph",
-        "text": "In Śāntideva's telling, none of these six works well as a solo trick. If you practice generosity while nursing resentment, or push hard with diligence while ignoring how conditions shape your reactions, you miss the point. Ethics steadies the ground, patience keeps anger from hijacking the moment, concentration sharpens attention, and wisdom keeps the whole chain clear-eyed."
+        "text": "Bigger networks don't automatically make people wiser or kinder. When pressure rises, older evolutionary instincts—like us-versus-them thinking, dominance struggles, or knee-jerk reactivity—can hijack cooperation fast."
       },
       {
         "type": "paragraph",
-        "text": "Taken together, the Six Perfections turn abstract insight into a living sequence—showing how small, deliberate shifts in how we give, act, endure, apply effort, focus, and analyze reshape the mind from the inside out."
+        "text": "That is where inner practice meets outer life. Clear speech, fair dealing, steady attention, and compassionate boundaries make it easier to stay trustworthy when stakes are high."
+      },
+      {
+        "type": "paragraph",
+        "text": "You don't have to agree with everyone to cooperate decently. You just have to keep your own conduct clear enough that others don't have to armor up every time you speak."
+      },
+      {
+        "type": "heading",
+        "text": "Bringing It Home to Shared Spaces"
+      },
+      {
+        "type": "paragraph",
+        "text": "You don't need to solve global politics or invent a new social system to practice cooperative living today. Every shared space—a family dinner, a team project, a line at the store, or a tense neighborhood thread—is a small test of how we handle friction together."
+      },
+      {
+        "type": "paragraph",
+        "text": "Next time a group task stalls or someone's habits grate on you, pause before assuming bad faith or digging in your heels. Ask what one calm, fair, constructive move would make it easier for the people around you to work well together right now."
       },
       {
         "type": "heading",
@@ -1473,19 +1531,171 @@
       },
       {
         "type": "paragraph",
-        "text": "This look at Śāntideva and the Six Perfections draws from classical Mahāyāna literature on the bodhisattva path and philosophical analysis:"
+        "text": "This lesson weaves together early Buddhist teachings on relational care and conduct with evolutionary and historical research on human cooperation:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Bodhicaryāvatāra (Śāntideva — \"Guide to the Bodhisattva's Way of Life\")",
-        "body": "Examines ethical discipline, patience, diligence, concentration, and wisdom in detail as practical and analytical training against reactivity and grasping."
+        "title": "Early Buddhist Teachings on Community, Ethics, and Goodwill (such as the Sigālovāda Sutta, DN 31, and the Karaṇīya Mettā Sutta, Sn 1.8)",
+        "body": "Highlights how mutual care, honest speech, fairness, and unforced goodwill hold families, communities, and shared life together."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Prajñāpāramitā & Madhyamaka Tradition",
-        "body": "Pairs the perfection of wisdom (prajñā) with insight into dependent origination and the absence of inherent existence (svabhāva)."
+        "title": "Hominin Evolution, Cooperative Breeding, and Shared Intentionality (Burkart et al., 2025; Wolf & Tomasello, 2023)",
+        "body": "Examines how the human lineage diverged from other great apes through upright walking, shared caregiving (allomaternal care), and collaborative social bonding (shared intentionality), shaping human survival, learning, and prosociality."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Group Size, Cultural Norms, and Mutual Aid (de Ruiter et al., 2011; Evolutionary Anthropology and History)",
+        "body": "Explores how humans move beyond small-group constraints through cultural norms, institutions, and mutual aid—while still navigating everyday interpersonal friction."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "How Rules, Institutions, and Social Trust Solve Free-Rider Problems",
+    "summary": "How growing communities overcome the temptation to take benefits without pitching in—using clear rules, fair accountability, sīla (ethical conduct), and everyday social trust to keep shared systems working.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "When Shared Goods Meet Human Temptation"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we looked at how human cooperation scaled from small caregiving bands to sprawling cities and global networks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Working together gives everyone access to things no single person could build alone—clean water, safe roads, shared knowledge, reliable neighborhoods, and mutual support when times get rough."
+      },
+      {
+        "type": "paragraph",
+        "text": "As groups grow larger, though, a classic snag shows up: the free-rider problem. Whenever a benefit is open to everyone whether they pitch in or not, it becomes tempting to let other people do the work, pay the cost, or follow the rules while quietly coasting on their effort."
+      },
+      {
+        "type": "paragraph",
+        "text": "In Buddhist terms, free-riding is closely tied to taṇhā (craving for ease, gain, or advantage) and pamāda (heedlessness—forgetting how our choices ripple outward)."
+      },
+      {
+        "type": "paragraph",
+        "text": "If only one or two people slack off, a shared system usually absorbs it. Once enough people assume someone else will carry the load, trust unravels, contributors burn out, and the whole shared resource collapses."
+      },
+      {
+        "type": "heading",
+        "text": "Why Small Groups Don't Need Formal Rules—and Large Ones Do"
+      },
+      {
+        "type": "paragraph",
+        "text": "In a tight-knit band or small household, free-riding is hard to pull off. Everyone knows everyone else, people see who is helping and who is holding back, and your reputation affects whether others share with you tomorrow."
+      },
+      {
+        "type": "paragraph",
+        "text": "Once a community grows into hundreds, thousands, or millions of strangers, that personal visibility fades. You can walk away from someone you'll never see again, hide in a crowd, or assume your small shortcut won't make a difference."
+      },
+      {
+        "type": "paragraph",
+        "text": "To keep cooperation alive at scale, human societies developed practical guardrails that turn fragile goodwill into reliable teamwork."
+      },
+      {
+        "type": "paragraph",
+        "text": "This mirrors how the early Saṅgha and sīla (ethical training) gave communities clear shared standards to protect harmony and keep practice steady."
+      },
+      {
+        "type": "heading",
+        "text": "Four Ways Communities Keep Cooperation Working"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Clear, Shared Rules",
+        "body": "People cooperate far more willingly when expectations are spelled out plainly rather than left to guesswork. Clear agreements—from household chore charts and team norms to traffic laws and tax codes—define what pitching in actually looks like so fair-minded people don't feel taken advantage of. In early Buddhist communities, clear training guidelines and shared agreements prevented confusion, favoritism, and quiet resentment from creeping in."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Fair Monitoring and Graduated Consequences",
+        "body": "Goodwill lasts longer when communities can spot free-riding early and respond proportionally. In real-world commons—such as shared irrigation systems, fisheries, and local neighborhoods—communities thrive when they notice rule-breaking quickly and start with gentle reminders or small penalties before escalating, rather than letting resentment simmer in silence. That mirrors Right Effort and wise repair: catching unwholesome habits early and addressing friction plainly without cruelty or runaway anger."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Institutions That Coordinate Effort",
+        "body": "Institutions—like courts, local councils, neighborhood associations, unions, and public agencies—act as shared scaffolding. They pool resources, enforce agreements impartially, and handle disputes so ordinary citizens don't have to police every neighbor on their own. In the Mahāparinibbāna Sutta and Aṅguttara Nikāya, the Buddha pointed to the aparihāniya dhammā (\"conditions of welfare\" or non-decline)—such as meeting together in harmony, acting with shared purpose, and honoring established principles—as pillars that keep a community or confederacy steady rather than fractured from within."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Social Trust and Everyday Norms",
+        "body": "Rules and enforcement alone are exhausting if everyone looks for loopholes the moment nobody is watching. What holds systems together day to day is social trust—the quiet expectation that most people around you will do their fair share because honesty, reciprocity, and civic care are simply how we treat one another here. In Buddhist practice, appamāda (heedfulness), sīla (virtuous conduct), and mettā (goodwill) create that exact inner steadiness so people don't rely solely on external watchdogs to do what is right."
+      },
+      {
+        "type": "heading",
+        "text": "The Two-Way Street Between Rules and Trust"
+      },
+      {
+        "type": "paragraph",
+        "text": "Rules and social trust aren't opposites; they reinforce each other when designed well. Fair, transparent institutions reassure people that their contributions won't be wasted or exploited, which makes it easier to trust strangers and stay generous."
+      },
+      {
+        "type": "paragraph",
+        "text": "At the same time, when rules feel rigged, overly punitive, or detached from real life, people stop feeling like partners and start treating the system as an adversary."
+      },
+      {
+        "type": "paragraph",
+        "text": "Healthy cooperation depends on both: institutions worthy of trust, and individuals who choose integrity even when no one is checking."
+      },
+      {
+        "type": "paragraph",
+        "text": "From a Buddhist lens, kamma (intentional action) is always at work in how a group feels—every honest contribution or quiet shortcut shapes the climate of trust everyone else breathes."
+      },
+      {
+        "type": "paragraph",
+        "text": "Pairing mettā and karuṇā (compassion) with upekkhā (equanimity) also helps you keep showing up fairly without turning bitter when others don't pull their weight right away."
+      },
+      {
+        "type": "heading",
+        "text": "Bringing It Home to Everyday Commons"
+      },
+      {
+        "type": "paragraph",
+        "text": "You don't have to design a government or manage a public utility to see free-rider dynamics up close. They show up in every shared space—a group project at work, a shared kitchen, a neighborhood park, or an online community."
+      },
+      {
+        "type": "paragraph",
+        "text": "Next time you're part of a shared effort, notice how clarity and fairness affect everyone's willingness to chip in."
+      },
+      {
+        "type": "paragraph",
+        "text": "Doing your part reliably—and helping set clear, kind expectations when norms get fuzzy—makes it easier for everyone else to stay engaged too, turning everyday cooperation into a living reflection of the path."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This lesson brings together research in economics, political science, and evolutionary anthropology on collective action, commons governance, and social trust alongside early Buddhist teachings:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Governing the Commons (Elinor Ostrom, 1990)",
+        "body": "Demonstrates how real-world communities successfully manage shared resources without collapse through clear boundaries, locally tailored rules, mutual monitoring, and graduated sanctions."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "The Logic of Collective Action (Mancur Olson, 1965)",
+        "body": "Analyzes why large groups struggle with free-riding when individual contributions seem small relative to shared benefits, and how incentives and institutions overcome that hurdle."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Early Buddhist Perspectives on Social Harmony, Conditions of Welfare, and Civic Responsibility (such as the Aparihāniya Dhamma discourses in DN 16 and AN 7.21, the Cakkavatti-Sīhanāda Sutta, DN 26, and the Sigālovāda Sutta, DN 31)",
+        "body": "Highlights how fair governance, harmonious assembly, mutual duty, heedfulness (appamāda), and trustworthy conduct sustain stability and prevent social breakdown."
       }
     ]
   }
