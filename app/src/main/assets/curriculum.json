@@ -1,5 +1,109 @@
 [
   {
+    "id": 0,
+    "title": "Welcome to the Path — Practical Wisdom for Everyday Life",
+    "summary": "An orientation to how these twenty lessons connect classical Buddhist stories, inner steadiness, everyday habits, and human cooperation—without requiring a monastery or a rigid script.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Why This Curriculum Starts Here"
+      },
+      {
+        "type": "paragraph",
+        "text": "When people hear the word \"Buddhism\" or \"philosophy,\" they often picture distant mountaintops, mysterious riddles, or a strict list of rules meant for monks and scholars. Yet at its heart, this tradition began as a remarkably practical response to very ordinary human struggles: how we get tangled up in craving, reactivity, regret, and isolation—and how we can learn to meet life with clearer eyes and a steadier heart."
+      },
+      {
+        "type": "paragraph",
+        "text": "Across these lessons, you will meet figures ranging from Siddhartha Gautama, the Buddha of our world system, at the Deer Park to Zen cooks, hermits, Tibetan teachers, and everyday people navigating grief, anger, and shared work. You do not need prior background knowledge, special beliefs, or a quiet retreat to get value from these stories—only a willingness to test what makes sense in your own daily life."
+      },
+      {
+        "type": "heading",
+        "text": "How the Arc of These Lessons Unfolds"
+      },
+      {
+        "type": "paragraph",
+        "text": "Rather than treating inner peace and outer life as two separate worlds, this curriculum moves through four connected threads:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Seeing Clearly and Letting Go",
+        "body": "Starting with the Buddha's earliest teachings on the Middle Way, suffering, non-self, and the Eightfold Path—looking honestly at what stirs up tension inside us and what loosens its grip."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Practice Inside Ordinary Moments",
+        "body": "Moving from quiet reflection into everyday tasks, simple encounters, passing thoughts, grief, and hard work—seeing how awareness shows up while washing rice, sharing tea, or carrying setbacks."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Cooperation, Trust, and Interdependence",
+        "body": "Widening the lens from individual habits to shared spaces—how communities solve free-rider problems, build social trust, and shape one another through interlocking conditions."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Emptiness, Grounding, and Compassionate Action",
+        "body": "Exploring how insight into dependent arising and emptiness frees us from rigid views and egoic reactivity, giving rise to steady confidence and skillful action in the world."
+      },
+      {
+        "type": "heading",
+        "text": "How to Get the Most Out of Each Lesson"
+      },
+      {
+        "type": "paragraph",
+        "text": "Treat each lesson like a lens rather than a test of perfection. You don't have to overhaul your whole life in a day or force yourself to feel calm on command."
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Notice One Pattern at a Time",
+        "body": "Pick one idea—a moment of reactivity, a hurried chore, a tense conversation, or an unspoken group norm—and watch how it plays out in real time."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Skip Self-Judgment When You Slip",
+        "body": "Noticing an old habit or an impatient response isn't a failure; it is the exact moment you have room to choose differently next time."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Keep What Works, Test the Rest",
+        "body": "Let the stories and frameworks prove their usefulness through honest observation in your own relationships, work, and inner weather."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Approach"
+      },
+      {
+        "type": "paragraph",
+        "text": "This introductory overview previews the early Buddhist discourses, Zen and Tibetan teachings, and collaborative insights explored across the full series:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Early Buddhist Discourses (Pāli Nikāyas / Āgamas)",
+        "body": "Foundational teachings on the Middle Way, ethical conduct (sīla), mindfulness, loving-kindness (mettā), dependent arising (paṭiccasamuppāda), and wise engagement with conflict."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Zen, Tibetan, and Madhyamaka Traditions",
+        "body": "Later reflections on everyday practice, non-duality of action and awareness, compassion, dependent arising and emptiness (śūnyatā), and the six perfections (pāramitās)."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Human Cooperation and Commons Studies",
+        "body": "Perspectives on how trust, norms, institutions, and conditional interdependence shape how people work together in everyday life."
+      }
+    ]
+  },
+  {
     "id": 1,
     "title": "The Buddha's First Lesson",
     "summary": "The story of Siddhartha Gautama's first teaching at the Deer Park.",

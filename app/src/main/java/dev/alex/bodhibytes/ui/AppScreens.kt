@@ -87,12 +87,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.alex.bodhibytes.R
-import dev.alex.bodhibytes.data.ContentBlock
-import dev.alex.bodhibytes.data.CurriculumModuleSpec
-import dev.alex.bodhibytes.data.CurriculumStructure
-import dev.alex.bodhibytes.data.Lesson
-import dev.alex.bodhibytes.data.LessonRepository
-import dev.alex.bodhibytes.data.buildLessonContentBlocks
 import kotlin.math.abs
 
 @Composable
@@ -194,7 +188,7 @@ fun LessonListScreen(
     lastReadLesson: Lesson? = null,
     lessonProgressById: Map<Int, LessonProgress> = emptyMap(),
     isDarkMode: Boolean = false, isLoadingCurriculum: Boolean = false,
-    allLessons: List<Lesson> = remember { LessonRepository.getCachedCurriculum() },
+    allLessons: List<Lesson> = remember { CurriculumAssetStore.getCachedCurriculum() },
     onRetryCurriculum: () -> Unit = {},
     onModuleHeaderClicked: (moduleKey: String, currentlyExpanded: Boolean) -> Unit,
     onScrollChanged: (Int, Int) -> Unit,
@@ -213,6 +207,9 @@ fun LessonListScreen(
                 it.searchableText().contains(trimmedQuery, true)
         }
     }
+    val introLesson = remember(allLessons) {
+        allLessons.find { it.id == CurriculumStructure.INTRO_LESSON_ID }
+    }
     val moduleSections = remember(allLessons) {
         if (allLessons.isEmpty()) emptyList()
         else {
@@ -223,7 +220,7 @@ fun LessonListScreen(
                 if (lessons.isEmpty()) null else ModuleSectionUi(spec, lessons)
             }
             val ungrouped = allLessons
-                .filter { it.id !in configuredIds }
+                .filter { it.id !in configuredIds && !CurriculumStructure.isStandaloneHomeLesson(it.id) }
                 .sortedWith(compareBy({ it.order ?: Int.MAX_VALUE }, { it.id }))
             if (ungrouped.isEmpty()) sections
             else sections + ModuleSectionUi(
@@ -356,6 +353,20 @@ fun LessonListScreen(
                         ContinueReadingCard(lastReadLesson, { onContinueReadingClick(lastReadLesson) }, onClearReadingProgress, isDarkMode)
                     }
                 }
+                if (introLesson != null) {
+                    val introProgress = lessonProgressById[introLesson.id]
+                    val introCompleted = introProgress?.completed == true
+                    item(key = "home_intro_lesson_${introLesson.id}") {
+                        LessonCard(
+                            lesson = introLesson,
+                            showSummary = false,
+                            isExpandedLesson = false,
+                            isCompleted = introCompleted,
+                            progressFraction = estimateLessonProgressFraction(introLesson, introProgress),
+                            onToggleCompleted = { onToggleLessonCompleted(introLesson.id, !introCompleted) }
+                        ) { onLessonSelected(introLesson) }
+                    }
+                }
                 if (allLessons.isEmpty() && !isLoadingCurriculum) {
                     item(key = "curriculum_empty_retry_card") {
                         SurfaceCard {
@@ -429,29 +440,33 @@ fun LessonDetailScreen(
     }
     var contentBlocks by remember(lesson.id, lesson.content, lesson.blocks) {
         mutableStateOf(
-            LessonRepository.getCachedContentBlocks(lesson.id)
+            CurriculumAssetStore.getCachedContentBlocks(lesson.id)
                 ?: if (lesson.content.isEmpty() && lesson.blocks.isEmpty()) emptyList() else buildLessonContentBlocks(lesson)
         )
     }
     LaunchedEffect(lesson.id, lesson.content, lesson.blocks) {
-        if (LessonRepository.getCachedContentBlocks(lesson.id) == null) contentBlocks = LessonRepository.getContentBlocks(lesson)
+        if (CurriculumAssetStore.getCachedContentBlocks(lesson.id) == null) contentBlocks = CurriculumAssetStore.getContentBlocks(lesson)
+    }
+    val blockWeights = remember(lesson.id, contentBlocks) {
+        CurriculumAssetStore.getCachedBlockWeights(lesson.id) ?: contentBlocks.map { it.readingWeight() }
     }
     val detailListState = rememberLazyListState(initialScrollIndex, initialScrollOffset)
-    var liveProgress by remember(lesson.id, isCompleted, initialScrollIndex, initialScrollOffset, contentBlocks) {
+    var liveProgress by remember(lesson.id, isCompleted, initialScrollIndex, initialScrollOffset, contentBlocks, blockWeights) {
         mutableStateOf(
             computeLessonProgressFraction(
                 blocks = contentBlocks,
                 index = initialScrollIndex,
                 offset = initialScrollOffset,
-                completed = isCompleted
+                completed = isCompleted,
+                weights = blockWeights
             )
         )
     }
 
-    LaunchedEffect(detailListState, lesson.id, contentBlocks) {
+    LaunchedEffect(detailListState, lesson.id, contentBlocks, blockWeights, isCompleted) {
         var lastPersistedIndex = initialScrollIndex
         var lastPersistedOffset = initialScrollOffset
-        var markedFinishedThisSession = false
+        var markedFinishedThisSession = isCompleted
 
         snapshotFlow {
             val layoutInfo = detailListState.layoutInfo
@@ -462,11 +477,14 @@ fun LessonDetailScreen(
                 (lastVisible.offset + lastVisible.size) <= layoutInfo.viewportEndOffset + 24
             Triple(detailListState.firstVisibleItemIndex, detailListState.firstVisibleItemScrollOffset, atBottom)
         }.collect { (index, offset, atBottom) ->
+            val layoutInfo = detailListState.layoutInfo
             liveProgress = computeLessonProgressFraction(
                 blocks = contentBlocks,
                 index = index,
                 offset = offset,
-                completed = isCompleted || atBottom
+                completed = atBottom,
+                weights = blockWeights,
+                layoutInfo = layoutInfo
             )
             if (atBottom) {
                 if (!markedFinishedThisSession) {
@@ -475,11 +493,13 @@ fun LessonDetailScreen(
                 }
                 lastPersistedIndex = 0
                 lastPersistedOffset = 0
-            } else if (index != lastPersistedIndex || abs(offset - lastPersistedOffset) >= 120) {
+            } else {
                 markedFinishedThisSession = false
-                lastPersistedIndex = index
-                lastPersistedOffset = offset
-                onScrollChanged(index, offset)
+                if (index != lastPersistedIndex || abs(offset - lastPersistedOffset) >= 120) {
+                    lastPersistedIndex = index
+                    lastPersistedOffset = offset
+                    onScrollChanged(index, offset)
+                }
             }
         }
     }
@@ -900,7 +920,7 @@ fun AboutScreen(onBackClick: () -> Unit) {
     }
 
     val underTheHoodText = remember {
-        "Built with Kotlin and Jetpack Compose using Material 3 components and custom Canvas drawing, BodhiBytes decodes bundled JSON curriculum data and loads lessons locally via a repository and curriculum structure with in-memory caching, persistent reading progress and scroll positions, dark mode and typography customization, and an optional keep-screen-awake setting during reading."
+        "Built with Kotlin and Jetpack Compose using Material 3 components and custom Canvas drawing, BodhiBytes decodes bundled JSON curriculum data and loads lessons locally with in-memory caching, persistent reading progress and scroll positions, dark mode and typography customization, and an optional keep-screen-awake setting during reading."
     }
 
     Scaffold(
