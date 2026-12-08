@@ -8,16 +8,23 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -49,8 +56,13 @@ fun BodhiBytesTopBar(
 ) {
     Column {
         TopAppBar(
-            title = title, navigationIcon = navigationIcon, actions = actions,
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface, titleContentColor = MaterialTheme.colorScheme.onSurface)
+            title = title,
+            navigationIcon = navigationIcon,
+            actions = actions,
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                titleContentColor = MaterialTheme.colorScheme.onSurface
+            )
         )
         if (progress != null) {
             val clamped = progress.coerceIn(0f, 1f)
@@ -60,7 +72,8 @@ fun BodhiBytesTopBar(
                     contentDescription = "Progress ${(clamped * 100).toInt()}%"
                     progressBarRangeInfo = ProgressBarRangeInfo(clamped, 0f..1f)
                 },
-                color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.outlineVariant
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.outlineVariant
             )
         } else {
             HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
@@ -69,7 +82,13 @@ fun BodhiBytesTopBar(
 }
 
 fun buildBriefSummary(content: String, fallbackTitle: String, maxChars: Int = 150): String {
-    val normalized = content.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" ").replace(Regex("\\s+"), " ").trim()
+    val normalized = content
+        .lineSequence()
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+        .joinToString(" ")
+        .replace(Regex("\\s+"), " ")
+        .trim()
     if (normalized.isEmpty()) return fallbackTitle
     if (normalized.length <= maxChars) return normalized
     val truncated = normalized.take(maxChars)
@@ -79,21 +98,36 @@ fun buildBriefSummary(content: String, fallbackTitle: String, maxChars: Int = 15
 
 @Composable
 private fun CardLabel(text: String, color: Color = MaterialTheme.colorScheme.primary) {
-    Text(text, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = color)
+    Text(
+        text,
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 1.sp,
+        color = color
+    )
 }
 
 @Composable
-fun WelcomeCard(lesson: Lesson, isDarkMode: Boolean = false) {
+fun WelcomeCard(
+    @Suppress("UNUSED_PARAMETER") lesson: Lesson,
+    isDarkMode: Boolean = false
+) {
     Card(
-        modifier = Modifier.fillMaxWidth(), shape = CardShape, border = cardBorder(), elevation = CardDefaults.cardElevation(0.dp),
-        colors = CardDefaults.cardColors(containerColor = if (isDarkMode) Color(0xFF1D2430) else Color(0xFFEDF1F7), contentColor = MaterialTheme.colorScheme.onSurface)
+        modifier = Modifier.fillMaxWidth(),
+        shape = CardShape,
+        border = cardBorder(),
+        elevation = CardDefaults.cardElevation(0.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isDarkMode) Color(0xFF1D2430) else Color(0xFFEDF1F7),
+            contentColor = MaterialTheme.colorScheme.onSurface
+        )
     ) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 18.dp)) {
-            CardLabel("WELCOME")
-            Spacer(Modifier.height(6.dp))
-            Text(lesson.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(6.dp))
-            Text("Explore structured lessons on Buddhist wisdom, ethics, and meditation.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 20.dp)
+                .padding(horizontal = 16.dp, vertical = 10.dp)
+        ) {
         }
     }
 }
@@ -105,10 +139,6 @@ fun ContinueReadingCard(
     onClearClick: () -> Unit,
     isDarkMode: Boolean = false
 ) {
-    val summaryText = remember(lesson.id, lesson.title, lesson.summary, lesson.content, lesson.blocks) {
-        lesson.summary.trim().ifEmpty { buildBriefSummary(lesson.searchableText(), lesson.title) }
-    }
-
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onResumeClick),
         shape = CardShape,
@@ -132,16 +162,6 @@ fun ContinueReadingCard(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            if (summaryText.isNotEmpty()) {
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    summaryText,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
             Spacer(Modifier.height(14.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -189,19 +209,93 @@ fun ContinueReadingCard(
 }
 
 @Composable
-fun LessonCard(lesson: Lesson, showSummary: Boolean = true, isExpandedLesson: Boolean = false, onClick: () -> Unit) {
-    val summaryText = remember(lesson.id, lesson.title, lesson.summary, lesson.content, lesson.blocks) {
-        lesson.summary.trim().ifEmpty { buildBriefSummary(lesson.searchableText(), lesson.title) }
+fun LessonCard(
+    lesson: Lesson,
+    @Suppress("UNUSED_PARAMETER") showSummary: Boolean = true,
+    isExpandedLesson: Boolean = false,
+    isCompleted: Boolean = false,
+    progressFraction: Float? = null,
+    onToggleCompleted: (() -> Unit)? = null,
+    onClick: () -> Unit
+) {
+    val inProgressFraction = remember(isCompleted, progressFraction) {
+        if (isCompleted) null
+        else progressFraction?.takeIf { it > 0f }?.coerceIn(0.03f, 0.99f)
     }
+
     Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick), shape = CardShape, border = cardBorder(), elevation = CardDefaults.cardElevation(0.dp),
-        colors = CardDefaults.cardColors(containerColor = if (isExpandedLesson) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
+        shape = CardShape,
+        border = cardBorder(),
+        elevation = CardDefaults.cardElevation(0.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isExpandedLesson) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface
+        )
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
-            Text(lesson.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-            if (showSummary && summaryText.isNotEmpty()) {
-                Spacer(Modifier.height(6.dp))
-                Text(summaryText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 4, overflow = TextOverflow.Ellipsis)
+            val hasStatusBadge = isCompleted || inProgressFraction != null
+            if (hasStatusBadge) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (isCompleted) {
+                        CardLabel("COMPLETED")
+                    } else if (inProgressFraction != null) {
+                        CardLabel("IN PROGRESS", color = MaterialTheme.colorScheme.secondary)
+                        Text(
+                            "${(inProgressFraction * 100).toInt()}%",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = lesson.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f)
+                )
+                if (onToggleCompleted != null) {
+                    IconButton(
+                        onClick = onToggleCompleted,
+                        modifier = Modifier.size(28.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                            contentDescription = if (isCompleted) "Mark ${lesson.title} incomplete" else "Mark ${lesson.title} completed",
+                            tint = if (isCompleted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+            }
+
+            if (inProgressFraction != null) {
+                Spacer(Modifier.height(10.dp))
+                LinearProgressIndicator(
+                    progress = { inProgressFraction },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(3.dp)
+                        .semantics {
+                            contentDescription = "Lesson progress ${(inProgressFraction * 100).toInt()}%"
+                            progressBarRangeInfo = ProgressBarRangeInfo(inProgressFraction, 0f..1f)
+                        },
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.outlineVariant
+                )
             }
         }
     }

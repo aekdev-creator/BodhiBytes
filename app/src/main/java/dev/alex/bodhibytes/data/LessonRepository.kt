@@ -24,8 +24,8 @@ data class Lesson(
             when (block) {
                 is StructuredBlock.Paragraph -> block.text
                 is StructuredBlock.Heading -> block.text
-                is StructuredBlock.NumberedCard -> "${block.number}. ${block.title}: ${block.body}"
-                is StructuredBlock.KeyValueCard -> "${block.term}: ${block.definition}"
+                is StructuredBlock.NumberedCard -> "${block.number}. ${block.title}:${block.body}"
+                is StructuredBlock.KeyValueCard -> "${block.term}:${block.definition}"
                 is StructuredBlock.Verse -> block.lines.joinToString("\n")
                 is StructuredBlock.Quote -> block.text
                 is StructuredBlock.SourceNote -> block.text
@@ -77,9 +77,34 @@ data class CurriculumModuleSpec(
 )
 
 object CurriculumStructure {
-    private val configuredLessonIds: List<Int> = listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
+    val modules: List<CurriculumModuleSpec> = listOf(
+        CurriculumModuleSpec(
+            key = "foundations_and_path",
+            title = "Foundations & The Path",
+            summary = "First teachings at Sarnath, non-self across the five aggregates, the early Sangha, the Eightfold Path, the Five Precepts, and steadying the mind.",
+            lessonIds = listOf(1, 2, 3, 4, 5, 6)
+        ),
+        CurriculumModuleSpec(
+            key = "zen_and_everyday_mindfulness",
+            title = "Zen & Everyday Mindfulness",
+            summary = "Mindful kitchen labor with Dōgen, Joshu's plain tea, Ryōkan's simplicity, and Bankei's Unborn awareness amid passing thoughts.",
+            lessonIds = listOf(7, 8, 9, 10)
+        ),
+        CurriculumModuleSpec(
+            key = "grief_compassion_and_social_trust",
+            title = "Grief, Compassion & Social Trust",
+            summary = "Working through regret and grief, practicing loving-kindness and compassion, and sustaining cooperation and social trust.",
+            lessonIds = listOf(11, 12, 13, 14)
+        ),
+        CurriculumModuleSpec(
+            key = "interdependence_and_bodhisattva_way",
+            title = "Interdependence & The Bodhisattva Way",
+            summary = "Dependent arising, human cooperation, Nāgārjuna and Āryadeva on emptiness, handling disruption, inner grounding, and the Six Perfections.",
+            lessonIds = listOf(15, 16, 17, 18, 19, 20)
+        )
+    )
 
-    val modules: List<CurriculumModuleSpec> = emptyList()
+    private val configuredLessonIds: List<Int> = modules.flatMap { it.lessonIds }
 
     val mainCurriculumLessonIds: List<Int> = configuredLessonIds
     val lastMainCurriculumLessonId: Int? = mainCurriculumLessonIds.lastOrNull()

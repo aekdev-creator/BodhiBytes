@@ -32,9 +32,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -46,6 +52,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -61,6 +69,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -78,10 +88,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.alex.bodhibytes.R
 import dev.alex.bodhibytes.data.ContentBlock
+import dev.alex.bodhibytes.data.CurriculumModuleSpec
 import dev.alex.bodhibytes.data.CurriculumStructure
 import dev.alex.bodhibytes.data.Lesson
 import dev.alex.bodhibytes.data.LessonRepository
 import dev.alex.bodhibytes.data.buildLessonContentBlocks
+import kotlin.math.abs
 
 @Composable
 private fun ScreenLabel(text: String, color: Color = MaterialTheme.colorScheme.primary) {
@@ -111,18 +123,88 @@ private fun BackTopBar(title: String, onBackClick: () -> Unit) {
     )
 }
 
+private data class ModuleSectionUi(
+    val spec: CurriculumModuleSpec,
+    val lessons: List<Lesson>
+)
+
+@Composable
+private fun ModuleSectionHeaderCard(
+    module: CurriculumModuleSpec,
+    lessonCount: Int,
+    completedCount: Int,
+    isExpanded: Boolean,
+    onToggleExpanded: () -> Unit
+) {
+    val countLabel = if (completedCount > 0) {
+        "$completedCount OF $lessonCount COMPLETED"
+    } else if (lessonCount == 1) {
+        "1 LESSON"
+    } else {
+        "$lessonCount LESSONS"
+    }
+    SurfaceCard(
+        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+        onClick = onToggleExpanded
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                ScreenLabel(countLabel)
+                Text(
+                    text = module.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                if (module.summary.isNotBlank()) {
+                    Text(
+                        text = module.summary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            Icon(
+                imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                contentDescription = if (isExpanded) "Collapse ${module.title}" else "Expand ${module.title}",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
 @Composable
 fun LessonListScreen(
-    initialIndex: Int, initialOffset: Int, expandedKeys: Set<String>, searchQuery: String = "",
+    initialIndex: Int, initialOffset: Int,
+    openedModuleKeys: Set<String> = emptySet(),
+    collapsedModuleKeys: Set<String> = emptySet(),
+    searchQuery: String = "",
+    isSearchActive: Boolean = false,
+    onSearchActiveChanged: (Boolean) -> Unit = {},
     onSearchQueryChanged: (String) -> Unit = {},
-    lastReadLesson: Lesson? = null, isDarkMode: Boolean = false, isLoadingCurriculum: Boolean = false,
+    lastReadLesson: Lesson? = null,
+    lessonProgressById: Map<Int, LessonProgress> = emptyMap(),
+    isDarkMode: Boolean = false, isLoadingCurriculum: Boolean = false,
     allLessons: List<Lesson> = remember { LessonRepository.getCachedCurriculum() },
     onRetryCurriculum: () -> Unit = {},
-    onExpandedKeysChanged: (Set<String>) -> Unit, onScrollChanged: (Int, Int) -> Unit,
+    onModuleHeaderClicked: (moduleKey: String, currentlyExpanded: Boolean) -> Unit,
+    onScrollChanged: (Int, Int) -> Unit,
     onLessonSelected: (Lesson) -> Unit, onContinueReadingClick: (Lesson) -> Unit = {},
-    onClearReadingProgress: () -> Unit = {}, onMenuClick: () -> Unit
+    onClearReadingProgress: () -> Unit = {},
+    onToggleLessonCompleted: (Int, Boolean) -> Unit = { _, _ -> },
+    onMenuClick: () -> Unit
 ) {
     val trimmedQuery = searchQuery.trim()
+    val searchFocusRequester = remember { FocusRequester() }
     val filteredLessons = remember(allLessons, trimmedQuery) {
         if (trimmedQuery.isEmpty()) emptyList()
         else allLessons.filter {
@@ -131,12 +213,38 @@ fun LessonListScreen(
                 it.searchableText().contains(trimmedQuery, true)
         }
     }
-    val welcomeLesson = remember { Lesson(0, "Welcome to BodhiBytes", "", "") }
-    val homeLessons = remember(allLessons) {
-        CurriculumStructure.orderedLessons(allLessons)
+    val moduleSections = remember(allLessons) {
+        if (allLessons.isEmpty()) emptyList()
+        else {
+            val byId = allLessons.associateBy { it.id }
+            val configuredIds = CurriculumStructure.modules.flatMap { it.lessonIds }.toSet()
+            val sections = CurriculumStructure.modules.mapNotNull { spec ->
+                val lessons = spec.lessonIds.distinct().mapNotNull { byId[it] }
+                if (lessons.isEmpty()) null else ModuleSectionUi(spec, lessons)
+            }
+            val ungrouped = allLessons
+                .filter { it.id !in configuredIds }
+                .sortedWith(compareBy({ it.order ?: Int.MAX_VALUE }, { it.id }))
+            if (ungrouped.isEmpty()) sections
+            else sections + ModuleSectionUi(
+                spec = CurriculumModuleSpec(
+                    key = "additional_lessons",
+                    title = "Additional Lessons",
+                    summary = "Extra lessons outside the primary modules.",
+                    lessonIds = ungrouped.map { it.id }
+                ),
+                lessons = ungrouped
+            )
+        }
     }
 
     val listState = rememberLazyListState(initialIndex, initialOffset)
+
+    LaunchedEffect(isSearchActive) {
+        if (isSearchActive) {
+            searchFocusRequester.requestFocus()
+        }
+    }
 
     LaunchedEffect(listState, trimmedQuery) {
         if (trimmedQuery.isEmpty()) {
@@ -149,12 +257,69 @@ fun LessonListScreen(
         topBar = {
             BodhiBytesTopBar(
                 title = {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Image(painterResource(R.mipmap.ic_launcher), "App Icon", Modifier.size(28.dp))
-                        Text("BodhiBytes", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    if (isSearchActive) {
+                        OutlinedTextField(
+                            value = searchQuery,
+                            onValueChange = onSearchQueryChanged,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(end = 4.dp)
+                                .focusRequester(searchFocusRequester),
+                            singleLine = true,
+                            shape = CardShape,
+                            placeholder = {
+                                Text(
+                                    "Search lessons or terms…",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    Icons.Default.Search,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            },
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+                            )
+                        )
+                    } else {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Image(painterResource(R.mipmap.ic_launcher), "App Icon", Modifier.size(28.dp))
+                            Text("BodhiBytes", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                        }
                     }
                 },
-                navigationIcon = { IconButton(onClick = onMenuClick) { Icon(Icons.Default.Menu, "Open Navigation Drawer") } }
+                navigationIcon = {
+                    if (isSearchActive) {
+                        IconButton(onClick = { onSearchActiveChanged(false) }) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Close Search")
+                        }
+                    } else {
+                        IconButton(onClick = onMenuClick) {
+                            Icon(Icons.Default.Menu, "Open Navigation Drawer")
+                        }
+                    }
+                },
+                actions = {
+                    if (isSearchActive) {
+                        if (searchQuery.isNotEmpty()) {
+                            IconButton(onClick = { onSearchQueryChanged("") }) {
+                                Icon(Icons.Default.Close, "Clear Search")
+                            }
+                        }
+                    } else {
+                        IconButton(onClick = { onSearchActiveChanged(true) }) {
+                            Icon(Icons.Default.Search, "Search Lessons")
+                        }
+                    }
+                }
             )
         }
     ) { innerPadding ->
@@ -171,13 +336,21 @@ fun LessonListScreen(
                     }
                 } else {
                     filteredLessons.forEach { lesson ->
+                        val progress = lessonProgressById[lesson.id]
+                        val completed = progress?.completed == true
                         item(key = "search_lesson_${lesson.id}") {
-                            LessonCard(lesson, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) }
+                            LessonCard(
+                                lesson = lesson,
+                                showSummary = false,
+                                isExpandedLesson = false,
+                                isCompleted = completed,
+                                progressFraction = estimateLessonProgressFraction(lesson, progress),
+                                onToggleCompleted = { onToggleLessonCompleted(lesson.id, !completed) }
+                            ) { onLessonSelected(lesson) }
                         }
                     }
                 }
             } else {
-                item(key = "welcome_lesson_card") { WelcomeCard(welcomeLesson, isDarkMode) }
                 if (lastReadLesson != null) {
                     item(key = "continue_reading_card") {
                         ContinueReadingCard(lastReadLesson, { onContinueReadingClick(lastReadLesson) }, onClearReadingProgress, isDarkMode)
@@ -194,9 +367,34 @@ fun LessonListScreen(
                         }
                     }
                 }
-                homeLessons.forEach { lesson ->
-                    item(key = "home_lesson_${lesson.id}") {
-                        LessonCard(lesson, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) }
+                moduleSections.forEach { section ->
+                    val moduleKey = section.spec.key
+                    val isExpanded = moduleKey in openedModuleKeys && moduleKey !in collapsedModuleKeys
+                    val completedInModule = section.lessons.count { lessonProgressById[it.id]?.completed == true }
+                    item(key = "module_header_$moduleKey") {
+                        ModuleSectionHeaderCard(
+                            module = section.spec,
+                            lessonCount = section.lessons.size,
+                            completedCount = completedInModule,
+                            isExpanded = isExpanded,
+                            onToggleExpanded = { onModuleHeaderClicked(moduleKey, isExpanded) }
+                        )
+                    }
+                    if (isExpanded) {
+                        section.lessons.forEach { lesson ->
+                            val progress = lessonProgressById[lesson.id]
+                            val completed = progress?.completed == true
+                            item(key = "home_lesson_${moduleKey}_${lesson.id}") {
+                                LessonCard(
+                                    lesson = lesson,
+                                    showSummary = false,
+                                    isExpandedLesson = false,
+                                    isCompleted = completed,
+                                    progressFraction = estimateLessonProgressFraction(lesson, progress),
+                                    onToggleCompleted = { onToggleLessonCompleted(lesson.id, !completed) }
+                                ) { onLessonSelected(lesson) }
+                            }
+                        }
                     }
                 }
             }
@@ -209,6 +407,7 @@ fun LessonDetailScreen(
     lesson: Lesson,
     nextLesson: Lesson? = null,
     isBookmarked: Boolean,
+    isCompleted: Boolean = false,
     initialScrollIndex: Int = 0,
     initialScrollOffset: Int = 0,
     readingFontSize: ReadingFontSize = ReadingFontSize.DEFAULT,
@@ -216,6 +415,7 @@ fun LessonDetailScreen(
     keepScreenAwake: Boolean = true,
     onScrollChanged: (Int, Int) -> Unit = { _, _ -> },
     onReachedBottom: () -> Unit = {},
+    onToggleCompleted: (Boolean) -> Unit = {},
     onBookmarkClick: () -> Unit,
     onBackClick: () -> Unit,
     onContinueReadingClick: (Lesson) -> Unit = {},
@@ -237,19 +437,49 @@ fun LessonDetailScreen(
         if (LessonRepository.getCachedContentBlocks(lesson.id) == null) contentBlocks = LessonRepository.getContentBlocks(lesson)
     }
     val detailListState = rememberLazyListState(initialScrollIndex, initialScrollOffset)
-    LaunchedEffect(detailListState, lesson.id) {
+    var liveProgress by remember(lesson.id, isCompleted, initialScrollIndex, initialScrollOffset, contentBlocks) {
+        mutableStateOf(
+            computeLessonProgressFraction(
+                blocks = contentBlocks,
+                index = initialScrollIndex,
+                offset = initialScrollOffset,
+                completed = isCompleted
+            )
+        )
+    }
+
+    LaunchedEffect(detailListState, lesson.id, contentBlocks) {
+        var lastPersistedIndex = initialScrollIndex
+        var lastPersistedOffset = initialScrollOffset
+        var markedFinishedThisSession = false
+
         snapshotFlow {
             val layoutInfo = detailListState.layoutInfo
             val lastVisible = layoutInfo.visibleItemsInfo.lastOrNull()
             val atBottom = layoutInfo.totalItemsCount > 0 &&
                 lastVisible != null &&
                 lastVisible.index >= layoutInfo.totalItemsCount - 1 &&
-                (lastVisible.offset + lastVisible.size) <= layoutInfo.viewportEndOffset + 8
+                (lastVisible.offset + lastVisible.size) <= layoutInfo.viewportEndOffset + 24
             Triple(detailListState.firstVisibleItemIndex, detailListState.firstVisibleItemScrollOffset, atBottom)
-        }.collect { (i, o, atBottom) ->
-            onScrollChanged(i, o)
+        }.collect { (index, offset, atBottom) ->
+            liveProgress = computeLessonProgressFraction(
+                blocks = contentBlocks,
+                index = index,
+                offset = offset,
+                completed = isCompleted || atBottom
+            )
             if (atBottom) {
-                onReachedBottom()
+                if (!markedFinishedThisSession) {
+                    markedFinishedThisSession = true
+                    onReachedBottom()
+                }
+                lastPersistedIndex = 0
+                lastPersistedOffset = 0
+            } else if (index != lastPersistedIndex || abs(offset - lastPersistedOffset) >= 120) {
+                markedFinishedThisSession = false
+                lastPersistedIndex = index
+                lastPersistedOffset = offset
+                onScrollChanged(index, offset)
             }
         }
     }
@@ -261,6 +491,13 @@ fun LessonDetailScreen(
                 title = { Text(lesson.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { IconButton(onClick = onBackClick) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
                 actions = {
+                    IconButton(onClick = { onToggleCompleted(!isCompleted) }) {
+                        Icon(
+                            imageVector = if (isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                            contentDescription = if (isCompleted) "Mark as Incomplete" else "Mark as Completed",
+                            tint = if (isCompleted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     IconButton(onClick = onBookmarkClick) {
                         Icon(
                             if (isBookmarked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
@@ -268,7 +505,8 @@ fun LessonDetailScreen(
                             tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                }
+                },
+                progress = liveProgress
             )
         }
     ) { innerPadding ->
@@ -398,8 +636,11 @@ private fun ExternalLinkIcon(modifier: Modifier = Modifier, tint: Color = LocalC
 @Composable
 fun BookmarksScreen(
     bookmarkedIds: Set<Int>, allLessons: List<Lesson>,
+    lessonProgressById: Map<Int, LessonProgress> = emptyMap(),
     initialIndex: Int, initialOffset: Int, onScrollChanged: (Int, Int) -> Unit,
-    onLessonSelected: (Lesson) -> Unit, onBackClick: () -> Unit
+    onLessonSelected: (Lesson) -> Unit,
+    onToggleLessonCompleted: (Int, Boolean) -> Unit = { _, _ -> },
+    onBackClick: () -> Unit
 ) {
     val bookmarkedLessons = remember(bookmarkedIds, allLessons) { allLessons.filter { it.id in bookmarkedIds } }
     val listState = rememberLazyListState(initialIndex, initialOffset)
@@ -413,7 +654,18 @@ fun BookmarksScreen(
         } else {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(innerPadding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 bookmarkedLessons.forEach { lesson ->
-                    item(key = lesson.id) { LessonCard(lesson, showSummary = true, isExpandedLesson = false) { onLessonSelected(lesson) } }
+                    val progress = lessonProgressById[lesson.id]
+                    val completed = progress?.completed == true
+                    item(key = lesson.id) {
+                        LessonCard(
+                            lesson = lesson,
+                            showSummary = false,
+                            isExpandedLesson = false,
+                            isCompleted = completed,
+                            progressFraction = estimateLessonProgressFraction(lesson, progress),
+                            onToggleCompleted = { onToggleLessonCompleted(lesson.id, !completed) }
+                        ) { onLessonSelected(lesson) }
+                    }
                 }
             }
         }
@@ -558,7 +810,6 @@ private fun RetroBrickBorderFrame(
                 )
             }
 
-            // Top and bottom brick rows
             var rowIdx = 0
             for (y in listOf(0f, (size.height - bh).coerceAtLeast(0f))) {
                 val offsetX = if (rowIdx % 2 == 1) -(bw * 0.5f) else 0f
@@ -570,7 +821,6 @@ private fun RetroBrickBorderFrame(
                 rowIdx++
             }
 
-            // Left and right brick columns
             var y = bh
             var sideRow = 1
             while (y < size.height - bh) {

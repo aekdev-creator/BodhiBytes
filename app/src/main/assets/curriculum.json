@@ -1441,120 +1441,6 @@
   },
   {
     "id": 14,
-    "title": "From Small Bands to Global Cooperation",
-    "summary": "How recognizing shared vulnerability and practicing everyday kindness connects to the long story of human cooperation—from our divergence from a common ape ancestor and early cooperative caregiving to cities, institutions, and global networks today.",
-    "content": "",
-    "blocks": [
-      {
-        "type": "heading",
-        "text": "Turning Inner Care Into Shared Survival"
-      },
-      {
-        "type": "paragraph",
-        "text": "In the last lesson, we explored how recognizing shared sorrow and impermanence opens into loving-kindness (mettā) and compassion (karuṇā). Starting with honest care for yourself makes it easier to extend steady warmth and clear boundaries to others. That shift isn't just a gentle ideal; it taps into one of the oldest survival strengths of our species."
-      },
-      {
-        "type": "paragraph",
-        "text": "Millions of years ago, our hominin ancestors split from a shared lineage with modern great apes (such as chimpanzees and bonobos). Changing African landscapes opened up more varied woodland and savanna habitats, pushing early hominins to adapt in new ways."
-      },
-      {
-        "type": "paragraph",
-        "text": "Walking upright on two legs (bipedalism) freed our hands for carrying food, tools, and infants. At the same time, upright posture narrowed the birth canal, setting the stage for babies born helpless with rapidly growing brains."
-      },
-      {
-        "type": "paragraph",
-        "text": "Because infants needed years of care and food supplies could be unpredictable, going it alone became increasingly risky. Groups who shared food, watched over vulnerable young, and worked together stood a far better chance of surviving."
-      },
-      {
-        "type": "heading",
-        "text": "How Human Cooperation Evolved"
-      },
-      {
-        "type": "paragraph",
-        "text": "Human cooperation didn't stay frozen in small primate troops or early family bands. Over millions of years, our ability to work together scaled up in stages—each bringing new strengths and new tension:"
-      },
-      {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "From Ape Ancestors to Cooperative Bands",
-        "body": "Our closest living great ape relatives typically raise offspring largely through maternal care alone and compete intensely over status and food. By contrast, the human lineage took a distinct evolutionary turn toward cooperative breeding (allomaternal care)—sharing feeding, carrying, and childcare across kin and helpers. Paired with shared intentionality—forming joint attention, sharing mental states, and pursuing common goals together—early hominins and Homo sapiens built deeper trust, passed down toolmaking and survival skills, and relied on mutual aid when fortunes turned."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "Farming, Villages, and Larger Communities",
-        "body": "As humans settled into farming villages and growing towns, cooperation had to stretch beyond close family and small foraging circles. Sharing water, storing grain, building shelter, and dividing labor made larger communities possible—while also creating new temptations around hoarding, status, and turf."
-      },
-      {
-        "type": "numbered_card",
-        "number": "3",
-        "title": "Shared Norms, Stories, and Cultural Scaling",
-        "body": "Brain and social-bonding limits mean close face-to-face circles only stretch so far. Humans scale cooperation far past small primate troops through culture—shared customs, promises, moral codes, exchange systems, and institutions that let strangers trust one another enough to trade, build, and live side by side."
-      },
-      {
-        "type": "numbered_card",
-        "number": "4",
-        "title": "Global and Digital Interdependence Today",
-        "body": "Today, your morning meal, clothes, tools, and messages pass through the hands of thousands of people across regions and time zones you will never visit. Our reach is vastly wider, yet the same everyday bottlenecks—misunderstanding, defensiveness, greed, and burnout—can still trip up cooperation in a group chat, a workplace, or a neighborhood."
-      },
-      {
-        "type": "heading",
-        "text": "Why Cooperation Still Needs Inner Grounding"
-      },
-      {
-        "type": "paragraph",
-        "text": "Bigger networks don't automatically make people wiser or kinder. When pressure rises, older evolutionary instincts—like us-versus-them thinking, dominance struggles, or knee-jerk reactivity—can hijack cooperation fast."
-      },
-      {
-        "type": "paragraph",
-        "text": "That is where inner practice meets outer life. Clear speech, fair dealing, steady attention, and compassionate boundaries make it easier to stay trustworthy when stakes are high."
-      },
-      {
-        "type": "paragraph",
-        "text": "You don't have to agree with everyone to cooperate decently. You just have to keep your own conduct clear enough that others don't have to armor up every time you speak."
-      },
-      {
-        "type": "heading",
-        "text": "Bringing It Home to Shared Spaces"
-      },
-      {
-        "type": "paragraph",
-        "text": "You don't need to solve global politics or invent a new social system to practice cooperative living today. Every shared space—a family dinner, a team project, a line at the store, or a tense neighborhood thread—is a small test of how we handle tension together."
-      },
-      {
-        "type": "paragraph",
-        "text": "Next time a group task stalls or someone's habits grate on you, pause before assuming bad faith or digging in your heels. Ask what one calm, fair, constructive move would make it easier for the people around you to work well together right now."
-      },
-      {
-        "type": "heading",
-        "text": "Sources Behind the Story"
-      },
-      {
-        "type": "paragraph",
-        "text": "This lesson weaves together early Buddhist teachings on relational care and conduct with evolutionary and historical research on human cooperation:"
-      },
-      {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "Early Buddhist Teachings on Community, Ethics, and Goodwill (such as the Sigālovāda Sutta, DN 31, and the Karaṇīya Mettā Sutta, Sn 1.8)",
-        "body": "Highlights how mutual care, honest speech, fairness, and unforced goodwill hold families, communities, and shared life together."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "Hominin Evolution, Cooperative Breeding, and Shared Intentionality (Burkart et al., 2025; Wolf & Tomasello, 2023)",
-        "body": "Examines how the human lineage diverged from other great apes through upright walking, shared caregiving (allomaternal care), and collaborative social bonding (shared intentionality), shaping human survival, learning, and prosociality."
-      },
-      {
-        "type": "numbered_card",
-        "number": "3",
-        "title": "Group Size, Cultural Norms, and Mutual Aid (de Ruiter et al., 2011; Evolutionary Anthropology and History)",
-        "body": "Explores how humans move beyond small-group constraints through cultural norms, institutions, and mutual aid—while still navigating everyday interpersonal tension."
-      }
-    ]
-  },
-  {
-    "id": 15,
     "title": "How Rules, Institutions, and Social Trust Solve Free-Rider Problems",
     "summary": "How growing communities overcome the temptation to take benefits without pitching in—using clear rules, fair accountability, sīla (ethical conduct), and everyday social trust to keep shared systems working.",
     "content": "",
@@ -1565,7 +1451,7 @@
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we looked at how human cooperation scaled from small caregiving bands to sprawling cities and global networks."
+        "text": "In the last lesson, we explored how recognizing shared sorrow and impermanence opens into loving-kindness (mettā) and compassion (karuṇā)—starting with honest care for yourself and extending steady warmth and clear boundaries to others. That same care is what makes shared life possible when people come together in groups."
       },
       {
         "type": "paragraph",
@@ -1700,18 +1586,18 @@
     ]
   },
   {
-    "id": 16,
+    "id": 15,
     "title": "Interconnected by Conditions, Not Alone",
     "summary": "How dependent arising (paṭiccasamuppāda)—including causal dependence, dependence on parts or poles, and dependence on designation—builds on human cooperation and social trust to show how everyday habits and shared systems shift when conditions change.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "Interconnected by Conditions, Not Alone"
+        "text": "From Group Rules to Conditional Reality"
       },
       {
         "type": "paragraph",
-        "text": "In the last two lessons, we traced how human cooperation scaled from small caregiving bands to complex institutions and shared commons—and how social trust keeps those systems from unraveling. Yet when things go wrong in a team, a neighborhood, or our own minds, it is easy to talk as if everything happens in isolation: they ruined the group dynamic, I just have a bad temper, or this problem came out of nowhere."
+        "text": "In the last lesson, we looked at how clear rules, institutions, and social trust help communities overcome free-rider temptations and keep shared systems from unraveling. Yet when things go wrong in a team, a neighborhood, or our own minds, it is easy to talk as if everything happens in isolation: they ruined the group dynamic, I just have a bad temper, or this problem came out of nowhere."
       },
       {
         "type": "paragraph",
@@ -1840,6 +1726,120 @@
     ]
   },
   {
+    "id": 16,
+    "title": "From Small Bands to Global Cooperation",
+    "summary": "How recognizing shared vulnerability and practicing everyday kindness connects to the long story of human cooperation—from our divergence from a common ape ancestor and early cooperative caregiving to cities, institutions, and global networks today.",
+    "content": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Interdependence Across Human History"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the last lesson, we looked at how events, habits, and social dynamics arise through interlocking conditions rather than in isolation. Human survival has always been braided into that same kind of interdependence—tapping into one of the oldest strengths of our species."
+      },
+      {
+        "type": "paragraph",
+        "text": "Millions of years ago, our hominin ancestors split from a shared lineage with modern great apes (such as chimpanzees and bonobos). Changing African landscapes opened up more varied woodland and savanna habitats, pushing early hominins to adapt in new ways."
+      },
+      {
+        "type": "paragraph",
+        "text": "Walking upright on two legs (bipedalism) freed our hands for carrying food, tools, and infants. At the same time, upright posture narrowed the birth canal, setting the stage for babies born helpless with rapidly growing brains."
+      },
+      {
+        "type": "paragraph",
+        "text": "Because infants needed years of care and food supplies could be unpredictable, going it alone became increasingly risky. Groups who shared food, watched over vulnerable young, and worked together stood a far better chance of surviving."
+      },
+      {
+        "type": "heading",
+        "text": "How Human Cooperation Evolved"
+      },
+      {
+        "type": "paragraph",
+        "text": "Human cooperation didn't stay frozen in small primate troops or early family bands. Over millions of years, our ability to work together scaled up in stages—each bringing new strengths and new tension:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "From Ape Ancestors to Cooperative Bands",
+        "body": "Our closest living great ape relatives typically raise offspring largely through maternal care alone and compete intensely over status and food. By contrast, the human lineage took a distinct evolutionary turn toward cooperative breeding (allomaternal care)—sharing feeding, carrying, and childcare across kin and helpers. Paired with shared intentionality—forming joint attention, sharing mental states, and pursuing common goals together—early hominins and Homo sapiens built deeper trust, passed down toolmaking and survival skills, and relied on mutual aid when fortunes turned."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Farming, Villages, and Larger Communities",
+        "body": "As humans settled into farming villages and growing towns, cooperation had to stretch beyond close family and small foraging circles. Sharing water, storing grain, building shelter, and dividing labor made larger communities possible—while also creating new temptations around hoarding, status, and turf."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Shared Norms, Stories, and Cultural Scaling",
+        "body": "Brain and social-bonding limits mean close face-to-face circles only stretch so far. Humans scale cooperation far past small primate troops through culture—shared customs, promises, moral codes, exchange systems, and institutions that let strangers trust one another enough to trade, build, and live side by side."
+      },
+      {
+        "type": "numbered_card",
+        "number": "4",
+        "title": "Global and Digital Interdependence Today",
+        "body": "Today, your morning meal, clothes, tools, and messages pass through the hands of thousands of people across regions and time zones you will never visit. Our reach is vastly wider, yet the same everyday bottlenecks—misunderstanding, defensiveness, greed, and burnout—can still trip up cooperation in a group chat, a workplace, or a neighborhood."
+      },
+      {
+        "type": "heading",
+        "text": "Why Cooperation Still Needs Inner Grounding"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bigger networks don't automatically make people wiser or kinder. When pressure rises, older evolutionary instincts—like us-versus-them thinking, dominance struggles, or knee-jerk reactivity—can hijack cooperation fast."
+      },
+      {
+        "type": "paragraph",
+        "text": "That is where inner practice meets outer life. Clear speech, fair dealing, steady attention, and compassionate boundaries make it easier to stay trustworthy when stakes are high."
+      },
+      {
+        "type": "paragraph",
+        "text": "You don't have to agree with everyone to cooperate decently. You just have to keep your own conduct clear enough that others don't have to armor up every time you speak."
+      },
+      {
+        "type": "heading",
+        "text": "Bringing It Home to Shared Spaces"
+      },
+      {
+        "type": "paragraph",
+        "text": "You don't need to solve global politics or invent a new social system to practice cooperative living today. Every shared space—a family dinner, a team project, a line at the store, or a tense neighborhood thread—is a small test of how we handle tension together."
+      },
+      {
+        "type": "paragraph",
+        "text": "Next time a group task stalls or someone's habits grate on you, pause before assuming bad faith or digging in your heels. Ask what one calm, fair, constructive move would make it easier for the people around you to work well together right now."
+      },
+      {
+        "type": "heading",
+        "text": "Sources Behind the Story"
+      },
+      {
+        "type": "paragraph",
+        "text": "This lesson weaves together early Buddhist teachings on relational care and conduct with evolutionary and historical research on human cooperation:"
+      },
+      {
+        "type": "numbered_card",
+        "number": "1",
+        "title": "Early Buddhist Teachings on Community, Ethics, and Goodwill (such as the Sigālovāda Sutta, DN 31, and the Karaṇīya Mettā Sutta, Sn 1.8)",
+        "body": "Highlights how mutual care, honest speech, fairness, and unforced goodwill hold families, communities, and shared life together."
+      },
+      {
+        "type": "numbered_card",
+        "number": "2",
+        "title": "Hominin Evolution, Cooperative Breeding, and Shared Intentionality (Burkart et al., 2025; Wolf & Tomasello, 2023)",
+        "body": "Examines how the human lineage diverged from other great apes through upright walking, shared caregiving (allomaternal care), and collaborative social bonding (shared intentionality), shaping human survival, learning, and prosociality."
+      },
+      {
+        "type": "numbered_card",
+        "number": "3",
+        "title": "Group Size, Cultural Norms, and Mutual Aid (de Ruiter et al., 2011; Evolutionary Anthropology and History)",
+        "body": "Explores how humans move beyond small-group constraints through cultural norms, institutions, and mutual aid—building directly on the themes of social trust, free-rider guardrails, and conditional interdependence in Lessons 14 and 15."
+      }
+    ]
+  },
+  {
     "id": 17,
     "title": "Nagarjuna and Aryadeva — Dependent Arising and Emptiness",
     "summary": "How Nagarjuna and his disciple Aryadeva developed the Madhyamaka (\"Middle Way\") tradition in classical India, linking dependent arising (pratītyasamutpāda) with emptiness (śūnyatā) and addressing both ethical training and philosophical views.",
@@ -1851,7 +1851,7 @@
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we examined dependent arising (paṭiccasamuppāda / pratītyasamutpāda) and how things arise and shift through interlocking conditions rather than in isolation."
+        "text": "Earlier, we examined dependent arising (paṭiccasamuppāda / pratītyasamutpāda) and how things arise and shift through interlocking conditions rather than in isolation."
       },
       {
         "type": "paragraph",
