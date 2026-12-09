@@ -1,13 +1,13 @@
 [
   {
     "id": 0,
-    "title": "Welcome to the Path — Practical Wisdom for Everyday Life",
-    "summary": "An orientation to how these twenty lessons connect classical Buddhist stories, inner steadiness, everyday habits, and human cooperation—without requiring a monastery or a rigid script.",
+    "title": "Welcome to BodhiBytes",
+    "summary": "An orientation to how this guide and the twenty lessons that follow connect classical Buddhist stories, inner steadiness, everyday habits, and human cooperation—without requiring a monastery or a rigid script.",
     "content": "",
     "blocks": [
       {
         "type": "heading",
-        "text": "Why This Curriculum Starts Here"
+        "text": "Introduction"
       },
       {
         "type": "paragraph",
@@ -15,7 +15,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Across these lessons, you will meet figures ranging from Siddhartha Gautama, the Buddha of our world system, at the Deer Park to Zen cooks, hermits, Tibetan teachers, and everyday people navigating grief, anger, and shared work. You do not need prior background knowledge, special beliefs, or a quiet retreat to get value from these stories—only a willingness to test what makes sense in your own daily life."
+        "text": "Across these lessons, you will meet figures that include Siddhartha Gautama, Zen cooks, hermits, Tibetan teachers, and everyday people navigating grief, anger, and shared work. You do not need prior background knowledge, special beliefs, or a quiet retreat to get value from these stories—only a willingness to test what makes sense in your own daily life."
       },
       {
         "type": "heading",
@@ -92,14 +92,18 @@
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Zen, Tibetan, and Madhyamaka Traditions",
-        "body": "Later reflections on everyday practice, non-duality of action and awareness, compassion, dependent arising and emptiness (śūnyatā), and the six perfections (pāramitās)."
+        "title": "Madhyamaka Philosophy and Zen and Tibetan Traditions",
+        "body": "Classical Indian Madhyamaka reflections on dependent arising and emptiness (śūnyatā), alongside Zen and Tibetan teachings on everyday practice, non-duality of action and awareness, compassion, and the six perfections (pāramitās)."
       },
       {
         "type": "numbered_card",
         "number": "3",
         "title": "Human Cooperation and Commons Studies",
         "body": "Perspectives on how trust, norms, institutions, and conditional interdependence shape how people work together in everyday life."
+      },
+      {
+        "type": "paragraph",
+        "text": "With that map in hand, our story begins at the very start of the tradition—when Siddhartha Gautama stepped away from the Bodhi tree and walked to a quiet deer park to share what he had discovered."
       }
     ]
   },
@@ -119,7 +123,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Eventually, though, he decided there had to be some people out there with \"just a little dust in their eyes\" who were ready to hear it. So, he walked over a hundred miles to a quiet deer park in Sarnath, just outside Varanasi, to find the first people who came to mind: his five old meditation buddies."
+        "text": "Eventually, though, he decided there had to be some people out there with \"just a little dust in their eyes\" who were ready to hear it. So, he walked over a hundred miles to a quiet deer park at Isipatana in Sarnath, just outside Varanasi, to find the first people who came to mind: his five old meditation companions—Koṇḍañña, Vappa, Bhaddiya, Mahānāma, and Assaji."
       },
       {
         "type": "heading",
@@ -127,7 +131,7 @@
       },
       {
         "type": "paragraph",
-        "text": "There was just one awkward problem: these five guys had ditched him a few weeks earlier. For six years, the six of them had been practicing extreme self-denial—starving themselves, sleeping on thorns, pushing their bodies to the absolute brink to find spiritual truth. When Siddhartha realized starving himself was just making him weak and delirious, he accepted a bowl of rice pudding from a local village girl. To his five friends, that was the ultimate sellout. They assumed he’d given up on enlightenment and gone back to a life of luxury."
+        "text": "There was just one awkward problem: these five companions had parted ways with him earlier. After six years of harsh asceticism—intense fasting, breath restraint, and severe self-denial in pursuit of spiritual truth—Siddhartha realized extreme self-mortification was leaving him weak and failing to bring liberation, so he accepted nourishment (rice pudding / milk-rice) from a village woman. To his five companions, that looked like giving up on striving and returning to comfort."
       },
       {
         "type": "paragraph",
@@ -159,7 +163,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Skip the extremes (The Middle Way): He told them that chasing every sensual pleasure is shallow and leaves you empty, while torturing your body is painful, pointless, and clouds your mind. Awakening lives right down the middle—taking care of your basic needs without obsessing over them."
+        "text": "Skip the extremes (The Middle Way): He taught that indulgence in sensual pleasure and harsh self-mortification are both traps to avoid—the former keeps the mind tangled in desire, while torturing the body is painful, fruitless, and clouds clarity. Awakening lives along the Middle Way, meeting basic needs without indulgence or self-punishment."
       },
       {
         "type": "numbered_card",
@@ -187,11 +191,11 @@
       },
       {
         "type": "heading",
-        "text": "The First Student Awakens"
+        "text": "The First Breakthrough"
       },
       {
         "type": "paragraph",
-        "text": "As he finished explaining how this worked, something clicked for Kondanna, the oldest of the five friends. He realized on the spot that whatever arises is subject to change and passing away. The Buddha smiled and said, \"Kondanna gets it!\"—and just like that, the first student was onboard, and the teaching was officially underway."
+        "text": "As he finished explaining how this worked, the \"Dhamma eye\" (clear insight into origination and cessation) opened for Koṇḍañña, the oldest of the five companions, as he saw that whatever is subject to arising is also subject to cessation. The Buddha uttered his famous exclamation of recognition (\"Koṇḍañña has understood!\" / Aññāsi vata bho Koṇḍañño)—marking a vital first breakthrough while leaving room for deeper work on clinging to a \"self.\""
       },
       {
         "type": "heading",
@@ -233,11 +237,11 @@
       },
       {
         "type": "paragraph",
-        "text": "After the first teaching at the Deer Park in Sarnath, Kondanna had already caught on, and the other four friends were starting to lean in—though they still had old mental habits to sort through. In his first talk, the Buddha had introduced the five parts of human experience (often called the five aggregates) in broad strokes; now he sat down with them to look closely at why none of those pieces is a permanent \"self.\""
+        "text": "In the first teaching at the Deer Park in Sarnath, the Buddha traced suffering back to craving and clinging, and Koṇḍañña had his initial breakthrough—gaining the Dhamma eye and seeing that whatever is subject to arising is subject to cessation. The other four companions had not yet had that breakthrough, and all five still had habits of clinging to work through. To help them move from initial insight to complete liberation, the Buddha examined the deepest place we cling: the assumption of a permanent \"self.\""
       },
       {
         "type": "paragraph",
-        "text": "Back then, most spiritual seekers assumed there had to be a fixed, unchanging core or soul inside you calling the shots. The Buddha took a very direct, practical look at what actually makes up a person from moment to moment."
+        "text": "Back then, most spiritual seekers assumed there had to be a fixed, unchanging core or soul inside you calling the shots. The Buddha took a direct, practical look at what actually makes up a person from moment to moment."
       },
       {
         "type": "heading",
@@ -245,11 +249,11 @@
       },
       {
         "type": "paragraph",
-        "text": "His test was simple: if something were truly a permanent self or inner boss, you'd be able to command it to stay just the way you want and never let it cause you grief. You could say, \"Let my body stay young and strong,\" or \"Let my mood stay upbeat,\" and it would obey."
+        "text": "His test was simple: if any part of our experience were truly a permanent self or inner boss, it wouldn't just obey every wish on demand—we'd also be able to hold it still and exempt it from change. You could say, \"Let my body stay young and strong,\" or \"Let my mood stay upbeat,\" and it would never shift or cause you grief."
       },
       {
         "type": "paragraph",
-        "text": "Instead, every part of our experience shifts, reacts to conditions, and slips out of our control. When we treat temporary mental and physical states as \"me\" or \"mine,\" we set ourselves up for stress and disappointment whenever they change."
+        "text": "Instead, even with good habits and care, every part of our experience reacts to conditions and slips out of permanent control. When we treat temporary physical and mental states as \"me\" or \"mine,\" we set ourselves up for tension and stress whenever conditions change."
       },
       {
         "type": "heading",
@@ -258,44 +262,44 @@
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Form (Body and physical matter)",
-        "body": "Your physical body and the material world you sense are constantly changing—growing, aging, getting tired, and reacting to conditions—rather than acting as a permanent, standalone self."
+        "title": "Form (Embodied matter and physical senses)",
+        "body": "Your physical body and how you experience the material world are constantly shifting—growing, tiring, aging, and reacting to conditions—rather than acting as a permanent, standalone self."
       },
       {
         "type": "numbered_card",
         "number": "2",
         "title": "Feeling (Pleasant, unpleasant, and neutral tones)",
-        "body": "Every experience carries a basic feel—nice, rough, or in-between—that pops up when contact happens and fades just as fast, outside your permanent command."
+        "body": "Every moment carries an immediate baseline tone—pleasant, unpleasant, or neutral—that sparks upon contact and fades just as quickly outside your permanent command."
       },
       {
         "type": "numbered_card",
         "number": "3",
         "title": "Perception (Recognizing and labeling)",
-        "body": "Your mind's habit of spotting a sound, naming a face, or categorizing what's in front of you is a shifting mental process, not a fixed self."
+        "body": "Your mind's habit of spotting a sound, recognizing a face, or naming what's happening (\"a sharp tone,\" \"a setback\") is a shifting interpretive process, not a fixed owner."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Mental Formations (Intentions, impulses, and habits)",
-        "body": "Drives, moods, intentions, and knee-jerk reactions arise and pass depending on conditions rather than serving as an unchangeable owner."
+        "title": "Mental Formations (Reactions, impulses, and habits)",
+        "body": "Once something is labeled, drives, moods, intentions, and knee-jerk reactions (\"defend myself,\" \"avoid this,\" \"hold on\") arise and pass depending on conditions rather than serving as an unchangeable boss."
       },
       {
         "type": "numbered_card",
         "number": "5",
-        "title": "Consciousness (Moment-to-moment awareness)",
-        "body": "Basic awareness of sights, sounds, smells, tastes, touches, and thoughts sparks through changing conditions and isn't a static, independent self."
+        "title": "Consciousness (Moment-to-moment knowing)",
+        "body": "The basic awareness that registers sights, sounds, smells, tastes, touches, and thoughts arises through changing sense-conditions rather than existing as a static, independent observer."
       },
       {
         "type": "heading",
-        "text": "Why Letting Go Brings Freedom"
+        "text": "Why Loosening Your Grip Brings Freedom"
       },
       {
         "type": "paragraph",
-        "text": "The Buddha walked his five friends through a straightforward chain of questions for each of those five pieces: Is it permanent or impermanent? Since it's impermanent and bound to shift, does clinging to it bring lasting ease or tension? And if something is shifting, fragile, and outside your control, does it make sense to call it \"mine,\" \"what I am,\" or \"my self\"?"
+        "text": "The Buddha walked his five friends through a straightforward chain of questions for each of those five processes: Is it permanent or impermanent? Since it's impermanent and bound to shift, does clinging to it bring lasting ease or tension? And if something is shifting, fragile, and outside your permanent control, does it make sense to call it \"mine,\" \"what I am,\" or \"my self\"?"
       },
       {
         "type": "paragraph",
-        "text": "Each time, the answer came back no. Seeing all five pieces—past, present, or future; close or far; coarse or subtle—for what they actually are takes the wind out of obsessive clinging. When the mind stops gripping what can't hold still, desire loosens and real freedom opens up. By the end of the talk, all five friends had let go of that grasping and reached full awakening."
+        "text": "Each time, the answer came back no. Hearing this analysis across all five aggregates—past, present, or future; coarse or subtle—freed the minds of all five companions from clinging and brought them to full liberation (arahantship). In everyday life, you don't have to flip that switch all at once: simply noticing a passing mood, body ache, or knee-jerk reaction as a temporary process rather than \"who I am\" loosens its grip and gives you room to breathe."
       },
       {
         "type": "heading",
@@ -322,7 +326,7 @@
   {
     "id": 3,
     "title": "The First Sangha and Early Teachings",
-    "summary": "How Yasa's restless night in Varanasi led him to the Buddha, sparked a growing community of sixty-one awakened teachers, and sent early disciples out to teach with care.",
+    "summary": "How Yasa's restless night in Varanasi led him to the Buddha, sparked a growing community of sixty awakened teachers alongside the Buddha, and sent early disciples out to teach with care.",
     "content": "",
     "blocks": [
       {
@@ -331,7 +335,7 @@
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, the Buddha unpacked not-self across the five parts of human experience at Sarnath, helping his five companions let go of clinging and reach awakening. Soon after, the quiet of early morning in nearby Varanasi was broken by footsteps—a wealthy young man named Yasa was pacing in distress, weighed down by a restless agitation that comfort and status couldn't touch."
+        "text": "In the last lesson, the Buddha unpacked not-self across the five parts of human experience at Sarnath, helping his five companions let go of clinging and reach full awakening. While those five ascetics had just found inner stillness at the Deer Park, ordinary householders in nearby Varanasi were still wrestling with everyday restlessness. Soon after, the quiet of early morning in the city was broken by footsteps—a wealthy young man named Yasa was pacing in distress, weighed down by an agitation that comfort and status couldn't touch."
       },
       {
         "type": "paragraph",
@@ -347,23 +351,23 @@
       },
       {
         "type": "paragraph",
-        "text": "The Buddha didn't hand him a complicated riddle or scold him for being restless. Speaking calmly and directly, he began talking about generosity, ethical living, and the reward of letting go of what we cling to—then gradually turned to the heart of the Dharma: how clinging stirs up suffering, and how releasing it brings peace."
+        "text": "Rather than handing him a complicated riddle or scolding him for being restless, the Buddha offered a gentle, step-by-step teaching — the gradual talk, or anupubbīkathā. He began with accessible foundations like generosity, ethical living, and the wholesome rewards of letting go, before turning to the heart of the Dharma: how clinging stirs up suffering, and how releasing it brings peace."
       },
       {
         "type": "paragraph",
-        "text": "As the words settled in, the tight knot in Yasa's chest began to loosen. When his father came searching for him in the morning and found him sitting peacefully with the Buddha, the father listened too—and soon became the first layperson to take refuge in the Buddha, the Dharma, and the Sangha."
+        "text": "As the words settled in, the tight knot in Yasa's chest began to loosen. When his father came searching for him in the morning and found him sitting peacefully with the Buddha, he listened as well and became the first layperson to take refuge in the Buddha and the Dharma. Soon after, Yasa ordained and became the sixth awakened disciple (arahant) alongside the five earlier companions; when his father invited the Buddha and Yasa home for a meal, Yasa's mother and former wife also listened and became the first women to take the threefold refuge in the Buddha, the Dharma, and the Sangha."
       },
       {
         "type": "heading",
-        "text": "Sixty-One Teachers Head Out"
+        "text": "Sixty Awakened Disciples Head Out"
       },
       {
         "type": "paragraph",
-        "text": "Word moved fast through Yasa's circle. Dozens of his close friends came to listen, practice, and join the community, until sixty men had reached awakening alongside the Buddha."
+        "text": "Word moved quickly after Yasa's friends came to see him and heard the same teachings. Dozens of his close companions joined the community and practiced until sixty men had reached awakening alongside the Buddha."
       },
       {
         "type": "paragraph",
-        "text": "One morning, the Buddha gathered the sixty disciples and looked out at them. \"Go, mendicants,\" he told them, \"and wander for the welfare and happiness of many, out of compassion for the world. Teach the Dharma that is good in the beginning, good in the middle, and good in the end. There are beings with little dust in their eyes who are falling away because they do not hear the Dharma; they will come to understand it.\""
+        "text": "One morning, the Buddha gathered the sixty awakened disciples and looked out at them. \"Go, mendicants,\" he told them, \"and wander for the welfare and happiness of many, out of compassion for the world. Teach the Dharma that is good in the beginning, good in the middle, and good in the end. There are beings with little dust in their eyes who are falling away because they do not hear the Dharma; they will come to understand it.\""
       },
       {
         "type": "heading",
@@ -378,8 +382,8 @@
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Simple, Grounded Living",
-        "body": "Early followers lived lightly—relying on basic robes, alms food, and simple shelter—so daily survival didn't swallow up all their attention or pull them back into chasing status and comfort."
+        "title": "Contentment With Little (Appicchatā)",
+        "body": "Early followers lived lightly—relying on basic robes, alms food, and simple shelter—so needing very little freed up their attention and kept them from getting pulled back into chasing status and comfort."
       },
       {
         "type": "numbered_card",
@@ -390,8 +394,8 @@
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Learning Through Shared Practice",
-        "body": "Living and practicing alongside others offered a mirror for old habits like impatience, pride, or defensiveness, making it easier to catch those patterns early and let them go."
+        "title": "Shared Fellowship and Mutual Support",
+        "body": "Walking alongside companions gave early practitioners honest encouragement and a mirror for old habits like impatience, pride, or defensiveness, making it easier to spot and release those patterns early."
       },
       {
         "type": "heading",
@@ -399,11 +403,11 @@
       },
       {
         "type": "paragraph",
-        "text": "As the sixty disciples traveled outward, the early movement naturally expanded beyond lone wanderers and spiritual seekers. Laypeople—men and women going about family life, work, and community roles—began supporting the Sangha and applying the Dharma in their own everyday lives."
+        "text": "Beginning with Yasa's household and growing as the sixty disciples traveled outward, the early movement naturally expanded beyond lone wanderers and renunciants. Laypeople—men and women going about family life, work, and community roles—began supporting the Sangha and applying the Dharma in their own everyday lives."
       },
       {
         "type": "paragraph",
-        "text": "That balance between dedicated teachers and everyday lay supporters gave the early teachings roots. Instead of staying locked in one quiet corner of Sarnath, the Dharma started becoming a living path that ordinary people could test, practice, and share."
+        "text": "That balance between dedicated teachers and everyday lay supporters gave the early teachings roots. Instead of staying locked in one quiet corner of Sarnath, the Dharma started becoming a living path that ordinary people could test in daily choices and conversations—setting the stage for a practical compass they could use day to day."
       },
       {
         "type": "heading",
@@ -417,7 +421,7 @@
         "type": "numbered_card",
         "number": "1",
         "title": "Mahāvagga of the Vinaya Piṭaka (Mv 1.7–1.11)",
-        "body": "The monastic narrative recounting the story of Yasa and his friends, the growth of the first sixty awakened disciples, and the Buddha's instruction to travel and teach the Dharma for the welfare and happiness of many."
+        "body": "The monastic narrative recounting the story of Yasa, his family and friends, the growth of the first sixty awakened disciples, and the Buddha's instruction to travel and teach the Dharma for the welfare and happiness of many."
       },
       {
         "type": "numbered_card",
@@ -443,7 +447,7 @@
       },
       {
         "type": "paragraph",
-        "text": "That is where the Noble Eightfold Path comes in. First introduced in the Deer Park at Sarnath, it isn't a rigid checklist or a test of perfection; it is a practical compass made up of eight interconnected habits that help you steer steadily through real life."
+        "text": "That is where the Noble Eightfold Path comes in. First named in the Deer Park at Sarnath as the fourth truth—the way leading to the cessation of suffering—and unpacked in detail across early discourses, it isn't a rigid checklist or a test of perfection; it is a practical compass made up of eight interconnected habits that help you steer steadily through real life."
       },
       {
         "type": "heading",
@@ -643,7 +647,7 @@
         "type": "numbered_card",
         "number": "2",
         "title": "Sigālovāda Sutta (DN 31 — \"The Discourse to Sigāla\")",
-        "body": "Shows how ethical commitments like avoiding harm, theft, falsehood, and heedlessness shape healthy relationships and everyday life."
+        "body": "Highlights lay ethical conduct—including avoiding the four defilements of action (taking life, taking what is not given, sexual misconduct, and false speech) alongside heedlessness—as foundational to healthy relationships and community life."
       }
     ]
   },
@@ -743,7 +747,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Think of an unfocused mind like a lantern flickering in a drafty hallway; concentration shields the flame so the light becomes steady and clear. By gently returning to a single anchor—such as the breath—each time attention wanders, restlessness gradually settles, scattered energy gathers, and the mind becomes calm, clear, and resilient enough to see things as they really are."
+        "text": "Think of an unfocused mind like a lantern flickering in a drafty hallway; concentration shields the flame so the light becomes steady and clear. Using a practical anchor such as the breath to steady attention—and progressing through deeper stages of collected composure (samādhi / jhāna)—helps restlessness settle, gathers scattered energy, and leaves the mind calm, clear, and resilient enough to see things as they really are."
       },
       {
         "type": "heading",

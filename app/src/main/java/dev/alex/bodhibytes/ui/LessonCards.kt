@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -41,6 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -106,27 +106,24 @@ private fun CardLabel(text: String, color: Color = MaterialTheme.colorScheme.pri
 }
 
 @Composable
-fun WelcomeCard(
-    @Suppress("UNUSED_PARAMETER") lesson: Lesson,
-    isDarkMode: Boolean = false
+fun LessonCompletionButton(
+    isCompleted: Boolean,
+    lessonTitle: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    buttonSize: Dp = 28.dp,
+    iconSize: Dp = 20.dp
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = CardShape,
-        border = cardBorder(),
-        elevation = CardDefaults.cardElevation(0.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isDarkMode) Color(0xFF1D2430) else Color(0xFFEDF1F7),
-            contentColor = MaterialTheme.colorScheme.onSurface
-        )
+    IconButton(
+        onClick = onClick,
+        modifier = modifier.size(buttonSize)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .defaultMinSize(minHeight = 20.dp)
-                .padding(horizontal = 16.dp, vertical = 10.dp)
-        ) {
-        }
+        Icon(
+            imageVector = if (isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+            contentDescription = if (isCompleted) "Mark $lessonTitle incomplete" else "Mark $lessonTitle completed",
+            tint = if (isCompleted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(iconSize)
+        )
     }
 }
 
@@ -211,6 +208,7 @@ fun LessonCard(
     lesson: Lesson,
     @Suppress("UNUSED_PARAMETER") showSummary: Boolean = true,
     isExpandedLesson: Boolean = false,
+    isFeaturedIntro: Boolean = false,
     isCompleted: Boolean = false,
     progressFraction: Float? = null,
     onToggleCompleted: (() -> Unit)? = null,
@@ -220,15 +218,23 @@ fun LessonCard(
         if (isCompleted) null
         else progressFraction?.takeIf { it > 0f }?.coerceIn(0.03f, 0.99f)
     }
+    val containerColor = when {
+        isExpandedLesson -> MaterialTheme.colorScheme.surfaceVariant
+        isFeaturedIntro -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.28f)
+        else -> MaterialTheme.colorScheme.surface
+    }
+    val border = if (isFeaturedIntro) {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f))
+    } else {
+        cardBorder()
+    }
 
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = CardShape,
-        border = cardBorder(),
+        border = border,
         elevation = CardDefaults.cardElevation(0.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isExpandedLesson) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface
-        )
+        colors = CardDefaults.cardColors(containerColor = containerColor)
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             val hasStatusBadge = isCompleted || inProgressFraction != null
@@ -251,6 +257,9 @@ fun LessonCard(
                     }
                 }
                 Spacer(Modifier.height(4.dp))
+            } else if (isFeaturedIntro) {
+                CardLabel("ORIENTATION")
+                Spacer(Modifier.height(4.dp))
             }
 
             Row(
@@ -261,22 +270,16 @@ fun LessonCard(
                 Text(
                     text = lesson.title,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = if (isFeaturedIntro) FontWeight.Bold else FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f)
                 )
                 if (onToggleCompleted != null) {
-                    IconButton(
-                        onClick = onToggleCompleted,
-                        modifier = Modifier.size(28.dp)
-                    ) {
-                        Icon(
-                            imageVector = if (isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                            contentDescription = if (isCompleted) "Mark ${lesson.title} incomplete" else "Mark ${lesson.title} completed",
-                            tint = if (isCompleted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
+                    LessonCompletionButton(
+                        isCompleted = isCompleted,
+                        lessonTitle = lesson.title,
+                        onClick = onToggleCompleted
+                    )
                 }
             }
 

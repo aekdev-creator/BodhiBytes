@@ -52,7 +52,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -65,6 +64,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 @Serializable
@@ -388,6 +390,7 @@ enum class ReadingLineSpacing(val key: String, val label: String, val lineHeight
     }
 }
 
+@Serializable
 data class LessonProgress(
     val index: Int = 0,
     val offset: Int = 0,
@@ -454,6 +457,52 @@ const val KEY_READING_FONT_SIZE = "reading_font_size"
 const val KEY_READING_LINE_SPACING = "reading_line_spacing"
 const val KEY_KEEP_SCREEN_AWAKE = "keep_screen_awake"
 
+private val progressJsonCodec = Json {
+    ignoreUnknownKeys = true
+    encodeDefaults = true
+}
+
+private val progressMapSerializer = MapSerializer(Int.serializer(), LessonProgress.serializer())
+
+private fun decodeProgressMap(
+    sharedPreferences: SharedPreferences,
+    codec: Json = progressJsonCodec
+): Map<Int, LessonProgress> {
+    val rawJson = sharedPreferences.getString(KEY_LESSON_PROGRESS_MAP, null)
+    if (!rawJson.isNullOrBlank()) {
+        val decodedMap: Map<Int, LessonProgress>? = runCatching {
+            codec.decodeFromString(progressMapSerializer, rawJson)
+        }.getOrNull()
+
+        if (decodedMap != null && decodedMap.isNotEmpty()) {
+            return decodedMap.mapValues { (_, p) ->
+                LessonProgress(
+                    index = p.index.coerceAtLeast(0),
+                    offset = p.offset.coerceAtLeast(0),
+                    completed = p.completed
+                )
+            }
+        }
+
+        // Fall back to legacy delimited format for existing installs.
+        val legacyParsed = rawJson.split(';').mapNotNull { entry ->
+            val parts = entry.split(':')
+            if (parts.size != 4) return@mapNotNull null
+            val id = parts[0].toIntOrNull() ?: return@mapNotNull null
+            val index = parts[1].toIntOrNull()?.coerceAtLeast(0) ?: 0
+            val offset = parts[2].toIntOrNull()?.coerceAtLeast(0) ?: 0
+            val completed = parts[3].toBooleanStrictOrNull() ?: false
+            id to LessonProgress(index = index, offset = offset, completed = completed)
+        }.toMap()
+        if (legacyParsed.isNotEmpty()) return legacyParsed
+    }
+
+    val legacyId = sharedPreferences.getInt(KEY_LAST_READ_LESSON_ID, -1).takeIf { it != -1 } ?: return emptyMap()
+    val legacyIndex = sharedPreferences.getInt(KEY_LAST_READ_SCROLL_INDEX, 0).coerceAtLeast(0)
+    val legacyOffset = sharedPreferences.getInt(KEY_LAST_READ_SCROLL_OFFSET, 0).coerceAtLeast(0)
+    return mapOf(legacyId to LessonProgress(index = legacyIndex, offset = legacyOffset, completed = false))
+}
+
 @Stable
 class BodhiBytesAppState(
     private val sharedPreferences: SharedPreferences,
@@ -471,7 +520,7 @@ class BodhiBytesAppState(
     var bookmarksScrollIndex by mutableIntStateOf(0)
     var bookmarksScrollOffset by mutableIntStateOf(0)
 
-    var lessonProgressById by mutableStateOf(readLessonProgressMap())
+    var lessonProgressById by mutableStateOf(decodeProgressMap(sharedPreferences))
         private set
 
     var lastReadLessonId by mutableStateOf(
@@ -552,40 +601,17 @@ class BodhiBytesAppState(
         }
     }
 
-    private fun readLessonProgressMap(): Map<Int, LessonProgress> {
-        val raw = sharedPreferences.getString(KEY_LESSON_PROGRESS_MAP, null)
-        if (!raw.isNullOrBlank()) {
-            val parsed = raw.split(';').mapNotNull { entry ->
-                val parts = entry.split(':')
-                if (parts.size != 4) return@mapNotNull null
-                val id = parts[0].toIntOrNull() ?: return@mapNotNull null
-                val index = parts[1].toIntOrNull()?.coerceAtLeast(0) ?: 0
-                val offset = parts[2].toIntOrNull()?.coerceAtLeast(0) ?: 0
-                val completed = parts[3].toBooleanStrictOrNull() ?: false
-                id to LessonProgress(index = index, offset = offset, completed = completed)
-            }.toMap()
-            if (parsed.isNotEmpty()) return parsed
-        }
-
-        val legacyId = sharedPreferences.getInt(KEY_LAST_READ_LESSON_ID, -1).takeIf { it != -1 } ?: return emptyMap()
-        val legacyIndex = sharedPreferences.getInt(KEY_LAST_READ_SCROLL_INDEX, 0).coerceAtLeast(0)
-        val legacyOffset = sharedPreferences.getInt(KEY_LAST_READ_SCROLL_OFFSET, 0).coerceAtLeast(0)
-        return mapOf(legacyId to LessonProgress(index = legacyIndex, offset = legacyOffset, completed = false))
-    }
-
     private fun persistProgress(activeLessonId: Int?, progressMap: Map<Int, LessonProgress>) {
         lastReadLessonId = activeLessonId
         lessonProgressById = progressMap
-        val encoded = progressMap.entries.joinToString(";") { (id, p) ->
-            "$id:${p.index}:${p.offset}:${p.completed}"
-        }
+        val encodedJson = progressJsonCodec.encodeToString(progressMapSerializer, progressMap)
         sharedPreferences.edit().apply {
             if (activeLessonId == null) {
                 remove(KEY_LAST_READ_LESSON_ID)
             } else {
                 putInt(KEY_LAST_READ_LESSON_ID, activeLessonId)
             }
-            putString(KEY_LESSON_PROGRESS_MAP, encoded)
+            putString(KEY_LESSON_PROGRESS_MAP, encodedJson)
             apply()
         }
     }
@@ -763,8 +789,9 @@ fun BodhiBytesApp() {
         currentScreen = AppScreen.List
     }
 
+    val lessonsById = remember(allLessons) { allLessons.associateBy { it.id } }
     val orderedLessons = remember(allLessons) { CurriculumStructure.orderedLessons(allLessons) }
-    val lastReadLesson = remember(allLessons, appState.lastReadLessonId) { appState.lastReadLessonId?.let { id -> allLessons.find { it.id == id } } }
+    val lastReadLesson = remember(lessonsById, appState.lastReadLessonId) { appState.lastReadLessonId?.let { id -> lessonsById[id] } }
 
     fun navigateAndClose(screen: AppScreen) { scope.launch { drawerState.close() }; currentScreen = screen }
     fun openLesson(lesson: Lesson, recordOpened: Boolean = false) {
@@ -858,7 +885,7 @@ fun BodhiBytesApp() {
                     )
                 }
                 is AppScreen.Detail -> {
-                    val activeLesson = allLessons.find { it.id == screen.lessonId }
+                    val activeLesson = lessonsById[screen.lessonId]
                     if (activeLesson != null) {
                         val currentIndex = orderedLessons.indexOfFirst { it.id == activeLesson.id }
                         val nextLesson = if (currentIndex in 0 until orderedLessons.lastIndex) orderedLessons[currentIndex + 1] else null
