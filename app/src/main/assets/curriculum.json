@@ -2,7 +2,7 @@
   {
     "id": 0,
     "title": "Welcome to BodhiBytes",
-    "summary": "An orientation to how this guide and the twenty lessons that follow connect classical Buddhist stories, inner steadiness, everyday habits, and human cooperation—without requiring a monastery or a rigid script.",
+    "summary": "A concise orientation to how BodhiBytes connects practical Buddhist teachings, everyday mindfulness, social cooperation, and compassionate action—without requiring a monastery or prior background.",
     "content": "",
     "blocks": [
       {
@@ -11,43 +11,11 @@
       },
       {
         "type": "paragraph",
-        "text": "When people hear the word \"Buddhism\" or \"philosophy,\" they often picture distant mountaintops, mysterious riddles, or a strict list of rules meant for monks and scholars. Yet at its heart, this tradition began as a remarkably practical response to very ordinary human struggles: how we get tangled up in craving, reactivity, regret, and isolation—and how we can learn to meet life with clearer eyes and a steadier heart."
+        "text": "People often picture Buddhism or philosophy as distant mountaintops, mysterious riddles, or rigid rules meant only for monks and scholars. At its root, though, this tradition offers grounded tools for everyday human struggles—craving, reactivity, regret, and isolation—so we can meet life with clearer eyes and a steadier heart."
       },
       {
         "type": "paragraph",
-        "text": "Across these lessons, you will meet figures that include Siddhartha Gautama, Zen cooks, hermits, Tibetan teachers, and everyday people navigating grief, anger, and shared work. You do not need prior background knowledge, special beliefs, or a quiet retreat to get value from these stories—only a willingness to test what makes sense in your own daily life."
-      },
-      {
-        "type": "heading",
-        "text": "How the Arc of These Lessons Unfolds"
-      },
-      {
-        "type": "paragraph",
-        "text": "Rather than treating inner peace and outer life as two separate worlds, this curriculum moves through four connected threads:"
-      },
-      {
-        "type": "numbered_card",
-        "number": "1",
-        "title": "Seeing Clearly and Letting Go",
-        "body": "Starting with the Buddha's earliest teachings on the Middle Way, suffering, non-self, and the Eightfold Path—looking honestly at what stirs up tension inside us and what loosens its grip."
-      },
-      {
-        "type": "numbered_card",
-        "number": "2",
-        "title": "Practice Inside Ordinary Moments",
-        "body": "Moving from quiet reflection into everyday tasks, simple encounters, passing thoughts, grief, and hard work—seeing how awareness shows up while washing rice, sharing tea, or carrying setbacks."
-      },
-      {
-        "type": "numbered_card",
-        "number": "3",
-        "title": "Cooperation, Trust, and Interdependence",
-        "body": "Widening the lens from individual habits to shared spaces—how communities solve free-rider problems, build social trust, and shape one another through interlocking conditions."
-      },
-      {
-        "type": "numbered_card",
-        "number": "4",
-        "title": "Emptiness, Grounding, and Compassionate Action",
-        "body": "Exploring how insight into dependent arising and emptiness frees us from rigid views and egoic reactivity, giving rise to steady confidence and skillful action in the world."
+        "text": "Across these lessons, you will encounter Siddhartha Gautama, Zen cooks, hermits, Tibetan teachers, and ordinary people navigating grief, anger, and shared work. No prior background, special beliefs, or quiet retreat is required—only an openness to test what makes sense in daily life."
       },
       {
         "type": "heading",
@@ -55,25 +23,25 @@
       },
       {
         "type": "paragraph",
-        "text": "Treat each lesson like a lens rather than a test of perfection. You don't have to overhaul your whole life in a day or force yourself to feel calm on command."
+        "text": "Approach each lesson as a lens rather than a test of perfection:"
       },
       {
         "type": "numbered_card",
         "number": "1",
         "title": "Notice One Pattern at a Time",
-        "body": "Pick one idea—a moment of reactivity, a hurried chore, a tense conversation, or an unspoken group norm—and watch how it plays out in real time."
+        "body": "Pick a single habit, trigger, or group norm and observe how it unfolds in real time."
       },
       {
         "type": "numbered_card",
         "number": "2",
         "title": "Skip Self-Judgment When You Slip",
-        "body": "Noticing an old habit or an impatient response isn't a failure; it is the exact moment you have room to choose differently next time."
+        "body": "Spotting an old reflex isn't a failure; it is the opening to choose differently next time."
       },
       {
         "type": "numbered_card",
         "number": "3",
         "title": "Keep What Works, Test the Rest",
-        "body": "Let the stories and frameworks prove their usefulness through honest observation in your own relationships, work, and inner weather."
+        "body": "Let the ideas prove their value through honest observation in your relationships, work, and daily mood."
       },
       {
         "type": "heading",
@@ -81,29 +49,29 @@
       },
       {
         "type": "paragraph",
-        "text": "This introductory overview previews the early Buddhist discourses, Zen and Tibetan teachings, and collaborative insights explored across the full series:"
+        "text": "This guide draws together three main perspectives across the series:"
       },
       {
         "type": "numbered_card",
         "number": "1",
         "title": "Early Buddhist Discourses (Pāli Nikāyas / Āgamas)",
-        "body": "Foundational teachings on the Middle Way, ethical conduct (sīla), mindfulness, loving-kindness (mettā), dependent arising (paṭiccasamuppāda), and wise engagement with conflict."
+        "body": "Foundational teachings on the Middle Way, ethical conduct (sīla), mindfulness, loving-kindness (mettā), dependent arising (paṭiccasamuppāda), and working through conflict."
       },
       {
         "type": "numbered_card",
         "number": "2",
         "title": "Madhyamaka Philosophy and Zen and Tibetan Traditions",
-        "body": "Classical Indian Madhyamaka reflections on dependent arising and emptiness (śūnyatā), alongside Zen and Tibetan teachings on everyday practice, non-duality of action and awareness, compassion, and the six perfections (pāramitās)."
+        "body": "Reflections on dependent arising and emptiness (śūnyatā), alongside Zen and Tibetan teachings on everyday practice, non-duality of action and awareness, compassion, and the six perfections (pāramitās)."
       },
       {
         "type": "numbered_card",
         "number": "3",
         "title": "Human Cooperation and Commons Studies",
-        "body": "Perspectives on how trust, norms, institutions, and conditional interdependence shape how people work together in everyday life."
+        "body": "Insights into how trust, norms, institutions, and conditional interdependence shape how people work together."
       },
       {
         "type": "paragraph",
-        "text": "With that map in hand, our story begins at the very start of the tradition—when Siddhartha Gautama stepped away from the Bodhi tree and walked to a quiet deer park to share what he had discovered."
+        "text": "With that overview in place, we begin at the start of the story—when Siddhartha Gautama left the Bodhi tree and walked to a quiet deer park to share what he had discovered."
       }
     ]
   },
@@ -262,31 +230,31 @@
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Form (Embodied matter and physical senses)",
+        "title": "Form (Embodied Matter and Physical Senses)",
         "body": "Your physical body and how you experience the material world are constantly shifting—growing, tiring, aging, and reacting to conditions—rather than acting as a permanent, standalone self."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Feeling (Pleasant, unpleasant, and neutral tones)",
+        "title": "Feeling (Pleasant, Unpleasant, and Neutral Tones)",
         "body": "Every moment carries an immediate baseline tone—pleasant, unpleasant, or neutral—that sparks upon contact and fades just as quickly outside your permanent command."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Perception (Recognizing and labeling)",
+        "title": "Perception (Recognizing and Labeling)",
         "body": "Your mind's habit of spotting a sound, recognizing a face, or naming what's happening (\"a sharp tone,\" \"a setback\") is a shifting interpretive process, not a fixed owner."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Mental Formations (Reactions, impulses, and habits)",
+        "title": "Mental Formations (Reactions, Impulses, and Habits)",
         "body": "Once something is labeled, drives, moods, intentions, and knee-jerk reactions (\"defend myself,\" \"avoid this,\" \"hold on\") arise and pass depending on conditions rather than serving as an unchangeable boss."
       },
       {
         "type": "numbered_card",
         "number": "5",
-        "title": "Consciousness (Moment-to-moment knowing)",
+        "title": "Consciousness (Moment-to-Moment Knowing)",
         "body": "The basic awareness that registers sights, sounds, smells, tastes, touches, and thoughts arises through changing sense-conditions rather than existing as a static, independent observer."
       },
       {
@@ -295,11 +263,27 @@
       },
       {
         "type": "paragraph",
-        "text": "The Buddha walked his five friends through a straightforward chain of questions for each of those five processes: Is it permanent or impermanent? Since it's impermanent and bound to shift, does clinging to it bring lasting ease or tension? And if something is shifting, fragile, and outside your permanent control, does it make sense to call it \"mine,\" \"what I am,\" or \"my self\"?"
+        "text": "The Buddha asked his five friends three simple questions about each of those five parts of experience:"
       },
       {
         "type": "paragraph",
-        "text": "Each time, the answer came back no. Hearing this analysis across all five aggregates—past, present, or future; coarse or subtle—freed the minds of all five companions from clinging and brought them to full liberation (arahantship). In everyday life, you don't have to flip that switch all at once: simply noticing a passing mood, body ache, or knee-jerk reaction as a temporary process rather than \"who I am\" loosens its grip and gives you room to breathe."
+        "text": "Does it last forever, or does it change?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Since it changes, does holding onto it bring peace or stress?"
+      },
+      {
+        "type": "paragraph",
+        "text": "And if something shifts, breaks down, and can't be permanently controlled, does it make sense to call it \"mine,\" \"who I am,\" or \"my self\"?"
+      },
+      {
+        "type": "paragraph",
+        "text": "The answer to those questions was always no. Looking closely at all five parts—whether past, present, or future—helped his five friends let go of clinging and reach full freedom (arahantship)."
+      },
+      {
+        "type": "paragraph",
+        "text": "In everyday life, you don't have to do all of that at once: simply seeing a passing mood, ache, or knee-jerk reaction as temporary rather than \"who I am\" eases the pressure and gives you room to breathe."
       },
       {
         "type": "heading",
