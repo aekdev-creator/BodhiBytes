@@ -155,15 +155,9 @@ object CurriculumStructure {
         ),
         CurriculumModuleSpec(
             key = "grief_compassion_and_social_trust",
-            title = "Grief, Compassion & Social Trust",
-            summary = "Working through regret and grief, practicing loving-kindness and compassion, and sustaining cooperation and social trust.",
+            title = "Grief, Compassion & Healthy Boundaries",
+            summary = "Working through regret and grief, and practicing loving-kindness, compassion, and sustainable boundaries in everyday life.",
             lessonIds = listOf(11, 12, 13, 14)
-        ),
-        CurriculumModuleSpec(
-            key = "interdependence_and_bodhisattva_way",
-            title = "Interdependence & The Bodhisattva Way",
-            summary = "Dependent arising, human cooperation, Nāgārjuna and Āryadeva on emptiness, handling disruption, inner grounding, and the Six Perfections.",
-            lessonIds = listOf(15, 16, 17, 18, 19, 20)
         )
     )
 
@@ -586,11 +580,6 @@ class BodhiBytesAppState(
         val lessonToModuleKey = buildMap {
             CurriculumStructure.modules.forEach { module ->
                 module.lessonIds.forEach { lessonId -> put(lessonId, module.key) }
-            }
-            allLessons.forEach { lesson ->
-                if (lesson.id !in this && !CurriculumStructure.isStandaloneHomeLesson(lesson.id)) {
-                    put(lesson.id, "additional_lessons")
-                }
             }
         }
         val inferredKeys = activeLessonIds.mapNotNull { lessonToModuleKey[it] }.toSet()

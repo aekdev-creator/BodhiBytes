@@ -214,24 +214,10 @@ fun LessonListScreen(
         if (allLessons.isEmpty()) emptyList()
         else {
             val byId = allLessons.associateBy { it.id }
-            val configuredIds = CurriculumStructure.modules.flatMap { it.lessonIds }.toSet()
-            val sections = CurriculumStructure.modules.mapNotNull { spec ->
+            CurriculumStructure.modules.mapNotNull { spec ->
                 val lessons = spec.lessonIds.distinct().mapNotNull { byId[it] }
                 if (lessons.isEmpty()) null else ModuleSectionUi(spec, lessons)
             }
-            val ungrouped = allLessons
-                .filter { it.id !in configuredIds && !CurriculumStructure.isStandaloneHomeLesson(it.id) }
-                .sortedWith(compareBy({ it.order ?: Int.MAX_VALUE }, { it.id }))
-            if (ungrouped.isEmpty()) sections
-            else sections + ModuleSectionUi(
-                spec = CurriculumModuleSpec(
-                    key = "additional_lessons",
-                    title = "Additional Lessons",
-                    summary = "Extra lessons outside the primary modules.",
-                    lessonIds = ungrouped.map { it.id }
-                ),
-                lessons = ungrouped
-            )
         }
     }
 
@@ -813,7 +799,7 @@ fun AboutScreen(onBackClick: () -> Unit) {
         listOf(
             AboutFeatureHighlight(
                 title = "Structured Curriculum",
-                description = "Explore $totalLessonCount core lessons (plus an introductory orientation) spanning early Buddhist teachings, Zen stories, grief and compassion, social trust, dependent arising, and the bodhisattva path."
+                description = "Explore $totalLessonCount core lessons (plus an introductory orientation) spanning early Buddhist teachings, Zen stories, and grief and compassion in everyday life."
             ),
             AboutFeatureHighlight(
                 title = "Self-Paced Reading & Progress",
@@ -883,7 +869,7 @@ fun AboutScreen(onBackClick: () -> Unit) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                         Text(
-                            text = "BodhiBytes is an offline study companion connecting classical Buddhist stories, inner steadiness, everyday habits, and human cooperation for practical daily life.",
+                            text = "BodhiBytes is an offline study companion connecting classical Buddhist stories, inner steadiness, and everyday habits for practical daily life.",
                             style = MaterialTheme.typography.bodyMedium,
                             lineHeight = 21.sp,
                             color = MaterialTheme.colorScheme.onSurface
