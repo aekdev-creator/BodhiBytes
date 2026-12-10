@@ -339,7 +339,11 @@
       },
       {
         "type": "paragraph",
-        "text": "As the words settled in, the tight knot in Yasa's chest began to loosen. When his father came searching for him in the morning and found him sitting peacefully with the Buddha, he listened as well and became the first layperson to take refuge in the Buddha and the Dharma. Soon after, Yasa ordained and became the sixth awakened disciple (arahant) alongside the five earlier companions; when his father invited the Buddha and Yasa home for a meal, Yasa's mother and former wife also listened and became the first women to take the threefold refuge in the Buddha, the Dharma, and the Sangha."
+        "text": "As the words settled in, the tight knot in Yasa's chest began to loosen. When his father came searching for him in the morning and found him sitting peacefully with the Buddha, he listened as well and became the first person to take refuge in the Buddha and the Dharma. At that early moment—before the monastic community had taken shape as a distinct order and before Yasa himself entered the path as a monk—refuge was spoken of in terms of the Buddha and the Dharma rather than a separate Sangha."
+      },
+      {
+        "type": "paragraph",
+        "text": "Soon after, Yasa went forth as a monk and became the sixth awakened disciple (arahant) alongside the five earlier companions. When his father later invited the Buddha and Yasa home for a meal, Yasa's mother and former wife listened to the teaching as well and became the first women to take the threefold refuge in the Buddha, the Dharma, and the Sangha."
       },
       {
         "type": "heading",
@@ -447,55 +451,55 @@
       },
       {
         "type": "heading",
-        "text": "The Eight Habits of the Compass"
+        "text": "The Noble Eightfold Path"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Right View (Seeing Clearly)",
-        "body": "Looking honestly at how things actually work—how clinging creates tension, how experiences shift and pass, and how our choices have consequences—rather than running on assumptions or wishful thinking."
+        "title": "Right View",
+        "body": "Realization of dependent arising and emptiness. Dependent arising means that things are the result of causes and conditions. Emptiness means that what you observe is nothing more than dependent arising."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Right Intention (Shaping Your Direction)",
-        "body": "Guiding your inner stance toward kindness, goodwill, and letting go rather than greed, hostility, or cruelty—especially when something triggers you."
+        "title": "Right Intention",
+        "body": "Cultivating thoughts of renunciation (letting go of craving), goodwill, and harmlessness. Here, renunciation means voluntarily releasing clinging and desire—not giving up joy or living in harsh self-denial."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Right Speech (Speaking With Care and Truth)",
-        "body": "Choosing words that are honest, constructive, and timely—stepping back from lies, harshness, gossip, or talk that stirs up needless conflict."
+        "title": "Right Speech",
+        "body": "Speaking honestly, kindly, and helpfully while avoiding lies, harshness, and gossip. Gossip here refers to idle, divisive, or behind-the-back talk that stirs up friction or hurts someone's standing."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Right Action (Acting Without Harm)",
-        "body": "Making everyday choices around body, relationships, and belongings that respect others and leave your own mind clear rather than weighed down by regret."
+        "title": "Right Action",
+        "body": "Acting without harm, theft, or misconduct so your choices leave no regret. Misconduct refers to harmful or exploitative behavior—especially in relationships and intimacy—that breaks trust or causes pain."
       },
       {
         "type": "numbered_card",
         "number": "5",
-        "title": "Right Livelihood (Earning a Living Skillfully)",
-        "body": "Supporting yourself in ways that don't harm others or compromise your integrity—keeping your daily work aligned with a calm, honest life."
+        "title": "Right Livelihood",
+        "body": "Earning a living through honest, non-harmful work. Livelihood simply means the work, trade, or occupation you do to support yourself and your household day to day."
       },
       {
         "type": "numbered_card",
         "number": "6",
-        "title": "Right Effort (Steady, Balanced Energy)",
-        "body": "Putting energy into letting go of unwholesome habits and cultivating helpful ones without burning yourself out or swinging between apathy and force."
+        "title": "Right Effort",
+        "body": "Putting steady, balanced energy into dropping harmful habits and building helpful ones. Helpful habits are constructive mental and behavioral patterns—like patience, honesty, and care—that ease stress and support clarity."
       },
       {
         "type": "numbered_card",
         "number": "7",
-        "title": "Right Mindfulness (Staying Present in the Moment)",
-        "body": "Noticing what is happening in your body, feelings, mind, and surroundings right now so you don't react automatically on autopilot."
+        "title": "Right Mindfulness",
+        "body": "Staying aware of body, feelings, mind, and habits in the present moment. Mindfulness is an attentive, non-judgmental noticing of what is unfolding right now rather than running on autopilot or getting swept away."
       },
       {
         "type": "numbered_card",
         "number": "8",
-        "title": "Right Concentration (Settling the Mind)",
-        "body": "Gathering scattered attention into a calmer, steadier focus so you can see clearly without getting pulled around by every distraction or spark of emotion."
+        "title": "Right Concentration",
+        "body": "Gathering scattered attention into calm, steady focus. Concentration here means unifying wandering thoughts around a chosen anchor or wholesome object so the mind becomes settled and clear rather than tense or forced."
       },
       {
         "type": "heading",
@@ -540,7 +544,7 @@
   {
     "id": 5,
     "title": "The Five Moral Precepts",
-    "summary": "How the Five Moral Precepts turn the ethical habits of the Eightfold Path compass into everyday guardrails—helping calm inner tension, build trust, and steady the mind.",
+    "summary": "How the Five Moral Precepts zoom in on the ethical pillar of the path—turning Right Speech, Right Action, and Right Livelihood into concrete everyday guardrails that steady the mind.",
     "content": "",
     "blocks": [
       {
@@ -549,57 +553,69 @@
       },
       {
         "type": "paragraph",
-        "text": "In the last lesson, we looked at the Noble Eightfold Path as a daily compass—especially how habits like Right Speech, Right Action, and Right Livelihood help you steer through real moments without getting pulled off course. Knowing what healthy direction looks like is one thing; keeping your footing when you're tired, stressed, or tempted is another."
+        "text": "In the last lesson, we explored the path as a daily compass—eight interconnected habits spanning wisdom, ethical conduct, and mental training."
       },
       {
         "type": "paragraph",
-        "text": "The Five Moral Precepts give you clear, down-to-earth guardrails for that everyday terrain. Rather than acting like strict commandments handed down from above or a scorecard for perfection, they are practical commitments you take on to protect yourself and others from unnecessary harm and inner turbulence."
+        "text": "Within that compass, three factors—Right Speech, Right Action, and Right Livelihood—form the ethical foundation."
+      },
+      {
+        "type": "paragraph",
+        "text": "Knowing which direction to head is one thing; keeping your footing when you are tired, stressed, or caught off guard is another. The Five Moral Precepts zoom directly into that ethical foundation, turning Right Speech, Right Action, and Right Livelihood into clear, practical commitments."
+      },
+      {
+        "type": "paragraph",
+        "text": "Rather than acting as rigid commandments handed down from above or a scorecard for perfection, they serve as voluntary guardrails that protect both you and the people around you from unnecessary harm."
       },
       {
         "type": "heading",
-        "text": "Why Ethical Restraint Calms the Mind"
+        "text": "How Ethical Restraint Supports the Rest of the Path"
       },
       {
         "type": "paragraph",
-        "text": "When we act out of harshness, dishonesty, or impulse, it stirs up tension—both around us and inside our own head. Carrying regret, defensiveness, or secrecy takes a quiet toll and makes it harder for attention to settle."
+        "text": "In the previous lesson, we saw that when your conduct is steady, it becomes much easier to keep your mind calm and attentive. When we act out of harshness, dishonesty, or impulse, it stirs up turbulence—both in our relationships and inside our own heads. Carrying regret, defensiveness, or secrecy creates constant mental static."
       },
       {
         "type": "paragraph",
-        "text": "When your everyday choices leave less fallout to clean up, your mind has more breathing room. Steady conduct creates trust with other people and gives you a cleaner baseline for mindfulness and clear insight."
+        "text": "By putting clear boundaries around speech and behavior first, the Five Precepts reduce that fallout at the source. A cleaner conscience builds trust with others and gives Right Effort, Right Mindfulness, and Right Concentration solid ground to grow on."
       },
       {
         "type": "heading",
         "text": "The Five Moral Precepts in Daily Life"
       },
       {
+        "type": "paragraph",
+        "text": "Each precept gives concrete shape to the ethical habits introduced earlier:"
+      },
+      {
         "type": "numbered_card",
         "number": "1",
-        "title": "Stepping Back From Harming Life",
-        "body": "Choosing non-harm and care toward living beings—moving away from cruelty, anger, or casual violence toward people and animals alike, and cultivating patience and empathy instead."
+        "title": "Refraining From Taking Life",
+        "body": "Putting Right Action into practice at its most basic level—committing to abstain from intentionally killing or ending the life of any living being, human or animal, and cultivating care, restraint, and respect for life instead."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Respecting What Isn't Yours",
-        "body": "Practicing generosity, fairness, and honesty with property, work, and trust—avoiding theft, deceit, manipulation, or taking advantage when someone is vulnerable."
+        "title": "Taking Only What Is Freely Given",
+        "body": "Bringing Right Action and Right Livelihood into how you handle property and resources—committing to abstain from taking what has not been given, whether through theft, taking without permission, or claiming what isn't yours, and practicing honesty and generosity instead."
       },
       {
         "type": "numbered_card",
         "number": "3",
-        "title": "Caring and Integrity in Relationships",
-        "body": "Treating intimacy and close relationships with respect, honesty, and care—avoiding exploitation, betrayal, or emotional harm that breaks trust."
+        "title": "Avoiding Sexual Misconduct",
+        "body": "Grounding Right Action in intimacy and close relationships—committing to conduct in sex and intimacy that is respectful, consensual, and free of exploitation or crossing relationship and trust boundaries."
       },
       {
         "type": "numbered_card",
         "number": "4",
-        "title": "Speaking Truthfully and Constructively",
-        "body": "Choosing honest, reliable words while steering clear of outright lies, harshness, gossip, or speech meant to stir up drama and division."
+        "title": "Refraining From False Speech",
+        "body": "Anchoring Right Speech in truthfulness—committing to speak honestly and reliably while avoiding deliberate lies and misrepresentation, creating a foundation for clear, trustworthy communication."
       },
       {
         "type": "numbered_card",
         "number": "5",
-        "title": "Keeping a Clear Head",
-        "body": "Avoiding intoxicants that dull awareness or weaken self-restraint—not as a moral lecture, but as a practical safeguard so you don't lose your footing on the other four commitments."
+        "title": "Avoiding Intoxicants That Lead to Heedlessness",
+        "body": "Protecting Right Intention and Right Mindfulness—committing to abstain from intoxicants and mind-clouding substances that dull awareness, weaken self-restraint, and make heedlessness and slip-ups on the first four commitments far more likely."
       },
       {
         "type": "heading",
@@ -607,11 +623,11 @@
       },
       {
         "type": "paragraph",
-        "text": "Nobody walks a straight line every single day, and the precepts aren't meant to turn into a source of shame whenever you fall short. If you snap at someone, exaggerate a story, or lose your balance, the point isn't to beat yourself up—it's to notice what tripped you up, repair what needs repairing, and reset your intention."
+        "text": "Just like the path itself, the Five Precepts aren't meant to be a test of perfection or a source of shame when you stumble. Nobody walks a straight line every single day. If you exaggerate a story, act carelessly, or lose your balance, the point isn't to beat yourself up—it is to use the same present-moment awareness from the previous lesson to notice what tripped you up, repair what needs repairing, and reset your intention."
       },
       {
         "type": "paragraph",
-        "text": "Over time, small, consistent choices reshape your habits from the inside out. Used as a steady compass alongside the rest of the path, the Five Precepts help keep everyday life grounded, humane, and clear."
+        "text": "Over time, small, consistent choices reshape your habits from the inside out. Paired with the wider compass of the path, the Five Precepts keep your daily conduct grounded, humane, and clear."
       },
       {
         "type": "heading",
@@ -619,18 +635,18 @@
       },
       {
         "type": "paragraph",
-        "text": "The framing of the Five Moral Precepts as voluntary ethical training that supports calm and clarity comes from early Buddhist teachings:"
+        "text": "The framing of the Five Moral Precepts as voluntary ethical training that supports mental composure and reinforces the path comes from early teachings:"
       },
       {
         "type": "numbered_card",
         "number": "1",
-        "title": "Sāmaññaphala Sutta (DN 2 — \"The Fruits of the Contemplative Life\")",
+        "title": "The Fruits of the Contemplative Life",
         "body": "Presents foundational moral conduct—including abstaining from taking life, taking what is not given, sexual misconduct, false speech, and intoxicants—as the starting ground that leads to mental composure."
       },
       {
         "type": "numbered_card",
         "number": "2",
-        "title": "Sigālovāda Sutta (DN 31 — \"The Discourse to Sigāla\")",
+        "title": "The Discourse to Sigala",
         "body": "Highlights lay ethical conduct—including avoiding the four defilements of action (taking life, taking what is not given, sexual misconduct, and false speech) alongside heedlessness—as foundational to healthy relationships and community life."
       }
     ]
