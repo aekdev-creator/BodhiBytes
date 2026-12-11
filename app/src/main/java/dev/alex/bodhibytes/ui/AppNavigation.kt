@@ -86,7 +86,7 @@ data class Lesson(
                 is StructuredBlock.Paragraph -> block.text
                 is StructuredBlock.Heading -> block.text
                 is StructuredBlock.NumberedCard -> "${block.number}. ${block.title}:${block.body}"
-                is StructuredBlock.KeyValueCard -> "${block.term}:${block.definition}"
+                is StructuredBlock.KeyValueCard -> "${block.term}:${block.definition.replace("|||", "\n")}"
                 is StructuredBlock.Verse -> block.lines.joinToString("\n")
                 is StructuredBlock.Quote -> block.text
                 is StructuredBlock.SourceNote -> block.text
@@ -155,9 +155,9 @@ object CurriculumStructure {
         ),
         CurriculumModuleSpec(
             key = "grief_compassion_and_social_trust",
-            title = "Grief, Compassion & Healthy Boundaries",
-            summary = "Working through regret and grief, and practicing loving-kindness, compassion, and sustainable boundaries in everyday life.",
-            lessonIds = listOf(11, 12, 13, 14)
+            title = "Compassion, Boundaries & Emptiness",
+            summary = "Working through regret and grief, practicing loving-kindness, compassion, sustainable boundaries, and quiet discernment, exploring emptiness and dependent arising, and welcoming tension as training for fortitude.",
+            lessonIds = listOf(11, 12, 13, 14, 15, 16, 17)
         )
     )
 
@@ -196,10 +196,27 @@ sealed interface ContentBlock {
     data class BodyParagraph(val text: String) : ContentBlock
 }
 
+data class ParsedEntryDefinition(
+    val summary: String,
+    val quotes: List<String>
+)
+
+fun parseEntryDefinition(definition: String): ParsedEntryDefinition {
+    val segments = definition.split("|||").map { it.trim() }.filter { it.isNotEmpty() }
+    if (segments.isEmpty()) return ParsedEntryDefinition(summary = "", quotes = emptyList())
+    val summary = segments.first()
+    val quotes = segments.drop(1).map { raw ->
+        val hasOuterQuotes = (raw.startsWith("\"") && raw.endsWith("\"")) ||
+            (raw.startsWith("“") && raw.endsWith("”"))
+        if (hasOuterQuotes && raw.length > 2) raw.substring(1, raw.length - 1).trim() else raw
+    }
+    return ParsedEntryDefinition(summary = summary, quotes = quotes)
+}
+
 fun ContentBlock.readingWeight(): Float = when (this) {
     is ContentBlock.SectionHeading -> 36f
     is ContentBlock.NumberedCard -> (title.length + body.length).coerceAtLeast(80).toFloat()
-    is ContentBlock.KeyValueCard -> (term.length + definition.length).coerceAtLeast(70).toFloat()
+    is ContentBlock.KeyValueCard -> (term.length + definition.length).coerceAtLeast(95).toFloat()
     is ContentBlock.VerseBlock -> lines.sumOf { it.length }.coerceAtLeast(60).toFloat()
     is ContentBlock.QuotedParagraph -> text.length.coerceAtLeast(60).toFloat()
     is ContentBlock.SourceNote -> text.length.coerceAtLeast(60).toFloat() * 0.75f
@@ -363,6 +380,63 @@ val CardShape = RoundedCornerShape(14.dp)
 @Composable
 fun cardBorder() = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
 
+data class HierarchyCardStyle(
+    val containerColor: Color,
+    val border: BorderStroke,
+    val accentColor: Color? = null
+)
+
+@Composable
+fun orientationCardStyle(isDark: Boolean): HierarchyCardStyle {
+    val containerColor = if (isDark) Color(0xFF192332) else Color(0xFFEBF2F8)
+    val borderColor = if (isDark) {
+        Color(0xFF7FA6C9).copy(alpha = 0.35f)
+    } else {
+        Color(0xFF47608B).copy(alpha = 0.30f)
+    }
+    val accentColor = if (isDark) Color(0xFF86BBD8) else Color(0xFF3B5B7A)
+    return HierarchyCardStyle(
+        containerColor = containerColor,
+        border = BorderStroke(1.dp, borderColor),
+        accentColor = accentColor
+    )
+}
+
+@Composable
+fun moduleHeaderStyle(isDark: Boolean, isExpanded: Boolean): HierarchyCardStyle {
+    val containerColor = if (isDark) {
+        if (isExpanded) Color(0xFF222630) else Color(0xFF1D212A)
+    } else {
+        if (isExpanded) Color(0xFFE8ECF2) else Color(0xFFEDF0F4)
+    }
+    val borderColor = if (isDark) {
+        if (isExpanded) MaterialTheme.colorScheme.primary.copy(alpha = 0.35f) else Color(0xFF343B4A)
+    } else {
+        if (isExpanded) MaterialTheme.colorScheme.primary.copy(alpha = 0.28f) else Color(0xFFD5DCE6)
+    }
+    val accentColor = if (isExpanded) MaterialTheme.colorScheme.primary else null
+    return HierarchyCardStyle(
+        containerColor = containerColor,
+        border = BorderStroke(1.dp, borderColor),
+        accentColor = accentColor
+    )
+}
+
+@Composable
+fun lessonCardStyle(isDark: Boolean, isCompleted: Boolean): HierarchyCardStyle {
+    val containerColor = if (isDark) {
+        if (isCompleted) Color(0xFF1A1F28) else Color(0xFF151920)
+    } else {
+        if (isCompleted) Color(0xFFFAFBFD) else Color(0xFFFFFFFF)
+    }
+    val borderColor = if (isDark) Color(0xFF29303D) else Color(0xFFDFE4EC)
+    return HierarchyCardStyle(
+        containerColor = containerColor,
+        border = BorderStroke(1.dp, borderColor),
+        accentColor = null
+    )
+}
+
 enum class ReadingFontSize(val key: String, val label: String, val bodyFontSize: TextUnit, val titleFontSize: TextUnit) {
     SMALL("small", "Small", 13.sp, 15.sp),
     DEFAULT("default", "Default", 14.sp, 16.sp),
@@ -478,7 +552,6 @@ private fun decodeProgressMap(
             }
         }
 
-        // Fall back to legacy delimited format for existing installs.
         val legacyParsed = rawJson.split(';').mapNotNull { entry ->
             val parts = entry.split(':')
             if (parts.size != 4) return@mapNotNull null
@@ -563,6 +636,18 @@ class BodhiBytesAppState(
         if (nextCollapsed != collapsedModuleKeys) {
             collapsedModuleKeys = nextCollapsed
             writeStringSet(KEY_COLLAPSED_MODULE_KEYS, nextCollapsed)
+        }
+    }
+
+    fun collapseAllModules() {
+        val allModuleKeys = CurriculumStructure.modules.map { it.key }.toSet()
+        if (openedModuleKeys.isNotEmpty() || collapsedModuleKeys != allModuleKeys) {
+            openedModuleKeys = emptySet()
+            collapsedModuleKeys = allModuleKeys
+            sharedPreferences.edit()
+                .putStringSet(KEY_OPENED_MODULE_KEYS, emptySet())
+                .putStringSet(KEY_COLLAPSED_MODULE_KEYS, allModuleKeys)
+                .apply()
         }
     }
 
@@ -682,6 +767,10 @@ class BodhiBytesAppState(
         persistProgress(activeLessonId = null, progressMap = resetMap)
     }
 
+    fun resetAllLessonProgress() {
+        persistProgress(activeLessonId = null, progressMap = emptyMap())
+    }
+
     fun updateDarkMode(enabled: Boolean) {
         if (isDarkMode != enabled) { isDarkMode = enabled; sharedPreferences.edit().putBoolean(KEY_DARK_MODE, enabled).apply() }
     }
@@ -754,13 +843,8 @@ fun BodhiBytesApp() {
         val loaded = CurriculumAssetStore.getCurriculum(context, forceRefresh)
         if (loaded.isNotEmpty() || allLessons.isEmpty()) {
             allLessons = loaded
-            appState.syncOpenedModulesFromActivity(loaded)
         }
         appState.isLoadingCurriculum = false
-    }
-
-    LaunchedEffect(allLessons, appState.lastReadLessonId, appState.bookmarkedLessonIds, appState.lessonProgressById) {
-        appState.syncOpenedModulesFromActivity(allLessons)
     }
 
     var currentScreen by rememberSaveable(stateSaver = appScreenSaver) { mutableStateOf<AppScreen>(AppScreen.List) }
@@ -769,20 +853,37 @@ fun BodhiBytesApp() {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
+    LaunchedEffect(allLessons, currentScreen, appState.lastReadLessonId, appState.bookmarkedLessonIds, appState.lessonProgressById) {
+        if (currentScreen !is AppScreen.List) {
+            appState.syncOpenedModulesFromActivity(allLessons)
+        }
+    }
+
+    fun navigateToHome() {
+        appState.collapseAllModules()
+        currentScreen = AppScreen.List
+    }
+
     BackHandler(enabled = drawerState.isOpen) { scope.launch { drawerState.close() } }
     BackHandler(enabled = !drawerState.isOpen && currentScreen is AppScreen.List && (isTopBarSearchActive || searchQuery.isNotEmpty())) {
         searchQuery = ""
         isTopBarSearchActive = false
     }
     BackHandler(enabled = !drawerState.isOpen && currentScreen !is AppScreen.List) {
-        currentScreen = AppScreen.List
+        navigateToHome()
     }
 
     val lessonsById = remember(allLessons) { allLessons.associateBy { it.id } }
     val orderedLessons = remember(allLessons) { CurriculumStructure.orderedLessons(allLessons) }
     val lastReadLesson = remember(lessonsById, appState.lastReadLessonId) { appState.lastReadLessonId?.let { id -> lessonsById[id] } }
 
-    fun navigateAndClose(screen: AppScreen) { scope.launch { drawerState.close() }; currentScreen = screen }
+    fun navigateAndClose(screen: AppScreen) {
+        scope.launch { drawerState.close() }
+        if (screen is AppScreen.List) {
+            appState.collapseAllModules()
+        }
+        currentScreen = screen
+    }
     fun openLesson(lesson: Lesson, recordOpened: Boolean = false) {
         if (recordOpened) appState.recordLessonOpened(lesson.id)
         currentScreen = AppScreen.Detail(lesson.id)
@@ -791,7 +892,7 @@ fun BodhiBytesApp() {
         searchQuery = ""
         isTopBarSearchActive = false
         appState.resetLessonListScrollToTop()
-        currentScreen = AppScreen.List
+        navigateToHome()
     }
 
     val mainNavItems = listOf(
@@ -850,7 +951,7 @@ fun BodhiBytesApp() {
                         onSearchQueryChanged = { query ->
                             searchQuery = query
                             if (query.isNotEmpty()) isTopBarSearchActive = true
-                            if (query.trim().isNotEmpty() && currentScreen !is AppScreen.List) currentScreen = AppScreen.List
+                            if (query.trim().isNotEmpty() && currentScreen !is AppScreen.List) navigateToHome()
                         },
                         lastReadLesson = lastReadLesson,
                         lessonProgressById = appState.lessonProgressById,
@@ -895,14 +996,14 @@ fun BodhiBytesApp() {
                                 onReachedBottom = { appState.markLessonCompleted(activeLesson.id, completed = true) },
                                 onToggleCompleted = { done -> appState.markLessonCompleted(activeLesson.id, completed = done) },
                                 onBookmarkClick = { appState.toggleBookmark(activeLesson.id) },
-                                onBackClick = { currentScreen = AppScreen.List },
+                                onBackClick = { navigateToHome() },
                                 onContinueReadingClick = { target -> openLesson(target, recordOpened = true) },
                                 onReturnToHomeClick = { returnToHomeTop() }
                             )
                         }
                     } else if (!appState.isLoadingCurriculum) {
                         LaunchedEffect(screen.lessonId, appState.isLoadingCurriculum) {
-                            currentScreen = AppScreen.List
+                            navigateToHome()
                         }
                     }
                 }
@@ -914,7 +1015,7 @@ fun BodhiBytesApp() {
                     onScrollChanged = appState::updateBookmarksScroll,
                     onLessonSelected = { openLesson(it, recordOpened = true) },
                     onToggleLessonCompleted = { id, done -> appState.markLessonCompleted(id, done) },
-                    onBackClick = { currentScreen = AppScreen.List }
+                    onBackClick = { navigateToHome() }
                 )
                 AppScreen.Settings -> SettingsScreen(
                     isDarkMode = appState.isDarkMode, readingFontSize = appState.readingFontSize,
@@ -922,10 +1023,11 @@ fun BodhiBytesApp() {
                     onDarkModeChanged = appState::updateDarkMode, onReadingFontSizeChanged = appState::updateReadingFontSize,
                     onReadingLineSpacingChanged = appState::updateReadingLineSpacing,
                     onKeepScreenAwakeChanged = appState::updateKeepScreenAwake,
-                    onBackClick = { currentScreen = AppScreen.List }
+                    onResetLessonProgress = appState::resetAllLessonProgress,
+                    onBackClick = { navigateToHome() }
                 )
-                AppScreen.Feedback -> FeedbackScreen { currentScreen = AppScreen.List }
-                AppScreen.About -> AboutScreen { currentScreen = AppScreen.List }
+                AppScreen.Feedback -> FeedbackScreen { navigateToHome() }
+                AppScreen.About -> AboutScreen { navigateToHome() }
             }
         }
     }

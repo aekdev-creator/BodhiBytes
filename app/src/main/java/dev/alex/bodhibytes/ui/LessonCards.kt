@@ -1,17 +1,22 @@
 package dev.alex.bodhibytes.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
@@ -210,6 +215,7 @@ fun LessonCard(
     isExpandedLesson: Boolean = false,
     isFeaturedIntro: Boolean = false,
     isCompleted: Boolean = false,
+    isDarkMode: Boolean = false,
     progressFraction: Float? = null,
     onToggleCompleted: (() -> Unit)? = null,
     onClick: () -> Unit
@@ -218,85 +224,117 @@ fun LessonCard(
         if (isCompleted) null
         else progressFraction?.takeIf { it > 0f }?.coerceIn(0.03f, 0.99f)
     }
-    val containerColor = when {
-        isExpandedLesson -> MaterialTheme.colorScheme.surfaceVariant
-        isFeaturedIntro -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.28f)
-        else -> MaterialTheme.colorScheme.surface
-    }
-    val border = if (isFeaturedIntro) {
-        BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f))
-    } else {
-        cardBorder()
+    val style = when {
+        isFeaturedIntro -> orientationCardStyle(isDark = isDarkMode)
+        isExpandedLesson -> moduleHeaderStyle(isDark = isDarkMode, isExpanded = true)
+        else -> lessonCardStyle(isDark = isDarkMode, isCompleted = isCompleted)
     }
 
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = CardShape,
-        border = border,
+        border = style.border,
         elevation = CardDefaults.cardElevation(0.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor)
+        colors = CardDefaults.cardColors(containerColor = style.containerColor)
     ) {
-        Column(Modifier.fillMaxWidth().padding(16.dp)) {
-            val hasStatusBadge = isCompleted || inProgressFraction != null
-            if (hasStatusBadge) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (isFeaturedIntro && style.accentColor != null) {
+                Box(
+                    modifier = Modifier
+                        .width(3.dp)
+                        .fillMaxHeight()
+                        .background(style.accentColor.copy(alpha = 0.7f))
+                )
+            }
+            Column(Modifier.weight(1f).padding(16.dp)) {
+                val labelColor = if (isFeaturedIntro && style.accentColor != null) {
+                    style.accentColor
+                } else if (isCompleted) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.secondary
+                }
+
+                if (isFeaturedIntro) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        CardLabel(
+                            text = if (isCompleted) "ORIENTATION · COMPLETED" else "ORIENTATION",
+                            color = labelColor
+                        )
+                        if (inProgressFraction != null) {
+                            Text(
+                                "${(inProgressFraction * 100).toInt()}%",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                } else if (isCompleted || inProgressFraction != null) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (isCompleted) {
+                            CardLabel("COMPLETED", color = MaterialTheme.colorScheme.primary)
+                        } else if (inProgressFraction != null) {
+                            CardLabel("IN PROGRESS", color = MaterialTheme.colorScheme.secondary)
+                            Text(
+                                "${(inProgressFraction * 100).toInt()}%",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    if (isCompleted) {
-                        CardLabel("COMPLETED")
-                    } else if (inProgressFraction != null) {
-                        CardLabel("IN PROGRESS", color = MaterialTheme.colorScheme.secondary)
-                        Text(
-                            "${(inProgressFraction * 100).toInt()}%",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                    Text(
+                        text = lesson.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = if (isFeaturedIntro) FontWeight.Bold else FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (onToggleCompleted != null) {
+                        LessonCompletionButton(
+                            isCompleted = isCompleted,
+                            lessonTitle = lesson.title,
+                            onClick = onToggleCompleted
                         )
                     }
                 }
-                Spacer(Modifier.height(4.dp))
-            } else if (isFeaturedIntro) {
-                CardLabel("ORIENTATION")
-                Spacer(Modifier.height(4.dp))
-            }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = lesson.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = if (isFeaturedIntro) FontWeight.Bold else FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f)
-                )
-                if (onToggleCompleted != null) {
-                    LessonCompletionButton(
-                        isCompleted = isCompleted,
-                        lessonTitle = lesson.title,
-                        onClick = onToggleCompleted
+                if (inProgressFraction != null) {
+                    Spacer(Modifier.height(10.dp))
+                    LinearProgressIndicator(
+                        progress = { inProgressFraction },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(3.dp)
+                            .semantics {
+                                contentDescription = "Lesson progress ${(inProgressFraction * 100).toInt()}%"
+                                progressBarRangeInfo = ProgressBarRangeInfo(inProgressFraction, 0f..1f)
+                            },
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.outlineVariant
                     )
                 }
-            }
-
-            if (inProgressFraction != null) {
-                Spacer(Modifier.height(10.dp))
-                LinearProgressIndicator(
-                    progress = { inProgressFraction },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(3.dp)
-                        .semantics {
-                            contentDescription = "Lesson progress ${(inProgressFraction * 100).toInt()}%"
-                            progressBarRangeInfo = ProgressBarRangeInfo(inProgressFraction, 0f..1f)
-                        },
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.outlineVariant
-                )
             }
         }
     }
